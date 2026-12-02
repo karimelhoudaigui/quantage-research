@@ -1,0 +1,32 @@
+{
+  "statement": "Natural-count numerator ≤ number of sites × total shots, given a per-row excitation-count bound.",
+  "scope": "Lean Std only. No link to the Python decoder or numerical simulation. For nonzero N and S this integer inequality bounds the normalized density numerator.",
+  "axiom_check": "printed by #print axioms in the source",
+  "attempts": [
+    {
+      "argv": [
+        "/Users/karimelhoudaigui/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0",
+        "-o",
+        "/private/tmp/quantage-rydberg-lean-ms3eydf6/RydbergCounts.olean",
+        "formal/RydbergCounts.lean"
+      ],
+      "cwd": "/Users/karimelhoudaigui/quantage/quantage-research",
+      "version_command": [
+        "/Users/karimelhoudaigui/.elan/bin/lean",
+        "+leanprover/lean4:v4.30.0",
+        "--version"
+      ],
+      "version": "Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+      "started_utc": "2026-11-30T16:55:49.346462+00:00",
+      "wall_seconds": 5.329273125011241,
+      "cumulative_child_peak_rss_bytes": 602423296,
+      "timeout_seconds": 35,
+      "source_sha256": "360476eecdce8c391ab70d7e66bec4376b8dedd51cf0f86411a7ee0d44b22e67",
+      "compiled_olean_sha256": "7a55c5df39c5ba21b20e34416c7a8e4e5ca9ed04ffe50420c0e76eb96d1f92f8",
+      "stdout": "'QuantAge.RydbergCounts.numerator_le_sites_mul_shots' does not depend on any axioms\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

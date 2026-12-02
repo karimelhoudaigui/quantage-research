@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "cycle": "P2-RYD-02",
+  "question": "Un vérificateur déterministe local peut-il rendre des décisions discriminantes sur les artefacts Pulser exportés du profil RYD-IDEAL-1, à contrat fourni ?",
+  "result_scope": "Qualification de 18 fixtures avec comparaison dense et deux diagnostics QuTiP natifs, une réparation observable et une borne entière Lean indépendante du code Python.",
+  "hypothesis_status": "Qualification locale terminée. Effet de filtrage sur une population de candidats réels et nouveauté non établis.",
+  "next_action": "Qualifier et geler le chemin natif apparié avec export et observable communs, organiser la revue des futures annotations et obtenir l'autorisation du pilote séparé.",
+  "evidence": [
+    "authorization.json",
+    "independent-gate-review.md",
+    "protocol.md",
+    "sdk-environment.json",
+    "development/manifest.json",
+    "development/reports.json",
+    "independent-implementation-review.md",
+    "lean.json",
+    "validation.json",
+    "paper-build.json"
+  ],
+  "created_at_utc": "2026-11-30"
+}

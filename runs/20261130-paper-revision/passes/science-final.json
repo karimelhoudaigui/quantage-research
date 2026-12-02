@@ -1,0 +1,63 @@
+{
+  "pass_id": "science-final",
+  "issues": [
+    {
+      "id": "science-final-F001",
+      "lane": "correctness",
+      "title": "Le supplément attribue au compilateur le travail du vérificateur",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "supplement-c19.md:19, S1. Définition des problèmes et du critère",
+      "quote": "Il compare le modèle candidat à la référence par énumération entière de l'hypercube, sans compléter les clauses.",
+      "analysis": "Le pronom désigne le compilateur de la phrase précédente. Le protocole C19 réserve la comparaison à l'oracle exhaustif. L'article, ligne 26, attribue au compilateur la traduction des expressions en coefficients entiers. Le supplément, ligne 23, affirme que la référence complète demeure dans le processus de vérification. La phrase actuelle donne deux rôles au compilateur et brouille une séparation sur laquelle repose l'interprétation de la réparation.",
+      "suggested_fix": "Rattacher la préservation des clauses écrites au compilateur. Donner au vérificateur une phrase dédiée qui attribue la comparaison exhaustive avec la référence à ce composant.",
+      "unit_id": null,
+      "reviewer": "science-final"
+    },
+    {
+      "id": "science-final-F002",
+      "lane": "claims",
+      "title": "La conclusion attribue l'écart au contenu des contre-exemples",
+      "severity": "moderate",
+      "type": "overclaim",
+      "confidence": 0.92,
+      "location": "article.md:97, Conclusion",
+      "quote": "Sur les vingt problèmes étudiés, l'ajout de contre-exemples exacts à la phase de révision apporte un cas fidèle de plus que l'auto-révision générique, en deçà du seuil fixé à quatre.",
+      "analysis": "L'article délimite correctement le contraste à la ligne 50 avec « Le contraste principal porte sur les procédures de révision guidée et d'auto-révision telles qu'elles sont définies ici. » La ligne 97 attribue l'écart aux seuls contre-exemples alors que le bras guidé reçoit un message de vérification, dont le contenu peut aussi signaler une absence de contre-exemple. Le message modifie le contexte dans lequel est produit l'ensemble de la révision. Les agrégats donnent un contraste entre procédures de +1 cas sur vingt, sans distinguer le rôle informatif des témoins des autres effets du message.",
+      "suggested_fix": "Dire que la révision guidée obtient un cas fidèle de plus que l'auto-révision générique. Dans le résumé, attribuer l'ajout de la contrainte au modèle pendant la révision guidée.",
+      "unit_id": null,
+      "reviewer": "science-final"
+    }
+  ],
+  "checks": {
+    "snapshot": {
+      "path": "/private/tmp/quantage-manuscript-after.tCGM4W",
+      "files_sha256": {
+        "article.md": "c66c0bddd4e3c0cd13c19d9fa22a83c16c3d2c0730368613d5c5c1d32da8d41e",
+        "supplement-c19.md": "46532aa2027d5f96f59a27d282174d55a81633629f92836844ff00e6c65c220e"
+      },
+      "procedure": "Lecture intégrale des deux fichiers numérotés avec nl -ba et contrôle d'identité avec shasum -a 256."
+    },
+    "earlier_findings": {
+      "science-F001": "Chronologie résolue dans supplement-c19.md:101. La qualification locale suit l'autorisation, et la comparaison de candidats reste prospective. Le document de décision et la trace d'autorisation confirment la distinction. Le supplément peut préciser le critère ΔE en une phrase pour les lecteurs intéressés par la suite.",
+      "science-F002": "Résolu dans article.md:79 et supplement-c19.md:62. Les deux révisions changent le poids de 46 à 48, et seul le guidage reçoit le message d'absence de contre-exemple.",
+      "science-F003": "Résolu dans article.md:89 et supplement-c19.md:31. Une réalisation par cas et condition, avec une graine initiale dérivée de l'identifiant et le décalage +1 commun à chaque second appel.",
+      "science-F004": "La phrase sur l'effet des plafonds a disparu. Le contraste entre procédures est bien délimité dans les méthodes et discuté avec les limites. La phrase de conclusion introduit la formulation signalée dans science-final-F002."
+    },
+    "numeric_and_logical_checks": {
+      "inputs": [
+        "runs/20261115-c19-instruct-repair/protocol-test.md",
+        "runs/20261115-c19-instruct-repair/test-score-v2/metrics.json",
+        "research/c19-observed-review.md",
+        "runs/20261130-p2-ryd-01-decision/decision.md",
+        "runs/20261130-p2-ryd-02-prototype/authorization.json",
+        "runs/20261130-p2-ryd-02-prototype/summary.md",
+        "runs/20261130-p2-ryd-02-prototype/development/reports.json",
+        "runs/20261130-paper-revision/passes/science.json"
+      ],
+      "result": "Concordance des fidélités 13, 15, 12, 13 sur 20, dont 10, 12, 9, 10 sur les 17 cas faisables et 3 dans chaque condition sur les 3 infaisables. Il y a 27 formulations infidèles parmi les profils de solveurs car 80−(13+15+12+13)=27. La comparaison appariée guidée-auto donne 12 succès communs, 1 succès guidé seul et 7 échecs communs. H19 échoue car le gain est 1 pour un seuil de 4, malgré le respect du plafond de régression. L'exemple du supplément laisse initialement 0010, 0110 et 1110. Seule 0010 devient infaisable après ajout de la cardinalité. Les 18 verdicts Rydberg et la répartition 6/8/4, le maximum d'écart de probabilité de 1,33×10⁻¹⁵, les deux diagnostics QuTiP et la portée de Lean concordent avec les contrôles du premier passage."
+    },
+    "scope": "Contrôle du texte révisé à partir du protocole et de résultats agrégés déjà disponibles. Le contrôle ne lit aucun corpus réservé ni annotation et ne relance aucun modèle, solveur, code d'expérience ou calcul Lean. La vérification externe des citations relève du passage dédié."
+  }
+}

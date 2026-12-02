@@ -1,0 +1,58 @@
+{
+  "status": "compatibility_pdf",
+  "source_path": "/Users/karimelhoudaigui/quantage/quantage-research/paper/main.tex",
+  "source_sha256": "5fe6df4fa7a4858492945016d1069584c69b449a95df50da1aabd6693ab649ef",
+  "staged_tex_sha256": "b7144aed38acc62d32706b587cacf35665b6336d955791be630e2dbd82760ebe",
+  "pdf_sha256": "d679546bf530ddb8514b55a9624b1cace41126795c3260ea22f1510122e5508f",
+  "argv": [
+    "/opt/homebrew/bin/tectonic",
+    "--untrusted",
+    "--only-cached",
+    "--keep-logs",
+    "--bundle",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/bundle",
+    "--outdir",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/main.tex"
+  ],
+  "cwd": "/private/tmp/quantage-article-pdf-h4nlaoq7",
+  "rendering_diff": "Use cached T1/Latin Modern with TeX escapes for non-ASCII typography and a math-mode list bullet in a temporary copy. Manuscript source was read only.",
+  "resources": {
+    "cache_override": "/private/tmp/quantage-article-pdf-h4nlaoq7/cache",
+    "cache_bundle": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c",
+    "longtable_source_url": "https://github.com/latex3/latex2e/blob/release-2023-11-01/required/tools/longtable.dtx",
+    "longtable_source_sha256": "f7508c62b0bab44d5334342ebc8b0c1f82bfea5fd1cad9a9c6e5a78a25c19a96",
+    "longtable_generated_sha256": "06316e823b662ca6cb54be14034974ae82a7b963e5bbd2de25d5f839e8267797",
+    "longtable_note": "Package guards and unguarded uncommented lines from public upstream dtx extracted for temporary build."
+  },
+  "stdout": "note: using only cached resource files\nnote: Running TeX ...\nnote: Rerunning TeX because \"main.out\" changed ...\nnote: Running xdvipdfmx ...\nnote: Writing `/private/tmp/quantage-article-pdf-h4nlaoq7/main.log` (15.5185546875 KiB)\nnote: Writing `/private/tmp/quantage-article-pdf-h4nlaoq7/main.pdf` (69.3818359375 KiB)\nnote: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)\n",
+  "stderr": "warning: main.tex:283: Underfull \\hbox (badness 1412) in paragraph at lines 282--283\nwarning: main.tex:283: Underfull \\hbox (badness 1412) in paragraph at lines 282--283\nwarning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.\n",
+  "exit_code": 0,
+  "wall_seconds": 1.2220633340184577,
+  "peak_rss_bytes": 170000384,
+  "utc": "2026-11-30T17:02:31.157042+00:00",
+  "text_checks": {
+    "P2_RYD_02": true,
+    "18_verdicts_attendus": true,
+    "historical_15_over_20": true
+  },
+  "overfull_boxes": 0,
+  "missing_characters": 0,
+  "paper_output": "paper/main.pdf",
+  "prior_pdf_sha256": "4ddc681660da8d1342dcbfaa7281bff9e4527c81bc82e12add27ff21f3c4683d",
+  "rebuild_command": [
+    "python3",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/rebuild.py",
+    "paper/main.tex"
+  ],
+  "postprocess_command": [
+    "gs",
+    "-q",
+    "-dBATCH",
+    "-dNOPAUSE",
+    "-sDEVICE=txtwrite",
+    "-o",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/final-extract.txt",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/main.pdf"
+  ]
+}

@@ -461,5 +461,53 @@
     ],
     "verification_report": "runs/20261119-p2-rydberg-gate/review.md",
     "limitations": "Revue bibliographique ciblée et non systématique; reviewer indépendant échoué avant lecture; auto-revue de l'intégrateur non indépendante. Aucune expérience Phase 2 ou test réservé exécuté. La discordance 633/526 de Dalyac et al. reste non résolue."
+  },
+  {
+    "id": "P2-RYD-TOOLKIT-STATIC-OVERLAP",
+    "status": "verified",
+    "statement": "Au commit Pasqal ee644ccf3cd2d854a354695291efc5228b4b4ccb, la chaîne native comprend des validations de handoff, de spécification et Device, des tests d'observables, une revue facultative et un verdict d'émulation de rétention. Un verdict de rétention n'est pas un contrôle de conformité à un contrat indépendant.",
+    "evidence": [
+      "runs/20261130-p2-ryd-01-decision/pasqal-audit.md",
+      "runs/20261130-p2-ryd-01-decision/literature-audit.md",
+      "research/quantum_agents_v2/01_LITERATURE_AND_NOVELTY.md"
+    ],
+    "verification_report": "runs/20261130-p2-ryd-01-decision/adverse-review.md",
+    "limitations": "Propriétés documentaires sur la version épinglée et les chemins examinés. Aucune exécution native ni statut de CI confirmé. Aucun résultat sur la fréquence d'erreurs, la fidélité ou la disponibilité QPU."
+  },
+  {
+    "id": "P2-RYD-PAIRED-CONTRACT-FILTER",
+    "status": "hypothesis",
+    "statement": "Sur les mêmes candidats initiaux du toolkit, à contrat fourni, un vérificateur d'artefact Pulser et d'observable peut réduire utilement les acceptations infidèles par demande tout en préservant un service correct et en documentant le coût.",
+    "evidence": [
+      "research/quantum_agents_v2/02_SCIENTIFIC_QUESTION.md",
+      "research/quantum_agents_v2/09_EXPERIMENT_PROTOCOL.md",
+      "runs/20261130-p2-ryd-01-decision/decision.md"
+    ],
+    "verification_report": "runs/20261130-p2-ryd-01-decision/adverse-review.md",
+    "limitations": "Hypothèse prospective. La conformité au contrat fourni ne valide pas la traduction de la demande. Le veto emboîté rend le signe non négatif par construction. Aucun prototype, corpus d'évaluation, effet, garantie QPU, preuve Lean ou nouveauté ne sont établis."
+  },
+  {
+    "id": "P2-RYD-LOCAL-DEVELOPMENT",
+    "status": "verified",
+    "statement": "Sur les 18 fixtures de développement RYD-IDEAL-1, le prototype local sous Pulser 1.9.0 obtient les 18 verdicts attendus (6 acceptations, 8 rejets, 4 abstentions). Les calculs idéaux s'accordent sur les six positifs selon les seuils annoncés et une réparation déclarative de l'observable aboutit après revérification intégrale.",
+    "evidence": [
+      "runs/20261130-p2-ryd-02-prototype/protocol.md",
+      "runs/20261130-p2-ryd-02-prototype/development/manifest.json",
+      "runs/20261130-p2-ryd-02-prototype/development/reports.json",
+      "runs/20261130-p2-ryd-02-prototype/validation.json"
+    ],
+    "verification_report": "runs/20261130-p2-ryd-02-prototype/independent-implementation-review.md",
+    "limitations": "Assertion finie sur fixtures déterministes. Comparaison à contrat fourni et observation déclarative sur les octets inspectés. L'émulation native est un diagnostic sur deux témoins, séparé de L6. Aucun score d'agent, effet ΔE, arbitrage humain, calibration ni QPU."
+  },
+  {
+    "id": "P2-RYD-LEAN-COUNT-BOUND",
+    "status": "verified",
+    "statement": "Lean 4.30.0 compile sans dépendance axiomatique la borne du numérateur de densité : la somme des produits comptes × excitations est au plus le nombre de sites fois le nombre total de tirs si les excitations de chaque ligne sont au plus le nombre de sites.",
+    "evidence": [
+      "formal/RydbergCounts.lean",
+      "runs/20261130-p2-ryd-02-prototype/lean.json"
+    ],
+    "verification_report": "runs/20261130-p2-ryd-02-prototype/lean.json",
+    "limitations": "Théorème sur entiers naturels. Le lien entre lignes Lean, bits Pulser, parseur, Python et calibration n'est pas un théorème de cette preuve."
   }
 ]

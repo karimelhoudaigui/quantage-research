@@ -1,0 +1,6 @@
+# Local RYD-IDEAL-1 verification and deterministic qualification.
+pulser-core==1.9.0
+pulser-simulation==1.9.0
+numpy==2.4.4
+scipy==1.17.1
+qutip==5.2.3

@@ -1,27 +1,17 @@
 # Phase 2 — mission et périmètre
 
-**Statut : cadrage provisoire; pas de test réservé exécuté.** Date : 19 novembre 2026. Cette phase reprend la question quantique du dépôt après l'audit scientifique du 18 novembre. Les résultats C19/H19, runs C12/C13 et historiques C23/C28 sont immuables pour cette étude.
+Cadrage révisé le 30 novembre 2026, soumis à décision. Le [gate historique P2-RYD-00](10_GATE_DECISION.md) reste bloqué. Le [dossier P2-RYD-01](../../runs/20261130-p2-ryd-01-decision/summary.md) consigne la reprise documentaire et l'avis distinct.
 
 ## Mission
 
-Étudier quand un agent peut transformer une demande sur une expérience analogique Rydberg en un modèle scientifique inspectable, identifier les informations absentes, préserver le sens à travers Pulser et choisir une voie locale de calcul ou s'abstenir. La contribution n'est pas la production de code à elle seule.
+QuantAge est proposé comme couche indépendante de vérification scientifique, de diagnostic et de réparation bornée pour les artefacts Rydberg du Neutral Atom Toolkit. Parcours visé : demande archivée → contrat établi indépendamment → spécification et artefact candidats → contrôle de l'artefact effectif et de l'observable → acceptation dans le profil, rejet ou abstention. Une révision du candidat déclenche un contrôle complet. Le toolkit reste la chaîne de génération, d'émulation et de revue de référence.
 
-## Verticale de travail
+La première étude concerne la conformité à un **contrat fourni**. Sa fidélité à la demande est une hypothèse de l'étude. Une étude de bout en bout devra vérifier indépendamment l'étape demande → contrat et attribuer séparément les erreurs de formulation et de réalisation. Le partage du même contrat opérationnel avec chaque bras est requis pour attribuer un effet au filtrage.
 
-- Atomes neutres / interactions Rydberg / Pasqal / Pulser.
-- Cible logicielle de développement : Pulser 1.7.2 et `AnalogDevice` tel qu'installé pour C13.
-- Cible de preuve : modèle mathématique fini et simulation locale Pulser; pas de soumission QPU.
-- C13 est une preuve de faisabilité physique/logicielle de référence, non une validation de la nouvelle architecture.
-- L'extension Perceval/Quandela est explicitement hors de cette phase.
+## Première tranche proposée
 
-## Limites du cadrage
+1 à 4 atomes, géométrie 2D fixe, état produit tout `g`, canal Rydberg global, segments constants, interactions idéales finies, trois familles d'observables finales. Version et périmètre d'intégration dans la [spécification physique](03_QUANTUM_TASK_SPECIFICATION.md) et le [contrat de vérification](05_VERIFICATION_CONTRACT.md). La taille est un choix de calcul local. Les réductions d'atomes, substitutions de mesures ou changements d'interactions exigent une modification explicite de la question et du contrat avant comparaison.
 
-Le benchmark candidat n'est pas une population d'expériences réelles. Le premier pilote peut être synthétique, borné et non aveugle; ses résultats serviront à valider l'infrastructure et le contrat, pas à estimer une capacité générale d'agent. Le solveur selector ne sera évalué scientifiquement que si des tâches offrent plusieurs méthodes admissibles et des régimes de coût différents. Un choix évident à deux/trois atomes ne démontrerait pas un routeur.
+Bruit matériel calibré, EOM, modulation physique, adressage local, modèle XY, QUBO/MIS génériques, photonique, choix universel de solveurs et QPU sont hors profil. Les demandes correspondantes restent enregistrées avec leur motif d'abstention. C13 fournit un précédent de développement, les résultats C19/H19 et les échecs C23/C28 conservent leur portée historique.
 
-## Interdictions appliquées
-
-Aucune donnée du test réservé n'est lue, créée comme résultat de test ou présentée à un modèle. Aucun appel QPU, cloud payant, dépense externe, accès secret, push, publication ou modification C19/C23/C28. Pas de retry de génération après timeout. Les résultats anciens et claims réfutés restent conservés.
-
-## Décision de continuation
-
-La question initiale de l'utilisateur est trop large pour une revendication originale : QAOS et les benchmarks de code quantique sont des antériorités proches. La sous-question de développement proposée dans `02_SCIENTIFIC_QUESTION.md` est un candidat plus précis, pas une preuve de nouveauté. La revue indépendante du protocole et la recherche bibliographique complète restent des prérequis du test réservé.
+Budget externe 0 €, QPU désactivé. Aucune action de publication ou de soumission. Le prototype et l'évaluation prospective exigent des décisions séparées.

@@ -1,0 +1,50 @@
+{
+  "status": "compatibility_pdf",
+  "source_path": "/Users/karimelhoudaigui/quantage/quantage-research/paper/main.tex",
+  "source_sha256": "bc43de64adae2b46160af9f020159d5a1d45a17477554dad2927a1942eda3d9e",
+  "staged_tex_sha256": "d43f30d716c5222ef59df3b7182b85c030df2d099398f32b860bdd7ad25b01f1",
+  "pdf_sha256": "f526598c2f21e86b5ea1daa9b478f9e56aec0708baa3f4922e07629d1aa7ffd1",
+  "argv": [
+    "/opt/homebrew/bin/tectonic",
+    "--untrusted",
+    "--only-cached",
+    "--keep-logs",
+    "--bundle",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/bundle",
+    "--outdir",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/main.tex"
+  ],
+  "cwd": "/private/tmp/quantage-article-pdf-h4nlaoq7",
+  "rendering_diff": "Use cached T1/Latin Modern with TeX escapes for non-ASCII typography and a math-mode list bullet in a temporary copy. Manuscript source was read only.",
+  "resources": {
+    "cache_override": "/private/tmp/quantage-article-pdf-h4nlaoq7/cache",
+    "cache_bundle": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c",
+    "longtable_source_url": "https://github.com/latex3/latex2e/blob/release-2023-11-01/required/tools/longtable.dtx",
+    "longtable_source_sha256": "f7508c62b0bab44d5334342ebc8b0c1f82bfea5fd1cad9a9c6e5a78a25c19a96",
+    "longtable_generated_sha256": "06316e823b662ca6cb54be14034974ae82a7b963e5bbd2de25d5f839e8267797",
+    "longtable_note": "Package guards and unguarded uncommented lines from public upstream dtx extracted for temporary build."
+  },
+  "stdout": "note: using only cached resource files\nnote: Running TeX ...\nnote: Rerunning TeX because \"main.aux\" changed ...\nnote: Running xdvipdfmx ...\nnote: Writing `/private/tmp/quantage-article-pdf-h4nlaoq7/main.pdf` (45.9482421875 KiB)\nnote: Writing `/private/tmp/quantage-article-pdf-h4nlaoq7/main.log` (15.1640625 KiB)\nnote: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)\n",
+  "stderr": "",
+  "exit_code": 0,
+  "wall_seconds": 1.0660413749865256,
+  "peak_rss_bytes": 168427520,
+  "utc": "2026-11-30T19:39:44.996423+00:00",
+  "destination": "paper/main.pdf",
+  "prior_pdf_sha256": "d679546bf530ddb8514b55a9624b1cace41126795c3260ea22f1510122e5508f",
+  "validation": {
+    "pages_visually_reviewed": 5,
+    "pdf_text_sha256": "6f5026bc207d283bdf59555aed1469a3e444a0975e34fa7b24fd513be9178cef",
+    "experimental_fingerprints_in_pdf": 0,
+    "unresolved_citations": 0,
+    "math_overflow_or_missing_characters": 0,
+    "layout_review": "Résumé, tableaux, équations, texte de discussion et bibliographie ont été inspectés sur cinq pages."
+  },
+  "build_recipe": "Compatibilité typographique locale Latin Modern T1 et extraction Ghostscript. La source TeX reste en XeLaTeX avec fontspec.",
+  "rebuild_command": [
+    "python3",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/rebuild.py",
+    "paper/main.tex"
+  ]
+}

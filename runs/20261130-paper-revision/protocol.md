@@ -1,0 +1,7 @@
+# Révision éditoriale du manuscrit C19
+
+Le 30 novembre 2026. Base Git `20b57d31402812cea173693c02d74d5d17615126`, avec les changements antérieurs publiés dans le workspace. Question éditoriale : le lecteur peut-il distinguer les hypothèses, le résultat apparié, les limites et la preuve de reproductibilité sans lire les traces d'exécution? Conserver les résultats, leur statut et les identités de données. Le corps porte sur C19. La qualification Rydberg et les essais de continuation gardent leur portée dans le supplément.
+
+Relecture en trois processus distincts de l'auteur de la révision, couvrant exactitude, cas adverses, exposition, notation et niveau des revendications. Source d'entrée figée avant modification. Sources scientifiques primaires et sorties agrégées existantes. Recalcul éditorial de dénominateurs et vérifications logicielles autorisés. Aucune inférence, expérience, donnée C23, soumission ou publication externe. Concurrence maximale 4, fenêtre de référence 1800 s, étapes locales de rendu et de tests bornées à 60 s chacune, trois tentatives de rendu au plus.
+
+Livrables : corps principal en Markdown, TeX et PDF, supplément de reproductibilité, source du rendu et rapports de vérification. Vérifier la concordance des chiffres avec les artefacts, les équations, le rendu des tableaux, les liens, l'absence d'identifiants bruts dans le corps et la présence des empreintes dans le supplément.

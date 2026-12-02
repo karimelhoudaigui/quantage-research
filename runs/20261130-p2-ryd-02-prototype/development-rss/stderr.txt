@@ -1,0 +1,25 @@
+/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/sequence/sequence.py:1383: UserWarning: A duration of 101 ns is not a multiple of the channel's clock period (4 ns). It was rounded up to 104 ns.
+  self._add(pulse, channel, protocol)
+(CVXPY) Nov 30 05:57:52 PM: Encountered unexpected exception importing solver GLOP:
+RuntimeError('Unrecognized new version of ortools (9.15.6755). Expected < 9.15.0. Please open a feature request on cvxpy to enable support for this version.')
+(CVXPY) Nov 30 05:57:52 PM: Encountered unexpected exception importing solver PDLP:
+RuntimeError('Unrecognized new version of ortools (9.15.6755). Expected < 9.15.0. Please open a feature request on cvxpy to enable support for this version.')
+/Users/karimelhoudaigui/quantage/quantage-research/scripts/run_p2_ryd_development.py:155: DeprecationWarning: QutipEmulator is deprecated as of pulser 1.9. Please use QutipBackendV2 instead.
+  state = emulator.run(atol=1e-10, rtol=1e-10, max_step=0.001).get_final_state(
+/Users/karimelhoudaigui/quantage/quantage-research/scripts/run_p2_ryd_development.py:155: DeprecationWarning: QutipEmulator is deprecated as of pulser 1.9. Please use QutipBackendV2 instead.
+  state = emulator.run(atol=1e-10, rtol=1e-10, max_step=0.001).get_final_state(
+Traceback (most recent call last):
+  File "/Users/karimelhoudaigui/quantage/quantage-research/runs/20261130-p2-ryd-02-prototype/watchdog.py", line 50, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/karimelhoudaigui/quantage/quantage-research/runs/20261130-p2-ryd-02-prototype/watchdog.py", line 26, in main
+    record = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'

@@ -10,9 +10,25 @@ Le pilote C28 sous la configuration C23 a expiré après 180 s sans réponse com
 
 Le gate P2-RYD-00 examine la suite quantique Rydberg/Pulser. La question générale d'agents pour atomes neutres recoupe des travaux Pasqal existants; le sous-angle fidélité intention→IR→SDK reste non démontré. La revue indépendante de protocole a échoué avant lecture, donc aucun pilote ou test réservé n'a été lancé. Voir [le rapport bloqué](runs/20261119-p2-rydberg-gate/summary.md) et [le cadrage](research/quantum_agents_v2/).
 
+Le [dossier du 30 novembre](runs/20261130-p2-ryd-01-decision/summary.md) repositionne la suite Rydberg comme une étude de conformité de l'artefact effectif à un contrat indépendant fourni. La qualification locale suivante est décrite dans le [supplément scientifique](paper/supplement-c19.md), avec le statut de la comparaison prospective.
+
 La recherche a dépassé le prototype C01–C10. **C11 a produit 256 réponses réelles sur 128 nouvelles requêtes**, annotées séparément avant génération. Le veto v4 réduit les mauvaises acceptations de 44 à 12 mais les bonnes de 55 à 23 : le critère préenregistré de rétention échoue. Le consensus avec SmolLM2 refuse tout. **Perceval et Pulser ont réellement été exécutés**, avec oracles et revues distincts, dans C12/C13. C14 reste bloqué pour une comparaison complète du modèle plus grand après diagnostic numérique et arrêt de ressources. Aucun résultat historique n'est écrasé.
 
 **L'article n'est pas déclaré prêt pour soumission.** Les preuves, limites et critères manquants figurent dans [l'état](research/state.md), [le manuscrit](paper/article.md), [la maturité](research/maturity.json) et [les blocages](research/blockers.json). Le contrôleur v4 reste figé pour reproductibilité; son prototype ne certifie pas le sens d'un texte libre.
+
+## Vérificateur Rydberg local
+
+Le [cycle P2-RYD-02](runs/20261130-p2-ryd-02-prototype/summary.md) qualifie le contrôle déterministe sur 18 fixtures, à contrat fourni. Les cinq entrées sont la source, le contrat, la déclaration du candidat, l'export Pulser et son observable déclarative. Le résultat lie son verdict à leurs empreintes. Le profil porte sur les commandes idéales de 1 à 4 atomes, avec Pulser 1.9.0.
+
+Dans un environnement Python 3.11 avec `requirements-rydberg-local.txt`, depuis la racine :
+
+~~~bash
+fixtures=runs/20261130-p2-ryd-02-prototype/development/cases/rabi
+python -m quantage.rydberg_verify --source "$fixtures/source.json" --contract "$fixtures/contract.json" \
+  --declaration "$fixtures/declaration.json" --sequence "$fixtures/sequence.raw" --observable "$fixtures/observable.json"
+~~~
+
+Codes de sortie 0 (acceptation dans le profil), 2 (abstention) et 3 (rejet). Pour une réparation déclarative diagnostiquée, ajouter `--repair-dir` avec un chemin neuf. Le rapport initial conserve son verdict et le répertoire contient les octets de l'observable révisée et le nouveau rapport. Le [harnais](scripts/run_p2_ryd_development.py) reproduit la qualification dans une destination neuve avec `python -m scripts.run_p2_ryd_development --output /tmp/quantage-rydberg-neuf`. Le pilote comparatif reste distinct.
 
 ## Utiliser le prototype à LLM local
 
@@ -79,13 +95,10 @@ Hors session imbriquée, une invocation réelle est bornée par config/policy.js
 
 Les huit axes restent couverts par le backlog; deux familles servent ici le même problème de fiabilité. Sources primaires ciblées, versions et sections consultées dans research/sources/index.json; pas de revendication de nouveauté. Les claims antérieurs sont conservés, y compris ceux réfutés. «complete» signifie cycle clos, pas hypothèse confirmée ou programme scientifique achevé.
 
-Pour le manuscrit C19, `paper/article.md` et `paper/main.tex` sont reconstruits ensemble par `python3 scripts/build_c19_paper.py` depuis `paper/template-c19.md` et les résultats enregistrés. `scripts/build_paper.py` concerne un autre modèle d'article et ne doit pas remplacer cette commande. Le détail C01–C10 est conservé dans paper/archive/. La figure C11 existe en PDF/PNG avec provenance; ce PDF de figure ne constitue pas un manuscrit compilé. Tectonic 0.17.0 officiel est acquis localement et vérifié; cache et ressources restent dans le projet. La dernière compilation PDF C19 est tracée dans `runs/20261119-p2-rydberg-gate/paper-build.json`; les PDF historiques ne sont pas rétroactivement validés.
+Le [manuscrit C19](paper/article.md) présente la question, les méthodes, les résultats et leurs limites. Le [supplément](paper/supplement-c19.md) rassemble les réglages, empreintes, coûts, traces et mesures Rydberg.
 
-~~~bash
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory=paper paper/main.tex
-~~~
+La commande `python3 scripts/build_c19_paper.py` reconstruit `paper/article.md` et `paper/main.tex` depuis `paper/template-c19.md` et les métriques agrégées. Elle n'accède pas aux annotations et ne relance aucun calcul scientifique. Le [PDF courant](paper/main.pdf) et les [traces de compilation](runs/20261130-paper-revision/paper-build.json) sont conservés dans le dépôt. Le rendu utilise TeX avec un moteur compatible XeLaTeX, qui prend en charge la police indiquée dans la source. `scripts/build_paper.py` concerne le manuscrit historique archivé.
 
-Aucune soumission QPU, dépense externe, publication, push ou message externe automatique. Aucun secret lu ou copié. Prochaine expérience proposée : [vérification des clauses et nouvelle validation indépendante](research/next-experiment.md). Les données C11/C14 seront du développement pour toute nouvelle méthode.
 
 ## Propositions externes et traces existantes
 

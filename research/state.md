@@ -1,4 +1,4 @@
-# QuantAge — état de recherche au 19 novembre 2026
+# QuantAge — état de recherche au 30 novembre 2026
 
 Mission active : une contribution scientifique nouvelle, vérifiée et reproductible sur les agents de formulation et de sélection de solveurs. L’objectif global reste ouvert. Article de travail compilé, sans déclaration de nouveauté mondiale ni de maturité de soumission. Historique détaillé conservé dans research/archive/state-before-c26-20261116.md et dans les cycles immuables.
 
@@ -51,3 +51,15 @@ Choix de la piste `many_body` : formalisation d'une demande analogique Rydberg e
 Le protocole de développement n'a pas passé la revue indépendante : l'agent de revue a échoué avant lecture avec `400 The requested model is not supported`. L'intégrateur a produit une auto-revue, explicitement non indépendante, et a identifié des critères d'effet/taille manquants ainsi que le réemploi interdit des sondes C13 comme scores nouveaux. Aucun code, modèle, simulation, QPU, dépense externe ou test réservé n'a été exécuté/consulté pour P2-RYD-00. Le cycle est clos `blocked`, non comme hypothèse confirmée. Le manuscrit C19 a été actualisé sans changer ses résultats; le PDF a été reconstruit hors ligne avec Tectonic épinglé (empreintes dans `runs/20261119-p2-rydberg-gate/paper-build.json`). Rapport : `runs/20261119-p2-rydberg-gate/summary.md`; cadrage : `research/quantum_agents_v2/`.
 
 Prochaine action : obtenir une relecture bibliographique et de protocole indépendante, préciser l'effet et le critère primaire, puis décider humainement si le sous-angle mérite un nouveau cycle. Aucun pilote P2 ni appel C23/C28 sans une nouvelle décision et un protocole gelé.
+
+## 30 novembre 2026 — P2-RYD-01, dossier livré et prototype bloqué
+
+Les issues 1/2 confirment l'étape documentaire. Aucun accord de reprise n'a été trouvé. Le [dossier](../runs/20261130-p2-ryd-01-decision/summary.md) épingle Neutral Atom Toolkit 1.2.0 et Pulser 1.9.0 côté amont. Il cible la conformité des fichiers Pulser effectifs et de l'observable à un contrat fourni, sur les mêmes candidats et avec contrôles natifs. Trois revues ont été menées par des processus distincts partageant le contexte de départ et le service de modèles. La décision humaine porte sur la suffisance de la revue, la question et le critère primaire puis le prototype local. Le pilote conserve un gate propre. Aucun résultat scientifique P2, prototype, preuve Lean, inférence expérimentale, donnée réservée consultée ni run scientifique exécuté. C19/H19, C13 et le blocage C23 lié à C28 conservent leur portée.
+
+## 30 novembre 2026 — P2-RYD-02, qualification locale terminée
+
+L'utilisateur a donné le feu vert à la construction. L'autorisation, l'avis préalable indépendant de la rédaction et le protocole sont archivés dans le [cycle P2-RYD-02](../runs/20261130-p2-ryd-02-prototype/summary.md). Pulser 1.9.0 isolé, 18 fixtures et 18 décisions attendues : 6 acceptations, 8 rejets, 4 abstentions. Les deux voies idéales sont comparées sur les six positifs. Deux diagnostics QuTiP natifs séparés et une preuve Lean 4.30.0 sont disponibles. Une réparation de descripteur déclaratif réussit après contrôle complet. Les tentatives de limitation de ressources échouées sont conservées, puis le calcul aboutit. Le résultat est répercuté dans le manuscrit, sans effet mesuré sur des candidats d'agent. L'étape suivante porte sur la faisabilité du chemin natif commun, l'annotation indépendante et une décision de pilote. Aucun appel C23/C28, aucun QPU ni dépense.
+
+## 30 novembre 2026 — Manuscrit réorganisé
+
+L'article sépare la comparaison C19 des qualifications et tentatives annexes. Le contraste guidé contre auto-révision et le statut H19 restent les résultats principaux. Les empreintes, le budget et la portée Rydberg sont documentés dans le supplément. Le PDF a été recompilé et relu. Les données, claims et gates scientifiques sont inchangés. [Dossier de révision](../runs/20261130-paper-revision/summary.md).

@@ -1,0 +1,358 @@
+{
+  "channels": {
+    "control": "rydberg_global"
+  },
+  "device": {
+    "channels": [
+      {
+        "addressing": "Global",
+        "basis": "ground-rydberg",
+        "clock_period": 4,
+        "eom_config": {
+          "controlled_beams": [
+            "BLUE"
+          ],
+          "custom_buffer_time": 240,
+          "intermediate_detuning": 2827.4333882308138,
+          "limiting_beam": "RED",
+          "max_limiting_amp": 188.49555921538757,
+          "mod_bandwidth": 40
+        },
+        "fixed_retarget_t": null,
+        "id": "rydberg_global",
+        "max_abs_detuning": 125.66370614359172,
+        "max_amp": 12.566370614359172,
+        "max_duration": 100000000,
+        "max_targets": null,
+        "min_duration": 16,
+        "min_retarget_interval": null,
+        "mod_bandwidth": 8
+      }
+    ],
+    "dimensions": 2,
+    "interaction_coeff_xy": 19071.447974615883,
+    "is_virtual": false,
+    "max_atom_num": 80,
+    "max_layout_filling": 0.5,
+    "max_radial_distance": 38,
+    "max_runs": 2000,
+    "max_sequence_duration": 6000,
+    "min_atom_distance": 5,
+    "name": "AnalogDevice",
+    "optimal_layout_filling": 0.45,
+    "pre_calibrated_layouts": [
+      {
+        "coordinates": [
+          [
+            -20.0,
+            0.0
+          ],
+          [
+            -17.5,
+            -4.330127
+          ],
+          [
+            -17.5,
+            4.330127
+          ],
+          [
+            -15.0,
+            -8.660254
+          ],
+          [
+            -15.0,
+            0.0
+          ],
+          [
+            -15.0,
+            8.660254
+          ],
+          [
+            -12.5,
+            -12.990381
+          ],
+          [
+            -12.5,
+            -4.330127
+          ],
+          [
+            -12.5,
+            4.330127
+          ],
+          [
+            -12.5,
+            12.990381
+          ],
+          [
+            -10.0,
+            -17.320508
+          ],
+          [
+            -10.0,
+            -8.660254
+          ],
+          [
+            -10.0,
+            0.0
+          ],
+          [
+            -10.0,
+            8.660254
+          ],
+          [
+            -10.0,
+            17.320508
+          ],
+          [
+            -7.5,
+            -12.990381
+          ],
+          [
+            -7.5,
+            -4.330127
+          ],
+          [
+            -7.5,
+            4.330127
+          ],
+          [
+            -7.5,
+            12.990381
+          ],
+          [
+            -5.0,
+            -17.320508
+          ],
+          [
+            -5.0,
+            -8.660254
+          ],
+          [
+            -5.0,
+            0.0
+          ],
+          [
+            -5.0,
+            8.660254
+          ],
+          [
+            -5.0,
+            17.320508
+          ],
+          [
+            -2.5,
+            -12.990381
+          ],
+          [
+            -2.5,
+            -4.330127
+          ],
+          [
+            -2.5,
+            4.330127
+          ],
+          [
+            -2.5,
+            12.990381
+          ],
+          [
+            0.0,
+            -17.320508
+          ],
+          [
+            0.0,
+            -8.660254
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.660254
+          ],
+          [
+            0.0,
+            17.320508
+          ],
+          [
+            2.5,
+            -12.990381
+          ],
+          [
+            2.5,
+            -4.330127
+          ],
+          [
+            2.5,
+            4.330127
+          ],
+          [
+            2.5,
+            12.990381
+          ],
+          [
+            5.0,
+            -17.320508
+          ],
+          [
+            5.0,
+            -8.660254
+          ],
+          [
+            5.0,
+            0.0
+          ],
+          [
+            5.0,
+            8.660254
+          ],
+          [
+            5.0,
+            17.320508
+          ],
+          [
+            7.5,
+            -12.990381
+          ],
+          [
+            7.5,
+            -4.330127
+          ],
+          [
+            7.5,
+            4.330127
+          ],
+          [
+            7.5,
+            12.990381
+          ],
+          [
+            10.0,
+            -17.320508
+          ],
+          [
+            10.0,
+            -8.660254
+          ],
+          [
+            10.0,
+            0.0
+          ],
+          [
+            10.0,
+            8.660254
+          ],
+          [
+            10.0,
+            17.320508
+          ],
+          [
+            12.5,
+            -12.990381
+          ],
+          [
+            12.5,
+            -4.330127
+          ],
+          [
+            12.5,
+            4.330127
+          ],
+          [
+            12.5,
+            12.990381
+          ],
+          [
+            15.0,
+            -8.660254
+          ],
+          [
+            15.0,
+            0.0
+          ],
+          [
+            15.0,
+            8.660254
+          ],
+          [
+            17.5,
+            -4.330127
+          ],
+          [
+            17.5,
+            4.330127
+          ],
+          [
+            20.0,
+            0.0
+          ]
+        ],
+        "slug": "TriangularLatticeLayout(61, 5.0µm)"
+      }
+    ],
+    "pulser_version": "1.9.0",
+    "reusable_channels": false,
+    "rydberg_level": 60,
+    "supports_slm_mask": false,
+    "version": "1"
+  },
+  "measurement": "ground-rydberg",
+  "name": "pulser-exported",
+  "operations": [
+    {
+      "amplitude": {
+        "duration": 176,
+        "kind": "constant",
+        "value": 2.1
+      },
+      "channel": "control",
+      "detuning": {
+        "duration": 176,
+        "kind": "constant",
+        "value": -1.5
+      },
+      "op": "pulse",
+      "phase": 0.37,
+      "post_phase_shift": 0.0,
+      "protocol": "no-delay"
+    },
+    {
+      "amplitude": {
+        "duration": 292,
+        "kind": "constant",
+        "value": 3.2
+      },
+      "channel": "control",
+      "detuning": {
+        "duration": 292,
+        "kind": "constant",
+        "value": 1.5
+      },
+      "op": "pulse",
+      "phase": 5.383185307179586,
+      "post_phase_shift": 0.0,
+      "protocol": "min-delay"
+    }
+  ],
+  "pulser_version": "1.9.0",
+  "register": [
+    {
+      "name": "zeta",
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "name": "alpha",
+      "x": 6.0,
+      "y": 0.0
+    },
+    {
+      "name": "mid",
+      "x": 2.0,
+      "y": 6.0
+    }
+  ],
+  "variables": {},
+  "version": "1"
+}

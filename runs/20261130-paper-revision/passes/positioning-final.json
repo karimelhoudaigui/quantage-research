@@ -1,0 +1,108 @@
+{
+  "pass_id": "positioning-final",
+  "issues": [
+    {
+      "id": "positioning-final-F001",
+      "lane": "claims",
+      "title": "Le contraste mesure deux procédures de révision",
+      "severity": "moderate",
+      "type": "overclaim",
+      "confidence": 0.99,
+      "location": "article.md:97, également lignes 5, 13 et 48",
+      "quote": "Sur les vingt problèmes étudiés, l'ajout de contre-exemples exacts à la phase de révision apporte un cas fidèle de plus que l'auto-révision générique, en deçà du seuil fixé à quatre.",
+      "analysis": "La formulation de la ligne 97 attribue l'écart de score à l'ajout isolé de témoins. La méthode définit plus précisément son objet ligne 50 : « Le contraste principal porte sur les procédures de révision guidée et d'auto-révision telles qu'elles sont définies ici. » Le code de construction des messages (quantage/repair_llama_linear.py:208–221) passe SELF_INSTRUCTION au bras auto et un objet composé de verifier_feedback et de GUIDED_INSTRUCTION au bras guidé. Le message du vérificateur est un témoin sur 7 cas et un constat d'absence de contre-exemple sur 13 cas. La différence d'un cas compare ces procédures. Elle ne permet pas de dissocier le contenu du retour, sa mise en forme et l'instruction finale. L'écart, le dénominateur et H19 sont exacts.",
+      "suggested_fix": "Dans la question et la conclusion, nommer la procédure guidée par le message du vérificateur comme intervention. Dire explicitement que la consigne guidée est adaptée à ce message et que l'expérience ne sépare pas les contributions de ces éléments. En conclusion, écrire que la révision guidée donne un cas fidèle supplémentaire par rapport à l'auto-révision générique.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-final-F002",
+      "lane": "claims",
+      "title": "La comparaison exhaustive relève du vérificateur",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "supplement-c19.md:19 et article.md:89",
+      "quote": "Il compare le modèle candidat à la référence par énumération entière de l'hypercube, sans compléter les clauses.",
+      "analysis": "L'antécédent grammatical est le compilateur. Le compilateur produit une représentation du candidat sans consulter la référence, puis le vérificateur compare ses valeurs et sa faisabilité aux valeurs et faisabilités de la référence donnée. quantage/repair_model.py:88–117 réalise précisément cette seconde opération. La formulation « L'énumération complète donne une référence exacte sur les petites instances à condition que l'annotation soit correcte. » (article.md:89) expose aussi à confondre l'élaboration de la référence et l'exactitude de la comparaison.",
+      "suggested_fix": "Terminer l'explication du compilateur en précisant qu'il ne complète aucune clause. Donner le vérificateur comme sujet de la phrase suivante. Dans la discussion, écrire que l'énumération vérifie exactement la fidélité à la référence annotée, conditionnellement à sa qualité pour caractériser la demande.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-final-F003",
+      "lane": "claims",
+      "title": "Une édition d'actes existe pour SOVER",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "article.md:113, référence [5]",
+      "quote": "[5] S. Bhattacharyya et M. Baranwal. « SOVER: Formal Certification of Optimization Reformulations via LLM-Assisted SMT Verification ». Prépublication, 2026, version 1. [arXiv:2609.00728v1](https://arxiv.org/abs/2609.00728v1).",
+      "analysis": "La prépublication versionnée existe et contient bien le résultat utilisé sur les ensembles faisables et l'ordre faible. La notice primaire de l'ACL identifie aussi une version parue en octobre 2026 dans Findings of the Association for Computational Linguistics: EMNLP 2026, pages 40213–40230. Le résumé des actes confirme la portée invoquée. La référence [4] attribue correctement Opt-Verifier à ICML 2026 ; le lien pointe vers la prépublication alors que PMLR fournit la version publiée.",
+      "suggested_fix": "Citer les actes de SOVER avec https://aclanthology.org/2026.findings-emnlp.1886/ et conserver arXiv v1 comme version examinée si souhaité. Pour Opt-Verifier, préférer la notice https://proceedings.mlr.press/v306/liu26el.html, PMLR 306, pages 78808–78849.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-final-F004",
+      "lane": "claims",
+      "title": "Le lien vers le gel ne mène pas au protocole contenant H19",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "supplement-c19.md:109",
+      "quote": "| [Protocole C19](../runs/20261115-c19-instruct-repair/protocol.md) | Question, budget, critère H19 et comparaison figée |",
+      "analysis": "Le document lié annonce le préenregistrement du test après la vérification de capacité (protocol.md:19–23). Le seuil, la règle de régression et la sélection appariée figurent dans protocol-test.md:15–27.",
+      "suggested_fix": "Faire pointer le lien vers ../runs/20261115-c19-instruct-repair/protocol-test.md ou référencer les deux protocoles avec leurs portées respectives.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    }
+  ],
+  "checks": {
+    "source": [
+      {
+        "path": "/private/tmp/quantage-manuscript-after.tCGM4W/article.md",
+        "sha256": "c66c0bddd4e3c0cd13c19d9fa22a83c16c3d2c0730368613d5c5c1d32da8d41e",
+        "scope": "Lignes 1–115, document complet"
+      },
+      {
+        "path": "/private/tmp/quantage-manuscript-after.tCGM4W/supplement-c19.md",
+        "sha256": "46532aa2027d5f96f59a27d282174d55a81633629f92836844ff00e6c65c220e",
+        "scope": "Lignes 1–119, document complet"
+      }
+    ],
+    "method": "Sous-agent chargé de la portée des claims. Identifiants manuels. Les paramètres effectifs du modèle ne sont pas exposés. Relecture entière de la version révisée et de son supplément avec rapprochement des quatre constats antérieurs.",
+    "previous_findings": [
+      {
+        "finding_id": "positioning-F001",
+        "disposition": "resolved_in_substance",
+        "reason": "L'article lignes 5, 13, 69, 89 et 97 présente une étude bornée et un résultat négatif sur H19, avec une conclusion dédiée. Le supplément ligne 60 donne la table appariée en prose. L'attribution du contraste à sa composante témoin mérite la retouche locale positioning-final-F001."
+      },
+      {
+        "finding_id": "positioning-F002",
+        "disposition": "resolved",
+        "reason": "Les lignes 11, 50, 91 rattachent OptiMUS à la modélisation, CEGIS à la boucle de synthèse, Self-Refine à l'auto-feedback et Opt-Verifier/SOVER à des objets de vérification distincts. Aucune priorité n'est revendiquée. Une phrase sur la mesure de performance d'OptiMUS et la nature LLM des évaluateurs d'Opt-Verifier pourrait préciser ce contexte sans être nécessaire à la validité du récit."
+      },
+      {
+        "finding_id": "positioning-F003",
+        "disposition": "resolved",
+        "reason": "Article lignes 81–83, l'accord sur 80 profils inclut 27 infidélités et explique pourquoi l'accord n'établit pas la fidélité. Le supplément ligne 89 conserve la sélection a posteriori et les coûts. Les profils répétés sont signalés."
+      },
+      {
+        "finding_id": "positioning-F004",
+        "disposition": "resolved",
+        "reason": "Article ligne 93, la perspective Rydberg reste séparée et conditionne tout test de candidats réels à une étude prospective. Supplément lignes 93–103, les qualifications numériques, revue, autorisation antérieure et absence d'exécution QPU sont décrites à leur portée. Le texte n'infère pas de transfert depuis C19."
+      }
+    ],
+    "actual_checks": [
+      "Identification par shasum -a 256 et lecture numérotée de la source des deux instantanés.",
+      "Vérification statique des formulations guidée et auto dans quantage/repair_llama_linear.py:208–221 et de la sémantique du vérificateur dans quantage/repair_model.py:88–117.",
+      "Comptage Python standard des valeurs initial_feedback.kind dans runs/20261115-c19-instruct-repair/test-score-v2/raw.jsonl. Treize no_counterexample et sept counterexamples. L'arithmétique 13−12 et le recomptage 27/80 de la passe précédente sont cohérents avec les nouveaux passages.",
+      "Vérification de la présence des destinations des liens Markdown internes du snapshot, ancrées dans paper/ du dépôt. Toutes existent. Le contrôle par lecture de protocol.md et protocol-test.md révèle la confusion de destination de H19.",
+      "Vérification de l'identité des six références via pages primaires : arXiv OptiMUS v4 et Dalyac v1, PDF auteur Solar-Lezama ASPLOS 2006, actes NeurIPS 2023 Self-Refine, actes et prépublication Opt-Verifier, actes et prépublication SOVER. Les lectures des mécanismes OptiMUS, Opt-Verifier et SOVER de positioning.json restent applicables aux mêmes versions. Le lien du supplément vers SATzilla est repris du manuscrit initial, sans vérification bibliographique supplémentaire."
+    ],
+    "readiness": "Le résultat descriptif C19 est cohérent avec cette forme de document scientifique de travail et la révision résout la dispersion antérieure. La seule observation favorable au contraste apparié, l'unique checkpoint, les cas de convenance, la réalisation unique et le contraste composite ne suffisent pas à établir un résultat général d'efficacité ni une priorité. Pour une soumission visant une contribution empirique large, il reste à établir des conditions de transport avec de nouveaux cas, des répétitions et checkpoints définis à l'avance, une référence annotée indépendamment, un contraste qui distingue le contenu du témoin de la consigne, et une comptabilité de l'incertitude et des coûts. Une candidature à une catégorie de résultat négatif ou d'artefact dépendrait du périmètre et des exigences propres à la revue. La qualification Rydberg peut motiver un travail distinct avec une baseline native et des candidats réels.",
+    "unreviewed": "Aucun nouvel essai, aucune donnée réservée C23, aucun audit des preuves de la littérature ni contrôle exhaustif de nouveauté. La version révisée a été lue sous sa forme Markdown, sans vérification du PDF."
+  },
+  "specialist_obligations": []
+}

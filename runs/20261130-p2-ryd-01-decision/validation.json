@@ -1,0 +1,231 @@
+{
+  "scope": "Documentary audit, planning arithmetic, existing tests and repository validation only.",
+  "base_commit": "20b57d31402812cea173693c02d74d5d17615126",
+  "branch": "main",
+  "initial_worktree_clean": true,
+  "toolkit_commit": "ee644ccf3cd2d854a354695291efc5228b4b4ccb",
+  "toolkit_version": "1.2.0",
+  "pulser_ci_version": "1.9.0",
+  "pulser_local_metadata_version": "1.7.2",
+  "platform": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+  "written_utc": "2026-11-30T16:32:04.988412+00:00",
+  "test_python": "/opt/homebrew/bin/python3.11 (3.11.15, NumPy 2.4.4, SciPy 1.17.1)",
+  "repository_check_python": "python3 (3.14.6)",
+  "environment_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "test_timeout_per_command_seconds": 15,
+  "validation_timeout_per_command_seconds": 30,
+  "target_memory_per_local_command_bytes": 1073741824,
+  "memory_note": "Darwin RUSAGE_CHILDREN reports maximum child RSS observed so far in each wrapper. This budget is observed, not hard-enforced.",
+  "external_spend_eur": 0,
+  "external_inference_calls": 0,
+  "qpu_jobs": 0,
+  "seeds": null,
+  "reserved_data_read": false,
+  "p2_scientific_experiment_run": false,
+  "repository_checks": [
+    {
+      "id": "repository_structure",
+      "argv": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "start_utc": "2026-11-30T16:32:01.933320+00:00",
+      "duration_seconds": 0.15085025000735186,
+      "cumulative_max_rss_bytes": 16580608,
+      "exit_code": 0,
+      "stdout": "OK: 35 claims; 26 completed/blocked handoffs; truth requires scientific review.\n",
+      "stderr": ""
+    },
+    {
+      "id": "tracked_diff_whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-11-30T16:32:02.084197+00:00",
+      "duration_seconds": 0.3826055829995312,
+      "cumulative_max_rss_bytes": 16580608,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "paired_design_sensitivity",
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-c",
+        "from scipy.stats import binom\nfrom numpy import arange\n\nalpha = 0.05 / 3\nscenarios = ((.15,.01,.65), (.10,.02,.60), (.07,.03,.55))\nexpected = ((200,18,3,116,.837), (450,34,12,249,.827), (1500,94,57,792,.805))\nrows = []\nfor gain, loss, correct in scenarios:\n    for n in range(50, 3001, 50):\n        k = arange(n+1)\n        gain_count = next(iter(k[binom.sf(k-1,n,.05) < alpha]), n+1)\n        admissible_losses = k[binom.cdf(k,n,.05) < alpha]\n        loss_count = admissible_losses[-1] if len(admissible_losses) else -1\n        correct_count = next(iter(k[binom.sf(k-1,n,.50) < alpha]), n+1)\n        lower = 1 - (binom.cdf(gain_count-1,n,gain) + binom.sf(loss_count,n,loss) + binom.cdf(correct_count-1,n,correct))\n        if lower >= .80:\n            rows.append((n, int(gain_count), int(loss_count), int(correct_count), round(float(lower),3)))\n            break\nassert tuple(rows) == expected, rows\nprint(rows)\n"
+      ],
+      "start_utc": "2026-11-30T16:32:02.466847+00:00",
+      "duration_seconds": 2.1644861249951646,
+      "cumulative_max_rss_bytes": 96403456,
+      "exit_code": 0,
+      "stdout": "[(200, 18, 3, 116, 0.837), (450, 34, 12, 249, 0.827), (1500, 94, 57, 792, 0.805)]\n",
+      "stderr": ""
+    },
+    {
+      "id": "local_links_and_history",
+      "argv": [
+        "python3",
+        "-c",
+        "import json, re, subprocess\nfrom pathlib import Path\ncycle=Path('runs/20261130-p2-ryd-01-decision')\nbase='20b57d31402812cea173693c02d74d5d17615126'\nhead=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()\nassert head == base\nchanges=subprocess.check_output(['git','diff','--name-only','HEAD'],text=True).splitlines()\nassert not any(name.startswith(('runs/','quantage/','tests/','config/','scripts/')) for name in changes), changes\nold=json.loads(subprocess.check_output(['git','show','HEAD:research/claims.json'],text=True))\nnew=json.loads(Path('research/claims.json').read_text())\nassert new[:len(old)] == old and len(new) == len(old) + 2\ndocuments=list(Path('research/quantum_agents_v2').glob('*.md')) + list(cycle.glob('*.md'))\nchecked=0\nfor source in documents:\n    for name in re.findall(r']\\(([^\\s()]+)\\)',source.read_text()):\n        if name.startswith(('http://','https://','#')):\n            continue\n        target=source.parent/name.split('#',1)[0]\n        assert target.exists() or target == cycle/'validation.json', (source, target)\n        checked+=1\n    if source.parent == cycle:\n        assert all(line.rstrip()==line for line in source.read_text().splitlines()), source\nfor name in ('paper/article.md','paper/template-c19.md','paper/main.tex'):\n    old_text=subprocess.check_output(['git','show','HEAD:'+name],text=True)\n    new_text=Path(name).read_text()\n    assert new_text.count('Le dossier P2-RYD-01 du 30 novembre 2026') == 1\n    cleaned=re.sub(r'\n\nLe dossier P2-RYD-01 du 30 novembre 2026[^\n]+', '', new_text, count=1)\n    assert cleaned==old_text, name\nprint(f'{checked} local links; {len(old)} historical claims preserved; prior runs, tests, policy and code unchanged; manuscript delta is a single note.')\n"
+      ],
+      "start_utc": "2026-11-30T16:32:04.631396+00:00",
+      "duration_seconds": 0.05576599997584708,
+      "cumulative_max_rss_bytes": 96403456,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "  File \"<string>\", line 27\n    cleaned=re.sub(r'\n                   ^\nSyntaxError: unterminated string literal (detected at line 27)\n",
+      "resolution": "The embedded regex string was misquoted. Replaced note removal with a direct line comparison and reran once."
+    },
+    {
+      "id": "local_links_and_history_retry",
+      "argv": [
+        "python3",
+        "-c",
+        "import json, re, subprocess\nfrom pathlib import Path\ncycle=Path('runs/20261130-p2-ryd-01-decision')\nbase='20b57d31402812cea173693c02d74d5d17615126'\nhead=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()\nassert head == base\nchanges=subprocess.check_output(['git','diff','--name-only','HEAD'],text=True).splitlines()\nassert not any(name.startswith(('runs/','quantage/','tests/','config/','scripts/')) for name in changes), changes\nold=json.loads(subprocess.check_output(['git','show','HEAD:research/claims.json'],text=True))\nnew=json.loads(Path('research/claims.json').read_text())\nassert new[:len(old)] == old and len(new) == len(old) + 2\ndocuments=list(Path('research/quantum_agents_v2').glob('*.md')) + list(cycle.glob('*.md'))\nchecked=0\nfor source in documents:\n    for name in re.findall(r']\\(([^\\s()]+)\\)',source.read_text()):\n        if name.startswith(('http://','https://','#')):\n            continue\n        target=source.parent/name.split('#',1)[0]\n        assert target.exists() or target == cycle/'validation.json', (source, target)\n        checked+=1\n    if source.parent == cycle:\n        assert all(line.rstrip()==line for line in source.read_text().splitlines()), source\nfor name in ('paper/article.md','paper/template-c19.md','paper/main.tex'):\n    old_text=subprocess.check_output(['git','show','HEAD:'+name],text=True)\n    new_text=Path(name).read_text()\n    assert new_text.count('Le dossier P2-RYD-01 du 30 novembre 2026') == 1\n    note = next(line for line in new_text.splitlines() if line.startswith('Le dossier P2-RYD-01 du 30 novembre 2026'))\n    cleaned = new_text.replace(chr(10)*2+note, '', 1)\n    assert cleaned==old_text, name\nprint(f'{checked} local links; {len(old)} historical claims preserved; prior runs, tests, policy and code unchanged; manuscript delta is a single note.')\n"
+      ],
+      "start_utc": "2026-11-30T16:32:18.383603+00:00",
+      "duration_seconds": 0.448242125014076,
+      "cumulative_max_rss_bytes": 18202624,
+      "exit_code": 0,
+      "stdout": "39 local links; 33 historical claims preserved; prior runs, tests, policy and code unchanged; manuscript delta is a single note.\n",
+      "stderr": ""
+    }
+  ],
+  "existing_test_suites": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_core.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T16:30:19.138142+00:00",
+      "duration_seconds": 0.5733511660073418,
+      "cumulative_max_rss_bytes": 19365888,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_interference_and_global_phase (test_core.Contracts.test_interference_and_global_phase) ... ok\ntest_no_false_hardware_access (test_core.Contracts.test_no_false_hardware_access) ... ok\ntest_penalty_boundary_retains_all_optima (test_core.Contracts.test_penalty_boundary_retains_all_optima) ... ok\ntest_strict_input_validation (test_core.Contracts.test_strict_input_validation) ... ok\ntest_weighted_not_cardinality (test_core.Contracts.test_weighted_not_cardinality) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_contracts.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T16:30:19.711758+00:00",
+      "duration_seconds": 0.2665561249887105,
+      "cumulative_max_rss_bytes": 20119552,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_metadata_and_overflow_fail_before_execution (test_contracts.ExternalContracts.test_metadata_and_overflow_fail_before_execution) ... ok\ntest_optical_enums_and_tolerance (test_contracts.ExternalContracts.test_optical_enums_and_tolerance) ... ok\ntest_output_equivalent_models_remain_admissible (test_contracts.ExternalContracts.test_output_equivalent_models_remain_admissible) ... ok\ntest_python_indices_and_boolean_indices_rejected (test_contracts.ExternalContracts.test_python_indices_and_boolean_indices_rejected) ... ok\ntest_unknown_sense_never_uses_max_default (test_contracts.ExternalContracts.test_unknown_sense_never_uses_max_default) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runner.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T16:30:19.978470+00:00",
+      "duration_seconds": 0.6627764589793514,
+      "cumulative_max_rss_bytes": 26247168,
+      "exit_code": 0,
+      "stdout": "['codex', 'exec', '-C', '/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpf5mud8p8', '--sandbox', 'workspace-write', '-'] 1\nCompleted 20261130T163020604154Z\nCompleted 20261130T163020605705Z\nCompleted 20261130T163020607172Z\n",
+      "stderr": "test_blocked_stops_and_resume_refuses (test_runner.Runner.test_blocked_stops_and_resume_refuses) ... Stopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpt7ugqm3b/runs/20261130T163020586749Z\nReview previous run before resuming: previous run is blocked\nok\ntest_dry_run_never_executes (test_runner.Runner.test_dry_run_never_executes) ... ok\ntest_missing_handoff_lock_and_dirty (test_runner.Runner.test_missing_handoff_lock_and_dirty) ... Stopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmp4ljxk8cn/runs/20261130T163020597376Z\nReview previous run before resuming: [Errno 2] No such file or directory: '/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmp4ljxk8cn/runs/20261130T163020597376Z/completion.json'\nReview and commit changes first.\nRunner lock exists; inspect the running process before removing it.\nok\ntest_success_resume_and_bound (test_runner.Runner.test_success_resume_and_bound) ... ok\ntest_timeout_and_missing_completion_stop (test_runner.Runner.test_timeout_and_missing_completion_stop) ... Stopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpj428c3lg/runs/20261130T163020612563Z\nStopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpj428c3lg/runs/20261130T163020616838Z\nok\ntest_timeout_kills_group (test_runner.Runner.test_timeout_kills_group) ... ok\ntest_validation_survives_python_optimization (test_runner.Runner.test_validation_survives_python_optimization) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.044s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_manuscript_math.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T16:30:20.641351+00:00",
+      "duration_seconds": 0.13395541699719615,
+      "cumulative_max_rss_bytes": 26247168,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_all_unsupported_c0_characters_are_rejected (test_manuscript_math.MathematicalRendering.test_all_unsupported_c0_characters_are_rejected) ... ok\ntest_control_characters_are_rejected_before_line_splitting (test_manuscript_math.MathematicalRendering.test_control_characters_are_rejected_before_line_splitting) ... ok\ntest_display_like_code_is_literal_and_adjacent_inline_math_is_valid (test_manuscript_math.MathematicalRendering.test_display_like_code_is_literal_and_adjacent_inline_math_is_valid) ... ok\ntest_displays_can_start_or_end_on_body_lines_without_losing_newlines (test_manuscript_math.MathematicalRendering.test_displays_can_start_or_end_on_body_lines_without_losing_newlines) ... ok\ntest_incomplete_display_is_rejected_instead_of_escaped_as_prose (test_manuscript_math.MathematicalRendering.test_incomplete_display_is_rejected_instead_of_escaped_as_prose) ... ok\ntest_long_table_uses_wrapping_columns_and_repeatable_page_heads (test_manuscript_math.MathematicalRendering.test_long_table_uses_wrapping_columns_and_repeatable_page_heads) ... ok\ntest_math_commands_and_backslashes_in_code_keep_their_distinct_meanings (test_manuscript_math.MathematicalRendering.test_math_commands_and_backslashes_in_code_keep_their_distinct_meanings) ... ok\ntest_mathematical_bodies_survive_conversion (test_manuscript_math.MathematicalRendering.test_mathematical_bodies_survive_conversion) ... ok\ntest_multiline_display_preserves_every_body_character (test_manuscript_math.MathematicalRendering.test_multiline_display_preserves_every_body_character) ... ok\ntest_multiple_backtick_code_delimiters_protect_internal_backtick_and_pipe (test_manuscript_math.MathematicalRendering.test_multiple_backtick_code_delimiters_protect_internal_backtick_and_pipe) ... ok\ntest_operators_and_complete_hamiltonian_are_present (test_manuscript_math.MathematicalRendering.test_operators_and_complete_hamiltonian_are_present) ... ok\ntest_table_alignment_is_preserved_and_bad_column_counts_are_rejected (test_manuscript_math.MathematicalRendering.test_table_alignment_is_preserved_and_bad_column_counts_are_rejected) ... ok\ntest_table_pipes_in_math_code_and_escaped_text_are_not_columns (test_manuscript_math.MathematicalRendering.test_table_pipes_in_math_code_and_escaped_text_are_not_columns) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.040s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_sdk_rydberg.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T16:30:20.775339+00:00",
+      "duration_seconds": 0.6665788750106003,
+      "cumulative_max_rss_bytes": 31506432,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_interaction_lifts_only_double_excitation (test_sdk_rydberg.RydbergOracle.test_interaction_lifts_only_double_excitation) ... ok\ntest_no_interaction_is_product_of_rabi_rotations (test_sdk_rydberg.RydbergOracle.test_no_interaction_is_product_of_rabi_rotations) ... ok\ntest_zero_drive_preserves_ground (test_sdk_rydberg.RydbergOracle.test_zero_drive_preserves_ground) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.338s\n\nOK\n"
+    }
+  ],
+  "build_provenance": "paper-build.json",
+  "git_tracked_diff_sha256": "09419ca13b9b7327793532d676adb817f24c1346c254e81647fd605e86130e98",
+  "files_sha256": {
+    "README.md": "9572fb42d09c1eec84e5e56d0422ef248f5eb824dad0c47cb0ff31ed14152e1e",
+    "paper/article.md": "9e1e781c8b1186238b2f640e3a5df2c0bcca0531fb479991a9908f1828d6db9b",
+    "paper/main.tex": "cef6099520b79c16d63da73fb246a6fbb604aaee52d651a0a36a3d9b0f5aee56",
+    "paper/template-c19.md": "23a520f7883ebf32c5247ece4fb4547beb8b0e08add1da6408f68bbef20776c6",
+    "research/backlog.json": "bd11cec3fe0abe5aa092b0f178ec68ab4a7af2332c1e7285e9dbe6bb1f93cdff",
+    "research/claims.json": "18d10503451afce811f5b2abd082ee64c43ab1a890c43252ee6895f7ab649bfa",
+    "research/journal.md": "c003328088ad6f59567a57850d664a5ecaf8dec8023df3c3ada6299457b1d49e",
+    "research/quantum_agents_v2/00_MISSION_AND_SCOPE.md": "1f7963c58e0fefc714bbb41d68f62d64e00ce38e23ca20e15ce7466345f9481b",
+    "research/quantum_agents_v2/01_LITERATURE_AND_NOVELTY.md": "20d2a084d36d0dd6ba10a6561b20600ab0f4ee8b8e020275eb4e91fc30580d16",
+    "research/quantum_agents_v2/02_SCIENTIFIC_QUESTION.md": "d30ab2e22215b789568e39afc6173ed2d65480358d5c5e993dff61bcbca0ca2f",
+    "research/quantum_agents_v2/03_QUANTUM_TASK_SPECIFICATION.md": "990b99d27c159bde2b64b1b3e263630e599dcf6ff2dac386f2eed50bb5996e68",
+    "research/quantum_agents_v2/04_INTERMEDIATE_REPRESENTATION.md": "3d2f468ae04eb5ddb4d05aab953f5d9e0ffc0400099ceff7bf836f1ce11003f6",
+    "research/quantum_agents_v2/05_VERIFICATION_CONTRACT.md": "b112e4324b44e8f66767c32282f23d7a95189e4f0bd5e31e9e6874f755554f00",
+    "research/quantum_agents_v2/06_SOLVER_SELECTION_PROTOCOL.md": "2e7a18b55b8bbb7650e2a7f2ad4a44ee544712b58addcd3f900722e5acf7b6f6",
+    "research/quantum_agents_v2/07_BASELINES.md": "90616fb439e682c6d3d36a3f5b54d74321844f32fb6d569edca39d27a9c208d9",
+    "research/quantum_agents_v2/08_BENCHMARK_DESIGN.md": "625d2161ec5335aeb5d54293d42eb98737121ddae91ef8de5eaf91944694dd1f",
+    "research/quantum_agents_v2/09_EXPERIMENT_PROTOCOL.md": "7354279bf955186f88b463b824e130a33a9efb9ed0f885b0cee93f8106eedfc0",
+    "research/quantum_agents_v2/10_GATE_DECISION.md": "a2416881f5983d3e08e966342960b0a9cd260d8985b7e12fc5de009e87d6bd22",
+    "research/quantum_agents_v2/13_PUBLICATION_READINESS.md": "7d6b128e817f627404442bd985af7030030eb3146e1d631be95198ce2697f7a9",
+    "research/state.md": "2a74d2144a1645d7c722b548e03e7632f478e57f6ae61a7262131a43faa65c41",
+    "runs/20261130-p2-ryd-01-decision/adverse-review.md": "a7b9ea3ddd33d4fa611c505cc5e286c07b367e5918755b12f58ad87be23aa61b",
+    "runs/20261130-p2-ryd-01-decision/completion.json": "f0536f6359c932b79ce8b5a32d9db924df825d9132454277bf6f18ad7ee42a8b",
+    "runs/20261130-p2-ryd-01-decision/decision.md": "bbc38a61cd0a19987897bfa6a9fba76ccdefba493aeca2999b0687d46099a31c",
+    "runs/20261130-p2-ryd-01-decision/inventory.md": "47f3bbbc5bf64e9402cb190e4806ad6d526b880630699b15ab0819c52e21edd9",
+    "runs/20261130-p2-ryd-01-decision/literature-audit.md": "cda7dd376bba6ec1214e86f0538796c4aa2a417b43c5bb5eab086533919a1cc1",
+    "runs/20261130-p2-ryd-01-decision/paper-build.json": "6bf8f569d553f251910eee7d65ca745b12775f2a37f51a732c9c14eb4dc8be75",
+    "runs/20261130-p2-ryd-01-decision/pasqal-audit.md": "dba4a7978187aa1bf9f3665fdf8f24ed800c6b16373794648b2fe16c2e189e30",
+    "runs/20261130-p2-ryd-01-decision/protocol.md": "970705379f823b8a8d35d01498fbfc7c8a013d1729309a9ed08328c8278e2d75",
+    "runs/20261130-p2-ryd-01-decision/summary.md": "33dc142ac15776f11ec7a688bb0d3bea0869eaed8e236bc8699cba28ac189ffc"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "profile": "RYD-IDEAL-1",
+  "provenance": {
+    "controls": {
+      "basis": "requested_specification.controls",
+      "status": "explicit"
+    },
+    "device": {
+      "basis": "requested_specification.device",
+      "status": "explicit"
+    },
+    "initial_state": {
+      "basis": "requested_specification.initial_state",
+      "status": "explicit"
+    },
+    "measurement": {
+      "basis": "requested_specification.measurement",
+      "status": "explicit"
+    },
+    "observable": {
+      "basis": "requested_specification.observable",
+      "status": "explicit"
+    },
+    "sites": {
+      "basis": "requested_specification.sites",
+      "status": "explicit"
+    }
+  },
+  "schema_version": "p2-ryd/1",
+  "source_sha256": "a59071f843efa4c95a21e8ee74fb19bb3fb1bdb1a7f90f52db55d841bd5dce69",
+  "specification": {
+    "controls": [
+      {
+        "detuning": {
+          "unit": "rad/us",
+          "value": 0.0
+        },
+        "duration": {
+          "unit": "ns",
+          "value": 128
+        },
+        "omega": {
+          "unit": "rad/us",
+          "value": 12.271846303085129
+        },
+        "phase": {
+          "unit": "rad",
+          "value": 0.0
+        }
+      },
+      {
+        "detuning": {
+          "unit": "rad/us",
+          "value": 12.271846303085129
+        },
+        "duration": {
+          "unit": "ns",
+          "value": 128
+        },
+        "omega": {
+          "unit": "rad/us",
+          "value": 0.0
+        },
+        "phase": {
+          "unit": "rad",
+          "value": 0.0
+        }
+      },
+      {
+        "detuning": {
+          "unit": "rad/us",
+          "value": 0.0
+        },
+        "duration": {
+          "unit": "ns",
+          "value": 128
+        },
+        "omega": {
+          "unit": "rad/us",
+          "value": 12.271846303085129
+        },
+        "phase": {
+          "unit": "rad",
+          "value": 1.5707963267948966
+        }
+      }
+    ],
+    "device": {
+      "c6": {
+        "unit": "rad um^6/us",
+        "value": 865723.02
+      },
+      "channel": "rydberg_global",
+      "name": "AnalogDevice",
+      "rydberg_level": 60
+    },
+    "initial_state": "all_ground",
+    "measurement": "ground-rydberg",
+    "observable": {
+      "kind": "site_population",
+      "sites": [
+        "zeta"
+      ]
+    },
+    "sites": [
+      {
+        "id": "zeta",
+        "unit": "um",
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  "unresolved_questions": []
+}

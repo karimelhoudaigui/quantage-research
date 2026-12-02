@@ -1,39 +1,15 @@
 # Question scientifique et hypothèses concurrentes
 
-## Question de travail
+## Question soumise à décision
 
-Pour des demandes contrôlées d'évolution analogique de quelques atomes de Rydberg, un système à représentation intermédiaire typée et vérificateurs indépendants peut-il mieux préserver l'intention physique jusqu'à un programme Pulser 1.7.2 et décider correctement d'accepter, de clarifier ou de s'abstenir, qu'un LLM direct ou une baseline déterministe à domaine explicite?
+Sur des candidats Rydberg produits par le toolkit Pasqal, à contrat explicite fourni, la vérification indépendante de la spécification, des commandes Pulser effectives et de l'observable réduit-elle la proportion de **programmes infidèles acceptés par demande** tout en conservant une couverture correcte utile, et à quel coût ?
 
-Le mot « mieux » est ici opérationnalisé comme **moins d'acceptations scientifiquement incorrectes**, tout en publiant séparément la couverture des demandes supportées. Une abstention n'est pas un succès de formulation; elle est évaluée comme décision distincte.
+L'unité est une demande et son candidat initial, avec les mêmes octets et les mêmes informations opérationnelles dans chaque bras. La comparaison principale est appariée : contrôles natifs complets vs contrôles natifs suivis du vérificateur. Le gain de filtrage est structurellement non négatif lorsque le bras ajouté ne peut qu'opposer un veto. L'intérêt empirique est l'ampleur du gain **avec** une limite de perte de couverture correcte et un plancher de service positif. Le rendement de la réparation et l'étude de pipelines complets auront leurs propres protocoles.
 
-## Portée opérationnelle candidate
+- **H_A** : la baisse de `E/N` dépasse un effet utile avec perte de `C/N` bornée, couverture correcte minimale atteinte et coûts documentés.
+- **H_B** : le gain est en deçà du seuil d'usage ou le service correct diminue trop. Une information insuffisante donnera une conclusion indéterminée, distincte de ces hypothèses. Une stratégie de refus systématique échoue au plancher.
+- Un compilateur déterministe peut déjà satisfaire le contrat fourni. Si son domaine couvre l'usage et son coût est moindre, la valeur d'un pipeline agentique sur ce domaine reste à établir. La question de l'audit de candidats externes peut subsister si de tels candidats sont effectivement utilisés.
 
-Première famille : modèle de deux à quelques atomes en base ground–Rydberg, interactions van der Waals finies `C6/r^6`, contrôle global constant par créneau, système initial en base, évolution idéale sans bruit/modulation, observable de populations. Le niveau d'affirmation maximum du pilote est « modèle exact pour l'IR déclarée » et « Sequence acceptée/localement simulée par Pulser 1.7.2 ». Pas de compatibilité QPU.
+Dalyac et al. rapportent déjà la chaîne jusqu'au QPU et des erreurs d'observable et de correspondance spatiale détectées en revue. C13 montre que Pulser peut modifier une durée et accepter un registre sans layout dans le chemin local. Ces cas motivent les contrôles. Les scores d'efficacité et la nouveauté restent ouverts. [Étude Pasqal, § III](https://arxiv.org/html/2607.25834v1#S3) · [C13](../../runs/20261113-c13-sdk-rydberg/summary.md) · [Antériorités](01_LITERATURE_AND_NOVELTY.md).
 
-## Hypothèses concurrentes
-
-- **H_A — gains de vérification au-delà du refus.** À budget d'appels et couverture contrôlés, le pipeline à IR et vérificateurs réduit les fausses acceptations et augmente la proportion de toutes les demandes ayant une réponse acceptée correcte, par rapport au LLM direct et à une baseline déterministe forte.
-- **H_B — sécurité principalement par abstention.** Les vérificateurs diminuent les fausses acceptations, mais la proportion de demandes supportées correctement acceptées chute; aucun gain de couverture correcte à risque fixé n'est observé.
-
-H_A et H_B distinguent une correction productive d'un système qui refuse tout. Le pilote de développement ne tranche pas ces hypothèses. Les seuils de décision, effet minimum pertinent et taille du corpus réservé restent **provisoires** jusqu'à examen de puissance et accord humain.
-
-## Critères et métriques candidates
-
-Pour chaque tâche étiquetée avant inférence :
-
-1. validité d'IR/schéma;
-2. fidélité exacte ou équivalence sémantique à la référence annotée;
-3. cohérence du modèle (hermiticité, indices, unités, normalisation);
-4. acceptation Pulser et invariance de la séquence par rapport à la demande;
-5. conformité de la stratégie déclarée aux préconditions/ressources;
-6. décision correcte d'abstention/clarification;
-7. fausse acceptation d'un cas ambigu/invalide;
-8. couverture correcte sur les tâches supportées et risque sélectif;
-9. régressions et taux de réponses incomplètes;
-10. appels, tokens, latence, mémoire et coût de calcul local.
-
-Un seul critère primaire et seuils doivent être gelés avant accès au test. Pas d'intervalle de population sur des défis choisis manuellement sans hypothèses d'échantillonnage; rapporter les dénominateurs finis et différences appariées.
-
-## Pourquoi cette question
-
-Elle se rattache à la mission intention → compréhension → formulation → sélection, en concentrant l'étude sur un point quantique réel plutôt qu'une ILP classique. C13 donne un petit oracle et une implémentation Pulser réelle. La revue de littérature révèle déjà des workflows agentiques neutres-atomiques proches; l'angle d'évaluation des divergences sémantique/SDK est donc plus précis, mais pas encore une revendication originale.
+L'effet candidat, la couverture et l'incertitude sont spécifiés dans le [protocole proposé](09_EXPERIMENT_PROTOCOL.md). La question et le choix du critère primaire requièrent une décision humaine avant le prototype. Les seuils, la population et l'effectif sont fixés séparément avant l'évaluation.

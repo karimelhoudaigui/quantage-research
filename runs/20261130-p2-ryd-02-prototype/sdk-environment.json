@@ -1,0 +1,203 @@
+{
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "utc_started": "2026-11-30T16:52:21Z",
+  "python_version": "3.11.15",
+  "download_provenance": [
+    {
+      "name": "pulser_core-1.9.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/03/91/8cdd111bbee6e3fd8c667f77c7f8223a41a79dd9a870fd1c714cc8ae3f14/pulser_core-1.9.0-py3-none-any.whl",
+      "hash": "20c8785556ac0de8e8de36e8eace1407f7ea8c145414f487937f8ac9ec15a4ea",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "/usr/bin/curl",
+        "--disable",
+        "--proto",
+        "=https",
+        "--noproxy",
+        "*",
+        "--fail",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "20",
+        "--max-filesize",
+        "400000",
+        "--output",
+        "/private/tmp/quantage-rydberg-190.yU8G3g7I/pulser_core-1.9.0-py3-none-any.whl",
+        "https://files.pythonhosted.org/packages/03/91/8cdd111bbee6e3fd8c667f77c7f8223a41a79dd9a870fd1c714cc8ae3f14/pulser_core-1.9.0-py3-none-any.whl"
+      ],
+      "result": {
+        "chunk_id": "d53a3f",
+        "wall_time_seconds": 0.088188625,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "verified_sha256": "20c8785556ac0de8e8de36e8eace1407f7ea8c145414f487937f8ac9ec15a4ea",
+      "bytes": 277172
+    },
+    {
+      "name": "pulser_simulation-1.9.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/8e/a7/3629745fd48275840dee80686dbdc290cafec269f7aa45d2d0371c86049a/pulser_simulation-1.9.0-py3-none-any.whl",
+      "hash": "11690f5f605248059a1cee4737249cb7a5cc5f2434be1369a4baca03a22ccec2",
+      "argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "/usr/bin/curl",
+        "--disable",
+        "--proto",
+        "=https",
+        "--noproxy",
+        "*",
+        "--fail",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "20",
+        "--max-filesize",
+        "400000",
+        "--output",
+        "/private/tmp/quantage-rydberg-190.yU8G3g7I/pulser_simulation-1.9.0-py3-none-any.whl",
+        "https://files.pythonhosted.org/packages/8e/a7/3629745fd48275840dee80686dbdc290cafec269f7aa45d2d0371c86049a/pulser_simulation-1.9.0-py3-none-any.whl"
+      ],
+      "result": {
+        "chunk_id": "a2e880",
+        "wall_time_seconds": 2.2792e-05,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "verified_sha256": "11690f5f605248059a1cee4737249cb7a5cc5f2434be1369a4baca03a22ccec2",
+      "bytes": 47809
+    }
+  ],
+  "upstream_git_revision": "ea2abf453ac7934ee9317f040678b965e2072868",
+  "installation": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "-m",
+      "pip",
+      "--isolated",
+      "--disable-pip-version-check",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-compile",
+      "--target",
+      "/private/tmp/quantage-rydberg-190.yU8G3g7I/site",
+      "/private/tmp/quantage-rydberg-190.yU8G3g7I/pulser_core-1.9.0-py3-none-any.whl",
+      "/private/tmp/quantage-rydberg-190.yU8G3g7I/pulser_simulation-1.9.0-py3-none-any.whl"
+    ],
+    "elapsed_seconds": 0.6053964580059983,
+    "exit_code": 0,
+    "stdout": "Processing /private/tmp/quantage-rydberg-190.yU8G3g7I/pulser_core-1.9.0-py3-none-any.whl\nProcessing /private/tmp/quantage-rydberg-190.yU8G3g7I/pulser_simulation-1.9.0-py3-none-any.whl\nInstalling collected packages: pulser-simulation, pulser-core\n\nSuccessfully installed pulser-core-1.9.0 pulser-simulation-1.9.0\n",
+    "stderr": ""
+  },
+  "site": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site",
+  "external_spend_eur": 0,
+  "suggested_environment": {
+    "PYTHONPATH": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site",
+    "MPLCONFIGDIR": "/private/tmp/quantage-rydberg-190.yU8G3g7I/mpl",
+    "MPLBACKEND": "Agg",
+    "PYTHONNOUSERSITE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "import_attempts": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "-c",
+        "\nimport importlib.metadata as m, json\nimport pulser, pulser_simulation, qutip, numpy, scipy\nassert pulser.__version__ == pulser_simulation.__version__ == '1.9.0'\nassert __import__('pathlib').Path(pulser.__file__).is_relative_to(__import__('pathlib').Path(__import__('os').environ['PYTHONPATH']))\nprint(json.dumps({'versions': {name: m.version(name) for name in ('pulser-core','pulser-simulation','numpy','scipy','qutip','jsonschema','referencing','matplotlib','packaging')}, 'modules': {module.__name__: module.__file__ for module in (pulser,pulser_simulation,numpy,scipy,qutip)}}))\n"
+      ],
+      "elapsed_seconds": 0.09880254199379124,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/__init__.py\", line 18, in <module>\n    from pulser.waveforms import (\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/waveforms.py\", line 28, in <module>\n    import matplotlib.pyplot as plt\n  File \"/opt/homebrew/lib/python3.11/site-packages/matplotlib/__init__.py\", line 157, in <module>\n    from packaging.version import parse as parse_version\nModuleNotFoundError: No module named 'packaging'\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "-c",
+        "\nimport importlib.metadata as m, json\nimport pulser, pulser_simulation, qutip, numpy, scipy\nassert pulser.__version__ == pulser_simulation.__version__ == '1.9.0'\nassert __import__('pathlib').Path(pulser.__file__).is_relative_to(__import__('pathlib').Path(__import__('os').environ['PYTHONPATH']))\nprint(json.dumps({'versions': {name: m.version(name) for name in ('pulser-core','pulser-simulation','numpy','scipy','qutip','jsonschema','referencing','matplotlib','packaging')}, 'modules': {module.__name__: module.__file__ for module in (pulser,pulser_simulation,numpy,scipy,qutip)}}))\n"
+      ],
+      "elapsed_seconds": 6.274613917019451,
+      "exit_code": 0,
+      "stdout": "{\"versions\": {\"pulser-core\": \"1.9.0\", \"pulser-simulation\": \"1.9.0\", \"numpy\": \"2.4.4\", \"scipy\": \"1.17.1\", \"qutip\": \"5.2.3\", \"jsonschema\": \"4.26.0\", \"referencing\": \"0.37.0\", \"matplotlib\": \"3.10.8\", \"packaging\": \"26.1\"}, \"modules\": {\"pulser\": \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/__init__.py\", \"pulser_simulation\": \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser_simulation/__init__.py\", \"numpy\": \"/opt/homebrew/lib/python3.11/site-packages/numpy/__init__.py\", \"scipy\": \"/opt/homebrew/lib/python3.11/site-packages/scipy/__init__.py\", \"qutip\": \"/opt/homebrew/lib/python3.11/site-packages/qutip/__init__.py\"}}\n",
+      "stderr": "(CVXPY) Nov 30 05:52:46 PM: Encountered unexpected exception importing solver GLOP:\nRuntimeError('Unrecognized new version of ortools (9.15.6755). Expected < 9.15.0. Please open a feature request on cvxpy to enable support for this version.')\n(CVXPY) Nov 30 05:52:46 PM: Encountered unexpected exception importing solver PDLP:\nRuntimeError('Unrecognized new version of ortools (9.15.6755). Expected < 9.15.0. Please open a feature request on cvxpy to enable support for this version.')\n"
+    }
+  ],
+  "existing_user_dependencies_linked": [
+    {
+      "distribution": "packaging",
+      "version": "26.1",
+      "source": "/Users/karimelhoudaigui/Library/Python/3.11/lib/python/site-packages/packaging",
+      "target": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site/packaging"
+    },
+    {
+      "distribution": "packaging",
+      "version": "26.1",
+      "source": "/Users/karimelhoudaigui/Library/Python/3.11/lib/python/site-packages/packaging-26.1.dist-info",
+      "target": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site/packaging-26.1.dist-info"
+    },
+    {
+      "distribution": "python-dateutil",
+      "version": "2.9.0.post0",
+      "source": "/Users/karimelhoudaigui/Library/Python/3.11/lib/python/site-packages/dateutil",
+      "target": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site/dateutil"
+    },
+    {
+      "distribution": "python-dateutil",
+      "version": "2.9.0.post0",
+      "source": "/Users/karimelhoudaigui/Library/Python/3.11/lib/python/site-packages/python_dateutil-2.9.0.post0.dist-info",
+      "target": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site/python_dateutil-2.9.0.post0.dist-info"
+    },
+    {
+      "distribution": "six",
+      "version": "1.17.0",
+      "source": "/Users/karimelhoudaigui/Library/Python/3.11/lib/python/site-packages/six.py",
+      "target": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site/six.py"
+    },
+    {
+      "distribution": "six",
+      "version": "1.17.0",
+      "source": "/Users/karimelhoudaigui/Library/Python/3.11/lib/python/site-packages/six-1.17.0.dist-info",
+      "target": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site/six-1.17.0.dist-info"
+    }
+  ],
+  "adapter_smoke_attempts": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "-c",
+        "\nimport json, warnings\nimport pulser\nfrom pulser.devices import AnalogDevice\nfrom pulser.register import RegisterLayout\nfrom quantage.rydberg_sdk import compile_sequence, inspect_sequence, InvalidSequence, UnsupportedArtifact\n\ndef encoded(item):\n    return json.dumps(item, ensure_ascii=False).encode('utf-8')\n\ndef expect_exception(cls, data):\n    try:\n        inspect_sequence(data)\n    except cls as reason:\n        return str(reason)\n    raise AssertionError(f\"expected {cls.__name__}\")\n\nsites=(('\u03b2', -3., 0.), ('a', 3., 0.))\nsegments=((128,2.,-1.,0.),(128,0.,1.,2.),(128,2.,0.,0.5))\ngood=compile_sequence(sites, segments)\neffective=inspect_sequence(good)\nassert effective.sites == sites\nassert effective.segments == ((128,2.,-1.,0.),(128,0.,1.,0.),(128,2.,0.,0.5))\nassert effective.timeline==((0,128),(128,256),(256,384))\nassert effective.measurement=='ground-rydberg' and effective.rydberg_level==60 and effective.interaction_coeff==865723.02\nwith warnings.catch_warnings():\n    warnings.simplefilter('ignore')\n    rounded=inspect_sequence(compile_sequence(sites,((101,2.,0.,0.),)))\nassert rounded.duration_ns==104 and rounded.requested_durations_ns==(101,) and rounded.timeline==((0,104),)\nassert any('rounded up to 104' in msg for msg in rounded.warnings)\nthree=json.loads(good)\nthree['operations'][-1]['protocol']='min-delay'\ndelay=inspect_sequence(encoded(three))\nassert delay.timeline[-1][0] > 256\nassert delay.segments[-2][1:] == (0.,0.,0.)\nmodified=json.loads(good)\nmodified['device']['name']='fake'\nwrong_device=expect_exception(UnsupportedArtifact,encoded(modified))\nmodified=json.loads(good)\nmodified['operations'][0]['amplitude']['value']=99\ninvalid_amp=expect_exception(InvalidSequence,encoded(modified))\nmodified=json.loads(good)\nmodified['measurement']=None\nassert inspect_sequence(encoded(modified)).measurement is None\nmodified=json.loads(good)\nmodified['device']='AnalogDevice'\nlegacy=expect_exception(UnsupportedArtifact,encoded(modified))\nreject_duplicate=expect_exception(InvalidSequence,b'{\"version\":\"1\",\"version\":\"1\"}')\nreject_overflow=expect_exception(InvalidSequence,b'{\"x\":1e999}')\nabstain_depth=expect_exception(UnsupportedArtifact, b'{\"x\":'+b'['*26+b'0'+b']'*26+b'}')\nabstain_binary=expect_exception(UnsupportedArtifact,b'print(\"candidate module is opaque\")')\nlayout=RegisterLayout([(0,0),(6,0),(12,0),(18,0),(24,0)])\nreg=layout.define_register(*layout.get_traps_from_coordinates((0.,0.), (6.,0.)),qubit_ids=('second','first'))\nnative=pulser.Sequence(reg,AnalogDevice)\nnative.declare_channel('g','rydberg_global')\nnative.add(pulser.Pulse.ConstantPulse(128,2.,0.,0.),'g',protocol='no-delay')\nnative.measure('ground-rydberg')\nlayout_effective=inspect_sequence(native.to_abstract_repr().encode('utf-8'))\nassert layout_effective.sites == (('second',0.,0.),('first',6.,0.))\nassert layout_effective.sdk_limits['layout_present']\nprint(json.dumps({'duration_ns':effective.duration_ns,'timeline':effective.timeline,'device_sha256':effective.device_sha256,'rounded_timeline':rounded.timeline,'rounded_warnings':rounded.warnings,'implicit_gap_timeline':delay.timeline,'gap_duration_ns':delay.duration_ns,'bounds':effective.sdk_limits,'negative_sdk_rejections_or_abstentions':[wrong_device,legacy,invalid_amp,reject_duplicate,reject_overflow,abstain_depth,abstain_binary],'fixed_layout_verified':layout_effective.sites}))\n"
+      ],
+      "elapsed_s": 1.5230895419954322,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/Users/karimelhoudaigui/quantage/quantage-research/quantage/rydberg_sdk.py\", line 326, in inspect_sequence\n    sequence = pulser.Sequence.from_abstract_repr(text)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/sequence/sequence.py\", line 1965, in from_abstract_repr\n    return deserialize_abstract_sequence(obj_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/json/abstract_repr/deserializer.py\", line 589, in deserialize_abstract_sequence\n    validate_abstract_repr(obj_str, \"sequence\")\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/json/abstract_repr/validation.py\", line 133, in validate_abstract_repr\n    raise exc\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/json/abstract_repr/validation.py\", line 116, in validate_abstract_repr\n    _validate_with_jsonschema(obj, name)\n  File \"/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/json/abstract_repr/validation.py\", line 95, in _validate_with_jsonschema\n    _VALIDATORS[object_type].validate(obj)\n  File \"/opt/homebrew/lib/python3.11/site-packages/jsonschema/validators.py\", line 450, in validate\n    raise error\njsonschema.exceptions.ValidationError: {'version': '1', 'name': 'pulser-exported', 'register': [{'name': '\u03b2', 'x': -3.0, 'y': 0.0}, {'name': 'a', 'x': 3.0, 'y': 0.0}], 'channels': {'control': 'rydberg_global'}, 'variables': {}, 'operations': [{'op': 'pulse', 'channel': 'control', 'protocol': 'no-delay', 'amplitude': {'kind': 'constant', 'duration': 128, 'value': 2.0}, 'detuning': {'kind': 'constant', 'duration': 128, 'value': -1.0}, 'phase': 0.0, 'post_phase_shift': 0.0}, {'op': 'pulse', 'channel': 'control', 'protocol': 'no-delay', 'amplitude': {'kind': 'constant', 'duration': 128, 'value': 0.0}, 'detuning': {'kind': 'constant', 'duration': 128, 'value': 1.0}, 'phase': 2.0, 'post_phase_shift': 0.0}, \n[...truncated...]\nn'],\n                'type': 'object'}],\n     'description': 'Pulser import/export data structure.'}\n\nOn instance:\n    {'version': '1',\n     'name': 'pulser-exported',\n     'register': [{'name': '\u03b2', 'x': -3.0, 'y': 0.0},\n                  {'name': 'a', 'x': 3.0, 'y': 0.0}],\n     'channels': {'control': 'rydberg_global'},\n     'variables': {},\n     'operations': [{'op': 'pulse',\n                     'channel': 'control',\n                     'protocol': 'no-delay',\n                     'amplitude': {'kind': 'constant',\n                                   'duration': 128,\n                                   'value': 2.0},\n                     'detuning': {'kind': 'constant',\n                                  'duration': 128,\n                                  'value': -1.0},\n                     'phase': 0.0,\n                     'post_phase_shift': 0.0},\n                    {'op': 'pulse',\n                     'channel': 'control',\n                     'protocol': 'no-delay',\n                     'amplitude': {'kind': 'constant',\n                                   'duration': 128,\n                                   'value': 0.0},\n                     'detuning': {'kind': 'constant',\n                                  'duration': 128,\n                                  'value': 1.0},\n                     'phase': 2.0,\n                     'post_phase_shift': 0.0},\n                    {'op': 'pulse',\n                     'channel': 'control',\n                     'protocol': 'no-delay',\n                     'amplitude': {'kind': 'constant',\n                                   'duration': 128,\n                                   'value': 2.0},\n                     'detuning': {'kind': 'constant',\n                                  'duration': 128,\n                                  'value': 0.0},\n                     'phase': 0.5,\n                     'post_phase_shift': 0.0}],\n     'measurement': 'ground-rydberg',\n     'pulser_version': '1.9.0',\n     'device': 'AnalogDevice'}\n",
+      "peak_rss_bytes": 111099904,
+      "stderr_sha256": "6b0bb3e402cdb184743c64298fc8f1cd7a4a01d3709e6b4ca975df43479ca2e3"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "-c",
+        "\nimport json, warnings\nimport pulser\nfrom pulser.devices import AnalogDevice\nfrom pulser.register import RegisterLayout\nfrom quantage.rydberg_sdk import compile_sequence, inspect_sequence, InvalidSequence, UnsupportedArtifact\n\ndef encoded(item):\n    return json.dumps(item, ensure_ascii=False).encode('utf-8')\n\ndef expect_exception(cls, data):\n    try:\n        inspect_sequence(data)\n    except cls as reason:\n        return str(reason)\n    raise AssertionError(f\"expected {cls.__name__}\")\n\nsites=(('\u03b2', -3., 0.), ('a', 3., 0.))\nsegments=((128,2.,-1.,0.),(128,0.,1.,2.),(128,2.,0.,0.5))\ngood=compile_sequence(sites, segments)\neffective=inspect_sequence(good)\nassert effective.sites == sites\nassert effective.segments == ((128,2.,-1.,0.),(128,0.,1.,0.),(128,2.,0.,0.5))\nassert effective.timeline==((0,128),(128,256),(256,384))\nassert effective.measurement=='ground-rydberg' and effective.rydberg_level==60 and effective.interaction_coeff==865723.02\nwith warnings.catch_warnings():\n    warnings.simplefilter('ignore')\n    rounded=inspect_sequence(compile_sequence(sites,((101,2.,0.,0.),)))\nassert rounded.duration_ns==104 and rounded.requested_durations_ns==(101,) and rounded.timeline==((0,104),)\nassert any('rounded up to 104' in msg for msg in rounded.warnings)\nthree=json.loads(good)\nthree['operations'][-1]['protocol']='min-delay'\ndelay=inspect_sequence(encoded(three))\nassert delay.timeline[-1][0] > 256\nassert delay.segments[-2][1:] == (0.,0.,0.)\nmodified=json.loads(good)\nmodified['device']['name']='fake'\nwrong_device=expect_exception(UnsupportedArtifact,encoded(modified))\nmodified=json.loads(good)\nmodified['operations'][0]['amplitude']['value']=99\ninvalid_amp=expect_exception(InvalidSequence,encoded(modified))\nmodified=json.loads(good)\nmodified['measurement']=None\nassert inspect_sequence(encoded(modified)).measurement is None\nmodified=json.loads(good)\nmodified['device']='AnalogDevice'\nlegacy=expect_exception(UnsupportedArtifact,encoded(modified))\nreject_duplicate=expect_exception(InvalidSequence,b'{\"version\":\"1\",\"version\":\"1\"}')\nreject_overflow=expect_exception(InvalidSequence,b'{\"x\":1e999}')\nabstain_depth=expect_exception(UnsupportedArtifact, b'{\"x\":'+b'['*26+b'0'+b']'*26+b'}')\nabstain_binary=expect_exception(UnsupportedArtifact,b'print(\"candidate module is opaque\")')\nlayout=RegisterLayout([(0,0),(6,0),(12,0),(18,0),(24,0)])\nreg=layout.define_register(*layout.get_traps_from_coordinates((0.,0.), (6.,0.)),qubit_ids=('second','first'))\nnative=pulser.Sequence(reg,AnalogDevice)\nnative.declare_channel('g','rydberg_global')\nnative.add(pulser.Pulse.ConstantPulse(128,2.,0.,0.),'g',protocol='no-delay')\nnative.measure('ground-rydberg')\nlayout_effective=inspect_sequence(native.to_abstract_repr().encode('utf-8'))\nassert layout_effective.sites == (('second',0.,0.),('first',6.,0.))\nassert layout_effective.sdk_limits['layout_present']\nprint(json.dumps({'duration_ns':effective.duration_ns,'timeline':effective.timeline,'device_sha256':effective.device_sha256,'rounded_timeline':rounded.timeline,'rounded_warnings':rounded.warnings,'implicit_gap_timeline':delay.timeline,'gap_duration_ns':delay.duration_ns,'bounds':effective.sdk_limits,'negative_sdk_rejections_or_abstentions':[wrong_device,legacy,invalid_amp,reject_duplicate,reject_overflow,abstain_depth,abstain_binary],'fixed_layout_verified':layout_effective.sites}))\n"
+      ],
+      "elapsed_s": 1.6661995419999585,
+      "exit_code": 0,
+      "stdout": "{\"duration_ns\": 384, \"timeline\": [[0, 128], [128, 256], [256, 384]], \"device_sha256\": \"8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538\", \"rounded_timeline\": [[0, 104]], \"rounded_warnings\": [\"A duration of 101 ns is not a multiple of the channel's clock period (4 ns). It was rounded up to 104 ns.\"], \"implicit_gap_timeline\": [[0, 128], [128, 256], [468, 596]], \"gap_duration_ns\": 596, \"bounds\": {\"clock_period_ns\": 4, \"min_duration_ns\": 16, \"max_pulse_duration_ns\": 100000000, \"max_sequence_duration_ns\": 6000, \"max_amp_rad_us\": 12.566370614359172, \"max_abs_detuning_rad_us\": 125.66370614359172, \"min_atom_distance_um\": 5, \"max_radial_distance_um\": 38, \"requires_layout_for_qpu\": true, \"layout_present\": false}, \"negative_sdk_rejections_or_abstentions\": [\"artifact Device does not match the pinned AnalogDevice\", \"artifact Device does not match the pinned AnalogDevice\", \"Pulser rejected the sequence: The pulse's amplitude goes over the maximum value allowed for the chosen channel.\", \"duplicate JSON key: 'version'\", \"JSON number needs a finite value\", \"JSON nesting exceeds 24 levels\", \"artifact is not a Pulser abstract JSON object\"], \"fixed_layout_verified\": [[\"second\", 0.0, 0.0], [\"first\", 6.0, 0.0]]}\n",
+      "stderr": "",
+      "peak_rss_bytes": 110919680
+    }
+  ]
+}

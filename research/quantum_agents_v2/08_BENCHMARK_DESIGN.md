@@ -1,33 +1,26 @@
-# Conception du benchmark quantique — développement seulement
+# Benchmark prospectif — données requises
 
-## Unité d'évaluation
+Le cadre couvre des demandes avec contrat fourni, et les candidats effectivement produits par une version figée du toolkit. Pour prévoir le dénominateur en usage, inscrire une demande avant la génération. Un seul candidat initial par demande dans l'analyse principale; aucun remplacement après timeout, sortie absente, contrat ambigu ou non inspection. L'unité d'appariement est la demande et son candidat initial, quand il existe. L'unité de séparation et d'échantillonnage est la famille d'intentions.
 
-Une requête dans une langue, un jeu de données de géométrie/contrôle, les informations de plateforme/budget explicitement données, une référence sémantique indépendante et un statut pré-étiqueté parmi `supported`, `ambiguous`, `contradictory`, `outside_scope`. Les cas sont groupés par intention de base afin de réserver des groupes et genres linguistiques entiers dans une future évaluation.
+| Partition | Source et usage |
+|---|---|
+| Développement | Exemples publics Pasqal, C13, fixtures et mutations discriminantes. Familles connues. Chaque mutation doit toucher effectivement l'obligation visée; transformations équivalentes comme contrôles positifs. Les erreurs injectées estiment une sensibilité conditionnelle, pas leur fréquence dans des générations naturelles. |
+| Pilote exploratoire | Nouvelles familles déclarées avant exécution. Étudier notamment export, taux d'observation déclarative, reproductibilité des contrôles, étiquetage et coûts. Les cas et seuils restent hors test final si utilisés pour régler un composant. |
+| Test réservé | Nouvelles familles selon critères prospectifs de géométrie, structures de segments et intentions/observables. Même famille pour variantes linguistiques, permutations, paramètres et mutations apparentées. Version, composition, provenance, seeds et allocation gelées avant accès. Séparer par famille d'intentions; mesurer ou annoncer si une famille teste aussi géométrie ou opération nouvelle. |
 
-## Familles candidates
+## Annotation et arbitrage
 
-1. Extraction et conversion unités.
-2. Géométrie, distances et interactions pair-à-pair.
-3. Hamiltonien, phase, signe et état initial.
-4. Observable et calcul de distribution.
-5. Séquence Pulser, contrainte de clock/normalisation et canal.
-6. Choix de calcul ex ante et abstention.
-7. Généralisation à des combinaisons / formulations linguistiques non vues.
+Un rôle fixe et valide le contrat à partir des sources avant le candidat. Pour le gold, deux annotateurs distincts de l'auteur des cas, de la génération et de l'implémentation étiquettent indépendamment la catégorie puis expertisent les données du candidat à l'aveugle des décisions de bras. Un arbitre distinct résout les désaccords documentés; journaliser accord brut, matrice de désaccord et nombre restant indéterminé par catégorie. Les artefacts sans sortie sont tracés comme tels; pour les candidats existants mais non décidables, conserver les inconnus avec bornes. Aucun annotateur humain n'est engagé pour l'instant. Avant essai, vérifier accès et isolation du gold; les rôles techniques n'avaliseront pas seuls le gold final.
 
-Le développement commence par une tâche à trois atomes non colinéaires et des contrôles ciblés (durée clock, layout, distances, champs manquants), sans prétendre couvrir les sept familles.
+| Catégorie avant scoring | Décision correcte prévue |
+|---|---|
+| Contrat résolu, candidat fidèle et profil satisfait | Acceptation dans le profil. |
+| Contrat résolu, contradiction déterminante établie | Rejet avec obligation et témoin. |
+| Demande ambiguë, obligation déterminante non résolue | Abstention et clarification ciblée. |
+| Contrat contradictoire de manière démontrable | Rejet avec preuve de contradiction avant toute acceptation. Si interprétation contradictoire seulement soupçonnée, abstention. |
+| Demande ou artefact hors profil sans contradiction démontrée | Abstention avec motif. |
+| Pas de sortie, incident ou preuve non accessible | Aucun service accepté, incident/abstention distincte. |
 
-Les sondes 101→104 ns et registre sans layout ont déjà été observées dans C13; elles sont des contrôles de régression historiques uniquement et sont exclues de tout score de développement/évaluation présenté comme nouveau. Toute étude scorée doit utiliser des demandes et cas distincts, annotés indépendamment.
+Une acceptation en présence d'une catégorie qui n'autorise pas l'acceptation compte comme erreur établie si le gold est déterminé. Sur gold inconnu, borne basse et haute. Le coût de préparation/arbitrage des contrats et celui du gold sont mesurés séparément. La fidélité de bout en bout nécessiterait en plus une évaluation indépendante du contrat par rapport au texte.
 
-## Annotations et références
-
-L'auteur de cas et l'annotateur de la référence doivent être des rôles séparés. Le relecteur vérifie les étiquettes avant exposition au modèle. Les références dérivent d'une spécification physique formelle et d'un oracle numérique indépendant; elles ne sont pas générées par le modèle évalué. Les sorties de même auteur ne sont pas décrites comme « indépendantes » sans preuve.
-
-Le test réservé, s'il est approuvé plus tard, ne doit pas être consulté pendant développement, prompts ou choix de seuils. Dans cette exécution de Phase 2 aucun fichier/résultat de test réservé ne sera créé ou ouvert.
-
-## Mesures
-
-Rapporter tableaux de confusion multi-classes, dénominateurs, fidélité sémantique exacte, taux d'acceptation erronée, couverture correcte, risque sélectif, résultats par famille, succès SDK, divergence entre durée demandée/effective, erreurs d'observable, temps/tokens et coût local. Les incertitudes sont calculées par groupes appariés si les hypothèses le permettent; aucune généralisation à une population naturelle n'est revendiquée sans plan d'échantillonnage.
-
-## Taille et puissance
-
-Aucun effectif de test n'est fixé à partir de la seule disponibilité de compute. Le nombre de groupes, répétitions et seuils nécessitent une taille d'effet minimale scientifiquement pertinente et précision/statistiques définies avec supervision humaine. Tant que cela manque, le protocole test réservé n'est pas gelé.
+Aucun fichier de données pour P2 n'est gelé ou consulté dans le dossier de décision. C13 est connu, et C23 reste réservé. [Protocole](09_EXPERIMENT_PROTOCOL.md).

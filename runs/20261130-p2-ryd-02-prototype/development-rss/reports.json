@@ -1,0 +1,3769 @@
+{
+  "duration_seconds": 2.709670707990881,
+  "inference_calls": 0,
+  "issues": [],
+  "native_no_modulation_diagnostic": {
+    "atol": 1e-10,
+    "max_step_us": 0.001,
+    "results": [
+      {
+        "absolute_error": 2.783620762336625e-06,
+        "duration_seconds": 0.02849970801617019,
+        "id": "rabi",
+        "norm_error": 1.7743311264695194e-09,
+        "population": 0.9999972163792377,
+        "status": "finished",
+        "target": 1.0
+      },
+      {
+        "absolute_error": 4.348378772389694e-06,
+        "duration_seconds": 0.025740375014720485,
+        "id": "ramsey",
+        "norm_error": 1.9395723915849317e-09,
+        "population": 0.9999956516212276,
+        "status": "finished",
+        "target": 1.0
+      }
+    ],
+    "rtol": 1e-10,
+    "sampling_rate": 1.0
+  },
+  "pair_discrimination": {
+    "zeta_alpha": 0.012926067582259705,
+    "zeta_mid": 0.04492962373034985
+  },
+  "qpu_jobs": 0,
+  "results": [
+    {
+      "analytic_target": 1.0,
+      "diagnostic": null,
+      "duration_seconds": 0.029801249998854473,
+      "expected": "ACCEPT_WITHIN_SCOPE",
+      "id": "rabi",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 0.0
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 320,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 2.220446049250313e-16,
+                "observable_error": 2.220446049250313e-16,
+                "probability_error": 2.220446049250313e-16,
+                "state_error": 1.2738115944464653e-16
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 320,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            320
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              320,
+              9.817477042468104,
+              0.0,
+              0.318
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              320
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "754987c2e23a9f16a60531c15efaba664085b72a44e5b447ff463b27bd63d8a0",
+          "declaration": "85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "735a692fe5d3bafab0042aa80d73fc64c6cad93b974ced6813aac38caaf1b278",
+          "source": "9f79ab64503b96de09c07f12d2e127df035a54178c9b29847c1ab40471988be2"
+        },
+        "metrics": {
+          "effective_observable": 0.9999999999999998,
+          "effective_probabilities": [
+            8.185202263645752e-34,
+            0.9999999999999998
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 2.220446049250313e-16,
+          "observable_error": 2.220446049250313e-16,
+          "operator_relative_error": 0.0,
+          "probability_error": 2.220446049250313e-16,
+          "reference_observable": 1.0,
+          "reference_probabilities": [
+            0.0,
+            1.0
+          ],
+          "state_error": 1.2738115944464653e-16
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": 1.0,
+      "diagnostic": null,
+      "duration_seconds": 0.01007854100316763,
+      "expected": "ACCEPT_WITHIN_SCOPE",
+      "id": "explicit-units",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 0.0
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 320,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 2.220446049250313e-16,
+                "observable_error": 2.220446049250313e-16,
+                "probability_error": 2.220446049250313e-16,
+                "state_error": 1.2738115944464653e-16
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 320,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            320
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              320,
+              9.817477042468104,
+              0.0,
+              0.318
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              320
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "0fb17ae7756f087a92f2dfec1567ab78f39ec56fc341d2b3b47a89f5235ffb2e",
+          "declaration": "85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "735a692fe5d3bafab0042aa80d73fc64c6cad93b974ced6813aac38caaf1b278",
+          "source": "7ba4aaa98d8ea6d7acba78221908feb50e2cdf432657efee76886855c7b42223"
+        },
+        "metrics": {
+          "effective_observable": 0.9999999999999998,
+          "effective_probabilities": [
+            8.185202263645752e-34,
+            0.9999999999999998
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 2.220446049250313e-16,
+          "observable_error": 2.220446049250313e-16,
+          "operator_relative_error": 0.0,
+          "probability_error": 2.220446049250313e-16,
+          "reference_observable": 1.0,
+          "reference_probabilities": [
+            0.0,
+            1.0
+          ],
+          "state_error": 1.2738115944464653e-16
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": 1.0,
+      "diagnostic": null,
+      "duration_seconds": 0.01234362501418218,
+      "expected": "ACCEPT_WITHIN_SCOPE",
+      "id": "ramsey",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 0.0
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 384,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 8.881784197001252e-16,
+                "observable_error": 1.3322676295501878e-15,
+                "probability_error": 1.3322676295501878e-15,
+                "state_error": 6.685784682198802e-16
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 384,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            128,
+            128,
+            128
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              128,
+              12.271846303085129,
+              0.0,
+              0.0
+            ],
+            [
+              128,
+              0.0,
+              12.271846303085129,
+              0.0
+            ],
+            [
+              128,
+              12.271846303085129,
+              0.0,
+              1.5707963267948966
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              128
+            ],
+            [
+              128,
+              256
+            ],
+            [
+              256,
+              384
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "12ddb5c208a9e422fb39d14132251511c6a50381acbdc414f6e05ad8b6fae5aa",
+          "declaration": "61a25238b498b804551e45300c30f3fee1c4b93c1a65f14baeea2d53d0a4613b",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "0f10f6f4a6ac46a4170c7846ce91c9cf551c14c0905f1e538100d674971e2dfd",
+          "source": "a59071f843efa4c95a21e8ee74fb19bb3fb1bdb1a7f90f52db55d841bd5dce69"
+        },
+        "metrics": {
+          "effective_observable": 0.9999999999999991,
+          "effective_probabilities": [
+            1.8579638000818792e-32,
+            0.9999999999999991
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 8.881784197001252e-16,
+          "observable_error": 1.3322676295501878e-15,
+          "operator_relative_error": 0.0,
+          "probability_error": 1.3322676295501878e-15,
+          "reference_observable": 1.0000000000000004,
+          "reference_probabilities": [
+            1.232595164407831e-32,
+            1.0000000000000004
+          ],
+          "state_error": 6.685784682198802e-16
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sequence.fidelity",
+      "duration_seconds": 0.010944833018584177,
+      "expected": "REJECT",
+      "id": "phase-sign",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": {
+              "expected": 1.5707963267948966,
+              "observed": 4.71238898038469,
+              "path": "effective.samples[256ns].phase_rad",
+              "tolerance": 1e-09
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 384,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 384,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            128,
+            128,
+            128
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              128,
+              12.271846303085129,
+              0.0,
+              0.0
+            ],
+            [
+              128,
+              0.0,
+              12.271846303085129,
+              0.0
+            ],
+            [
+              128,
+              12.271846303085129,
+              0.0,
+              4.71238898038469
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              128
+            ],
+            [
+              128,
+              256
+            ],
+            [
+              256,
+              384
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "4d28edae374d2b400e91a562a392e459dc0361ee7ea199559ccbf1642f142de6",
+          "declaration": "61a25238b498b804551e45300c30f3fee1c4b93c1a65f14baeea2d53d0a4613b",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "4ee9e7c2d5b8b0148f50e6901d2432143a2fad7f6c75d4877988fc6c318dbf33",
+          "source": "66f4afea2945a487c262503468f4c47a9120ef8684b5b8b03c15281d33d75d55"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sequence.fidelity",
+      "duration_seconds": 0.010863333009183407,
+      "expected": "REJECT",
+      "id": "detuning-sign",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": {
+              "expected": 12.271846303085129,
+              "observed": -12.271846303085129,
+              "path": "effective.samples[128ns].detuning_rad_us",
+              "tolerance": [
+                1e-09,
+                1e-10
+              ]
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 384,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 384,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            128,
+            128,
+            128
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              128,
+              12.271846303085129,
+              0.0,
+              0.0
+            ],
+            [
+              128,
+              0.0,
+              -12.271846303085129,
+              0.0
+            ],
+            [
+              128,
+              12.271846303085129,
+              0.0,
+              1.5707963267948966
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              128
+            ],
+            [
+              128,
+              256
+            ],
+            [
+              256,
+              384
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "e260277031de2ae1cb379167f7adb67c99770f979f58694029032d81d87523be",
+          "declaration": "61a25238b498b804551e45300c30f3fee1c4b93c1a65f14baeea2d53d0a4613b",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "ac9269a37cce0c2cf021d8cffa7eb5f9efd4b3b3302328c9c2063b7dc9fad9d8",
+          "source": "87602eab8c150a9e517aa5877eb4ad44f3bb23bd7319fd6e84efa9686a7f0dd5"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": null,
+      "duration_seconds": 0.011867582972627133,
+      "expected": "ACCEPT_WITHIN_SCOPE",
+      "id": "asymmetric-pair",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 2.4668819184801726e-16
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 468,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 1.4432899320127035e-15,
+                "observable_error": 1.457167719820518e-16,
+                "probability_error": 2.914335439641036e-16,
+                "state_error": 1.0718485627851163e-15
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 468,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            176,
+            292
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              176,
+              2.1,
+              -1.5,
+              0.37
+            ],
+            [
+              292,
+              3.2,
+              1.5,
+              5.383185307179586
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "mid",
+              2.0,
+              6.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              176
+            ],
+            [
+              176,
+              468
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "a0269311a9bda3a8df8077e169b9ca59a3ab868cd5278debb9ed805b9ee35e4f",
+          "declaration": "422fce4469e87c942dd8415877008e4818bb6599417d73d1f8bb5b573fdc1f9c",
+          "observable": "33085a57ef694cadaead3fc563d8fc1d48102324f20c0e7a1af197b399f19925",
+          "sequence": "380a56197b75efa432415cf7b91cbd7e2bb04a2d1d9268d2db05ab6f702a6c7b",
+          "source": "55e225e407883fe8792b9337ae3c05a23016ea0ad98e381a25fa9d32257c09a3"
+        },
+        "metrics": {
+          "effective_observable": 0.044929623730349706,
+          "effective_probabilities": [
+            0.4832477432205625,
+            0.1128115382316427,
+            0.12809069452337193,
+            0.07834376332150503,
+            0.14022365214661628,
+            0.044356540974042014,
+            0.012352984825951985,
+            0.0005730827563076949
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 1.4432899320127035e-15,
+          "observable_error": 1.457167719820518e-16,
+          "operator_relative_error": 2.4668819184801726e-16,
+          "probability_error": 2.914335439641036e-16,
+          "reference_observable": 0.04492962373034985,
+          "reference_probabilities": [
+            0.48324774322056224,
+            0.11281153823164299,
+            0.12809069452337182,
+            0.07834376332150494,
+            0.14022365214661636,
+            0.04435654097404215,
+            0.012352984825952009,
+            0.0005730827563076965
+          ],
+          "state_error": 1.0718485627851163e-15
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": null,
+      "duration_seconds": 0.011214375001145527,
+      "expected": "ACCEPT_WITHIN_SCOPE",
+      "id": "register-permutation",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 2.4668819184801726e-16
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 468,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 6.661338147750939e-16,
+                "observable_error": 6.938893903907228e-17,
+                "probability_error": 3.3306690738754696e-16,
+                "state_error": 9.887166744673682e-16
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 468,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            176,
+            292
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              176,
+              2.1,
+              -1.5,
+              0.37
+            ],
+            [
+              292,
+              3.2,
+              1.5,
+              5.383185307179586
+            ]
+          ],
+          "sites": [
+            [
+              "mid",
+              2.0,
+              6.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              176
+            ],
+            [
+              176,
+              468
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "a19e711852d5c9bcc2653be2c28cdc174ccded55a85594ebbe43033814330431",
+          "declaration": "8a614df1c25349437072e5c1debbc0ad1d14965712f5abc20b3d6a73c2a29bef",
+          "observable": "33085a57ef694cadaead3fc563d8fc1d48102324f20c0e7a1af197b399f19925",
+          "sequence": "9acaa8bb5af00657617be0b6e82ead6b7328e0694d29dd9b39dd4f2ece978a66",
+          "source": "c55f3b13f9afa7347ef47be70d70b9119d99054686f7b8c8d904fb78a1ebc12d"
+        },
+        "metrics": {
+          "effective_observable": 0.04492962373034978,
+          "effective_probabilities": [
+            0.4832477432205626,
+            0.11281153823164308,
+            0.1280906945233719,
+            0.07834376332150499,
+            0.14022365214661622,
+            0.04435654097404209,
+            0.012352984825952004,
+            0.0005730827563076955
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 6.661338147750939e-16,
+          "observable_error": 6.938893903907228e-17,
+          "operator_relative_error": 2.4668819184801726e-16,
+          "probability_error": 3.3306690738754696e-16,
+          "reference_observable": 0.04492962373034985,
+          "reference_probabilities": [
+            0.48324774322056224,
+            0.11281153823164299,
+            0.12809069452337182,
+            0.07834376332150494,
+            0.14022365214661636,
+            0.04435654097404215,
+            0.012352984825952009,
+            0.0005730827563076965
+          ],
+          "state_error": 9.887166744673682e-16
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": 0.0,
+      "diagnostic": null,
+      "duration_seconds": 0.011303375009447336,
+      "expected": "ACCEPT_WITHIN_SCOPE",
+      "id": "four-sites-ground",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 2.1751933725061896e-16
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 128,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 0.0,
+                "observable_error": 0.0,
+                "probability_error": 0.0,
+                "state_error": 0.0
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 128,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            128
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              128,
+              0.0,
+              3.0,
+              0.0
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "mid",
+              2.0,
+              6.0
+            ],
+            [
+              "extra",
+              -5.0,
+              2.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              128
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "c0f2998263b8cfdcf95cf97bd6e586946a834307f9daeb7b6802bd878fe2cea2",
+          "declaration": "611b08dffedadf1c2af235bc01a2bb64c498f202e0b6deebbb00278fd2f338bf",
+          "observable": "75b06ba6c69ff9a9170fda3c60ad51b79df0acac4a9f5781e81198569231a5ff",
+          "sequence": "bd0f4bb933661b886e524f6d6ec5831ec83649203f0a62ecafa9acc2cf560545",
+          "source": "8ca623404c92ddc8b6b062f2ed6dd1b1dbe6714f718faba535c132d0d043e5d8"
+        },
+        "metrics": {
+          "effective_observable": 0.0,
+          "effective_probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 0.0,
+          "observable_error": 0.0,
+          "operator_relative_error": 2.1751933725061896e-16,
+          "probability_error": 0.0,
+          "reference_observable": 0.0,
+          "reference_probabilities": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state_error": 0.0
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "declaration.fidelity",
+      "duration_seconds": 0.011571665992960334,
+      "expected": "REJECT",
+      "id": "double-c6-conversion",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": {
+              "expected": 865723.02,
+              "observed": 137784.09798144377,
+              "path": "declaration.c6_ang",
+              "tolerance": null
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 2.4668819184801726e-16
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 468,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 1.4432899320127035e-15,
+                "observable_error": 1.457167719820518e-16,
+                "probability_error": 2.914335439641036e-16,
+                "state_error": 1.0718485627851163e-15
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 468,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            176,
+            292
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              176,
+              2.1,
+              -1.5,
+              0.37
+            ],
+            [
+              292,
+              3.2,
+              1.5,
+              5.383185307179586
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "mid",
+              2.0,
+              6.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              176
+            ],
+            [
+              176,
+              468
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "671901f6160f44fc44f3c4cef68fefc4a4326d70c6d161fe95590a17de618411",
+          "declaration": "aae0bf573c5ee5a63437719a83be780ed3c80406e304a11e3dc0de62daabf0ce",
+          "observable": "33085a57ef694cadaead3fc563d8fc1d48102324f20c0e7a1af197b399f19925",
+          "sequence": "380a56197b75efa432415cf7b91cbd7e2bb04a2d1d9268d2db05ab6f702a6c7b",
+          "source": "ad84c646fff4422e42138d6e62a9b4ffbdc707718a49fdb5c77ac6444b124d16"
+        },
+        "metrics": {
+          "effective_observable": 0.044929623730349706,
+          "effective_probabilities": [
+            0.4832477432205625,
+            0.1128115382316427,
+            0.12809069452337193,
+            0.07834376332150503,
+            0.14022365214661628,
+            0.044356540974042014,
+            0.012352984825951985,
+            0.0005730827563076949
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 1.4432899320127035e-15,
+          "observable_error": 1.457167719820518e-16,
+          "operator_relative_error": 2.4668819184801726e-16,
+          "probability_error": 2.914335439641036e-16,
+          "reference_observable": 0.04492962373034985,
+          "reference_probabilities": [
+            0.48324774322056224,
+            0.11281153823164299,
+            0.12809069452337182,
+            0.07834376332150494,
+            0.14022365214661636,
+            0.04435654097404215,
+            0.012352984825952009,
+            0.0005730827563076965
+          ],
+          "state_error": 1.0718485627851163e-15
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sequence.fidelity",
+      "duration_seconds": 0.009163790993625298,
+      "expected": "REJECT",
+      "id": "missing-angular-factor",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": {
+              "expected": 9.817477042468104,
+              "observed": 1.5625,
+              "path": "effective.samples[0ns].omega_rad_us",
+              "tolerance": [
+                1e-09,
+                1e-10
+              ]
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 320,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 320,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            320
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              320,
+              1.5625,
+              0.0,
+              0.318
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              320
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "d403fe96e34e477fd051876dde7f9727542cb9ceed2342561742a84d634c2ef3",
+          "declaration": "85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "3e904dfe58ab9f4f6115ecdb2a73d2d19d1eb26810cd4c7d13e2ba00d444da13",
+          "source": "6b9d488135dedbdf91dbfedda5eaaae537fe5759c05c7ad91c1ecd70fc6e37bd"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "declaration.structure",
+      "duration_seconds": 0.0003669589932542294,
+      "expected": "REJECT",
+      "id": "duration-factor-thousand",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": {
+              "reason": "segment duration does not represent a positive integral ns count"
+            },
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L1",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L4",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L5",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": null,
+        "inputs_sha256": {
+          "contract": "3544dcb786be1adeeefaab19b0c7d95cfba110a7d39793f17ebffe06baafadaf",
+          "declaration": "716b70a799b92b70e83d2e3c5a4a57e43ef19ce23ab9b1e0a3f0d37c04017548",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "735a692fe5d3bafab0042aa80d73fc64c6cad93b974ced6813aac38caaf1b278",
+          "source": "831e0b18bc5a128ac96a665ffd4c6e2c07a966de0194bfab6f8f31ed770b0a05"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sequence.fidelity",
+      "duration_seconds": 0.009381249983562157,
+      "expected": "REJECT",
+      "id": "historical-clock-rounding",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": {
+              "expected": 100,
+              "observed": 104,
+              "path": "effective.duration_ns",
+              "tolerance": 0
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 104,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": [
+                "A duration of 101 ns is not a multiple of the channel's clock period (4 ns). It was rounded up to 104 ns."
+              ]
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 104,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            101
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              104,
+              2.1,
+              0.0,
+              0.0
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              104
+            ]
+          ],
+          "warnings": [
+            "A duration of 101 ns is not a multiple of the channel's clock period (4 ns). It was rounded up to 104 ns."
+          ]
+        },
+        "inputs_sha256": {
+          "contract": "830e0595a62bbd45bfc238772a8edc2472f1ee78eb653184ebd98a20fcab8915",
+          "declaration": "08b7f455ee8000ea65312de89dde6b9f9d133b10c59545880ae748e4b07f61b8",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "d15fef3ffceb35b1cd37f0c83d7dbc79d2286a872b619467bd3f350f58263c88",
+          "source": "bad4349abaca72ca7d2d72fdc382486228903ec727c8b1ef7e2ea9c3a323aa6a"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sequence.fidelity",
+      "duration_seconds": 0.011052042013034225,
+      "expected": "REJECT",
+      "id": "phase-scheduling-buffer",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": {
+              "expected": 468,
+              "observed": 808,
+              "path": "effective.duration_ns",
+              "tolerance": 0
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 808,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 808,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            176,
+            292
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              176,
+              2.1,
+              -1.5,
+              0.37
+            ],
+            [
+              340,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              292,
+              3.2,
+              1.5,
+              5.383185307179586
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "mid",
+              2.0,
+              6.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              176
+            ],
+            [
+              516,
+              808
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "135707c299c79935775d69aff6d73565eee3b7c1453c7f84be1f769eff577b0f",
+          "declaration": "422fce4469e87c942dd8415877008e4818bb6599417d73d1f8bb5b573fdc1f9c",
+          "observable": "33085a57ef694cadaead3fc563d8fc1d48102324f20c0e7a1af197b399f19925",
+          "sequence": "3348b3efde6cad253d082d77f000bf75f7170434b032532d3ec751d94eade7b4",
+          "source": "bd0c778d6d073759b704c38f94631aa07702cbe7e2517b8bde14d3467c1aae61"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "observable.execution",
+      "duration_seconds": 0.023895167018054053,
+      "expected": "REJECT",
+      "id": "changed-pair",
+      "mocked_fault": false,
+      "repair": true,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": {
+              "expected": {
+                "kind": "pair_coexcitation",
+                "sites": [
+                  "mid",
+                  "zeta"
+                ]
+              },
+              "observed": {
+                "kind": "pair_coexcitation",
+                "sites": [
+                  "alpha",
+                  "zeta"
+                ]
+              },
+              "path": "observable.execution",
+              "tolerance": null
+            },
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "FAIL"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 2.4668819184801726e-16
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 468,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 1.4432899320127035e-15,
+                "observable_error": 1.457167719820518e-16,
+                "probability_error": 2.914335439641036e-16,
+                "state_error": 1.0718485627851163e-15
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 468,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            176,
+            292
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              176,
+              2.1,
+              -1.5,
+              0.37
+            ],
+            [
+              292,
+              3.2,
+              1.5,
+              5.383185307179586
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "mid",
+              2.0,
+              6.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              176
+            ],
+            [
+              176,
+              468
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "e3e9c092b15d15eb41b1338f2136796eb16ba36963eb6b4aafa16d488bf619bc",
+          "declaration": "422fce4469e87c942dd8415877008e4818bb6599417d73d1f8bb5b573fdc1f9c",
+          "observable": "6be7e7509e68ee66615a271451d703bd0dd583c1ab4370a9baec4bacca2f9f16",
+          "sequence": "380a56197b75efa432415cf7b91cbd7e2bb04a2d1d9268d2db05ab6f702a6c7b",
+          "source": "0f8310c6e8889c542f2b02a207febc0ca8b3e91ef240a2484dd48374b7c385d6"
+        },
+        "metrics": {
+          "effective_observable": 0.044929623730349706,
+          "effective_probabilities": [
+            0.4832477432205625,
+            0.1128115382316427,
+            0.12809069452337193,
+            0.07834376332150503,
+            0.14022365214661628,
+            0.044356540974042014,
+            0.012352984825951985,
+            0.0005730827563076949
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 1.4432899320127035e-15,
+          "observable_error": 1.457167719820518e-16,
+          "operator_relative_error": 2.4668819184801726e-16,
+          "probability_error": 2.914335439641036e-16,
+          "reference_observable": 0.04492962373034985,
+          "reference_probabilities": [
+            0.48324774322056224,
+            0.11281153823164299,
+            0.12809069452337182,
+            0.07834376332150494,
+            0.14022365214661636,
+            0.04435654097404215,
+            0.012352984825952009,
+            0.0005730827563076965
+          ],
+          "state_error": 1.0718485627851163e-15
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": true,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "REJECT"
+      },
+      "revised_report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "hermiticity_relative_error": 0.0,
+                "operator_relative_error": 2.4668819184801726e-16
+              },
+              "tolerances": {
+                "hermiticity_relative_error": 1e-12,
+                "operator_relative_error": 1e-09
+              }
+            },
+            "execution": "finished",
+            "level": "L3",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "duration_ns": 468,
+              "modulation": false,
+              "pulser_version": "1.9.0",
+              "warnings": []
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L5",
+            "limits": "local AnalogDevice only; no backend or calibration check",
+            "status": "PASS"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": {
+              "reason": "within development tolerances",
+              "residuals": {
+                "norm_error": 1.4432899320127035e-15,
+                "observable_error": 1.457167719820518e-16,
+                "probability_error": 2.914335439641036e-16,
+                "state_error": 1.0718485627851163e-15
+              },
+              "tolerances": {
+                "norm_error": 1e-08,
+                "observable_error": 1e-08,
+                "probability_error": 1e-08,
+                "state_error": 1e-08
+              }
+            },
+            "execution": "finished",
+            "level": "L6",
+            "limits": "ideal sampled commands with zero-order hold; observable from the reference contract",
+            "status": "PASS"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": {
+          "basis": "ground-rydberg",
+          "channel": "rydberg_global",
+          "device_sha256": "8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538",
+          "duration_ns": 468,
+          "interaction_coeff": 865723.02,
+          "measurement": "ground-rydberg",
+          "pulser_version": "1.9.0",
+          "requested_durations_ns": [
+            176,
+            292
+          ],
+          "rydberg_level": 60,
+          "sdk_limits": {
+            "clock_period_ns": 4,
+            "layout_present": false,
+            "max_abs_detuning_rad_us": 125.66370614359172,
+            "max_amp_rad_us": 12.566370614359172,
+            "max_pulse_duration_ns": 100000000,
+            "max_radial_distance_um": 38,
+            "max_sequence_duration_ns": 6000,
+            "min_atom_distance_um": 5,
+            "min_duration_ns": 16,
+            "requires_layout_for_qpu": true
+          },
+          "segments": [
+            [
+              176,
+              2.1,
+              -1.5,
+              0.37
+            ],
+            [
+              292,
+              3.2,
+              1.5,
+              5.383185307179586
+            ]
+          ],
+          "sites": [
+            [
+              "zeta",
+              0.0,
+              0.0
+            ],
+            [
+              "alpha",
+              6.0,
+              0.0
+            ],
+            [
+              "mid",
+              2.0,
+              6.0
+            ]
+          ],
+          "timeline": [
+            [
+              0,
+              176
+            ],
+            [
+              176,
+              468
+            ]
+          ],
+          "warnings": []
+        },
+        "inputs_sha256": {
+          "contract": "e3e9c092b15d15eb41b1338f2136796eb16ba36963eb6b4aafa16d488bf619bc",
+          "declaration": "422fce4469e87c942dd8415877008e4818bb6599417d73d1f8bb5b573fdc1f9c",
+          "observable": "33085a57ef694cadaead3fc563d8fc1d48102324f20c0e7a1af197b399f19925",
+          "sequence": "380a56197b75efa432415cf7b91cbd7e2bb04a2d1d9268d2db05ab6f702a6c7b",
+          "source": "0f8310c6e8889c542f2b02a207febc0ca8b3e91ef240a2484dd48374b7c385d6"
+        },
+        "metrics": {
+          "effective_observable": 0.044929623730349706,
+          "effective_probabilities": [
+            0.4832477432205625,
+            0.1128115382316427,
+            0.12809069452337193,
+            0.07834376332150503,
+            0.14022365214661628,
+            0.044356540974042014,
+            0.012352984825951985,
+            0.0005730827563076949
+          ],
+          "hermiticity_relative_error": 0.0,
+          "norm_error": 1.4432899320127035e-15,
+          "observable_error": 1.457167719820518e-16,
+          "operator_relative_error": 2.4668819184801726e-16,
+          "probability_error": 2.914335439641036e-16,
+          "reference_observable": 0.04492962373034985,
+          "reference_probabilities": [
+            0.48324774322056224,
+            0.11281153823164299,
+            0.12809069452337182,
+            0.07834376332150494,
+            0.14022365214661636,
+            0.04435654097404215,
+            0.012352984825952009,
+            0.0005730827563076965
+          ],
+          "state_error": 1.0718485627851163e-15
+        },
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ACCEPT_WITHIN_SCOPE"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "observable.structure",
+      "duration_seconds": 0.0004666250024456531,
+      "expected": "ABSTAIN",
+      "id": "total-instead-of-density",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": {
+              "reason": "observable 'total_population' is outside the declarative profile"
+            },
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L4",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L5",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": null,
+        "inputs_sha256": {
+          "contract": "26ca9e1b417e70f86988c0f15afd332f2da81bcc4cd3edaae81dc67d682e227e",
+          "declaration": "611b08dffedadf1c2af235bc01a2bb64c498f202e0b6deebbb00278fd2f338bf",
+          "observable": "f9731cdd57f525ddeb06c1285e7ce167ff87042b2e95b09487ccf326b66ee514",
+          "sequence": "bd0f4bb933661b886e524f6d6ec5831ec83649203f0a62ecafa9acc2cf560545",
+          "source": "8a839db6116f2a59e21c6d73d3e29cc36915bac9007d0583915f41b1b15e8cfa"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ABSTAIN"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "reference.structure",
+      "duration_seconds": 0.00032704099430702627,
+      "expected": "ABSTAIN",
+      "id": "unresolved-contract",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": {
+              "reason": "unresolved questions: Unité de commande non arbitrée."
+            },
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L4",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L5",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": null,
+        "inputs_sha256": {
+          "contract": "d7e51e2cba1268b1c584eecdd240274b4b5fd090745dadbb8c087dcb6dccb0a1",
+          "declaration": "85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "735a692fe5d3bafab0042aa80d73fc64c6cad93b974ced6813aac38caaf1b278",
+          "source": "17304a8a11fb030dfbc5c13675f9f189dc7e375bde08e8447e56c3096a44fd9c"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ABSTAIN"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sdk.extraction",
+      "duration_seconds": 0.00043033299152739346,
+      "expected": "ABSTAIN",
+      "id": "opaque-python",
+      "mocked_fault": false,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "reason": "artifact is not a Pulser abstract JSON object"
+            },
+            "execution": "finished",
+            "level": "L4",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L5",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": null,
+        "inputs_sha256": {
+          "contract": "e6471ea042b446c9fe0637ca92ab4de6cf0f68e9fa4bc1370a7ffe619a79f177",
+          "declaration": "85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "dab1de038e7d8db4ad6536c1ced810329043339cb04494d49ff77bbd7d4e3815",
+          "source": "2d89d671cdf1011490f0fde0aebbbbabbce98797b3a339db5297ea020e1cbb65"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ABSTAIN"
+      }
+    },
+    {
+      "analytic_target": null,
+      "diagnostic": "sdk.extraction",
+      "duration_seconds": 0.0009757920051924884,
+      "expected": "ABSTAIN",
+      "id": "missing-control-execution",
+      "mocked_fault": true,
+      "repair": false,
+      "report": {
+        "checks": [
+          {
+            "check_id": "reference.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.structure",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L1",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "declaration.fidelity",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "observable.execution",
+            "evidence": null,
+            "execution": "finished",
+            "level": "L2",
+            "limits": null,
+            "status": "PASS"
+          },
+          {
+            "check_id": "sequence.fidelity",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L2",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "math.hamiltonian",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L3",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "sdk.extraction",
+            "evidence": {
+              "reason": "RuntimeError: fixture: interrupt extraction"
+            },
+            "execution": "error",
+            "level": "L4",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "device.local",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L5",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "simulation.ideal",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L6",
+            "limits": null,
+            "status": "UNKNOWN"
+          },
+          {
+            "check_id": "qpu",
+            "evidence": null,
+            "execution": "not_run",
+            "level": "L7",
+            "limits": "disabled",
+            "status": "NOT_APPLICABLE"
+          }
+        ],
+        "effective_sequence": null,
+        "inputs_sha256": {
+          "contract": "91105e4cbfec004fc976dd6a60c0bbc77356ed0f3d7d352d69222008c4809e8c",
+          "declaration": "85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608",
+          "observable": "e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c",
+          "sequence": "735a692fe5d3bafab0042aa80d73fc64c6cad93b974ced6813aac38caaf1b278",
+          "source": "e56ee218ceaeb55243d4fe13de11eee8524cbb15d05243b967aa2ee179e24c33"
+        },
+        "metrics": null,
+        "observable_evaluator": "quantage.observable/1",
+        "observable_evaluator_sources_sha256": {
+          "rydberg_contract.py": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+          "rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+        },
+        "profile": "RYD-IDEAL-1",
+        "repairable_observable": false,
+        "schema_version": "p2-ryd/1",
+        "scope": "supplied contract and digested artifact; ideal closed dynamics and local Device",
+        "verdict": "ABSTAIN"
+      }
+    }
+  ],
+  "scope": "deterministic development qualification",
+  "shots": 0,
+  "versions": {
+    "numpy": "2.4.4",
+    "pulser-core": "1.9.0",
+    "pulser-simulation": "1.9.0",
+    "qutip": "5.2.3",
+    "scipy": "1.17.1"
+  }
+}

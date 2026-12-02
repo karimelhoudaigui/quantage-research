@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "cycle": "P2-RYD-01",
+  "question": "À contrat fourni, la vérification appariée des commandes Pulser et de l'observable réduit-elle les acceptations infidèles par demande tout en conservant une couverture correcte utile ?",
+  "result_scope": "Dossier de reprise documentaire livré avec revues distinctes partageant le contexte et le service de modèles. Aucun prototype ni pilote autorisé.",
+  "evidence": [
+    "protocol.md",
+    "inventory.md",
+    "pasqal-audit.md",
+    "literature-audit.md",
+    "adverse-review.md",
+    "decision.md",
+    "validation.json",
+    "paper-build.json"
+  ],
+  "hypothesis_status": "Hypothèse et protocole proposés; nouveauté et effet non établis.",
+  "next_action": "Consigner la revue indépendante ou statuer sur la suffisance de l'avis distinct pour cette étape, valider la question et ΔE, puis autoriser explicitement le prototype local. Une décision séparée précédera tout pilote.",
+  "created_at_utc": "2026-11-30"
+}

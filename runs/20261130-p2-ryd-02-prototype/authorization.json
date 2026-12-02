@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30",
+  "author_of_direction": "utilisateur de la session",
+  "direction": "FAIT CE QUE JE T'AI DÉMANDÉ FAIT TOUT TOURNER POUR ARRIVE À NOTRE ARTICLE SCIENTIQUE ET NOTRE CONSTRUCTION C'EST NOTRE OBJECTIF JE T'AI TOUT DONÉEE",
+  "recorded_interpretation": "Décision humaine de poursuivre l’option recommandée au dossier, question à contrat fourni et ΔE apparié comme critère primaire. Autorisation locale pour construire et qualifier le prototype déterministe et mettre à jour l’article avec les mesures acquises.",
+  "remaining_scope": "Loi de population, seuils confirmatoires et annotateurs à établir avant toute comparaison prospective. Ni autorisation particulière C23/C28, ni budget externe, ni QPU, ni publication.",
+  "base_commit": "20b57d31402812cea173693c02d74d5d17615126",
+  "branch": "main",
+  "preexisting_tracked_diff_sha256": "09419ca13b9b7327793532d676adb817f24c1346c254e81647fd605e86130e98",
+  "preexisting_decision_file_hashes": {
+    "runs/20261130-p2-ryd-01-decision/adverse-review.md": "a7b9ea3ddd33d4fa611c505cc5e286c07b367e5918755b12f58ad87be23aa61b",
+    "runs/20261130-p2-ryd-01-decision/completion.json": "f0536f6359c932b79ce8b5a32d9db924df825d9132454277bf6f18ad7ee42a8b",
+    "runs/20261130-p2-ryd-01-decision/decision.md": "bbc38a61cd0a19987897bfa6a9fba76ccdefba493aeca2999b0687d46099a31c",
+    "runs/20261130-p2-ryd-01-decision/inventory.md": "47f3bbbc5bf64e9402cb190e4806ad6d526b880630699b15ab0819c52e21edd9",
+    "runs/20261130-p2-ryd-01-decision/literature-audit.md": "cda7dd376bba6ec1214e86f0538796c4aa2a417b43c5bb5eab086533919a1cc1",
+    "runs/20261130-p2-ryd-01-decision/paper-build.json": "6bf8f569d553f251910eee7d65ca745b12775f2a37f51a732c9c14eb4dc8be75",
+    "runs/20261130-p2-ryd-01-decision/pasqal-audit.md": "dba4a7978187aa1bf9f3665fdf8f24ed800c6b16373794648b2fe16c2e189e30",
+    "runs/20261130-p2-ryd-01-decision/protocol.md": "970705379f823b8a8d35d01498fbfc7c8a013d1729309a9ed08328c8278e2d75",
+    "runs/20261130-p2-ryd-01-decision/summary.md": "33dc142ac15776f11ec7a688bb0d3bea0869eaed8e236bc8699cba28ac189ffc",
+    "runs/20261130-p2-ryd-01-decision/validation.json": "76948ba0d416a30dc43e2df0c3ca6b6ddbee527ef6b8dccfd857c60a5ad1adf3"
+  }
+}

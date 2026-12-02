@@ -1,18 +1,22 @@
-# Baselines du benchmark — exigences
+# Baselines et attribution
 
-Baselines futures prévues pour les mêmes cas de test, mêmes versions/modèles et budgets comparables :
+Définitions historiques A–F conservées comme correspondances. Les scores C19/H19 concernent une autre tâche et n'entrent dans aucun contraste.
 
-| Baseline | Définition forte et équitable | Ce qu'elle contrôle |
+| Variante | Rôle | Correspondance |
 |---|---|---|
-| A — déterministe spécialisé | Parseur et solveur exact, avec grammaire de demandes supportées annoncée. Il traite correctement les cas dans son domaine et s'abstient hors-domaine/ambigus. | Valeur d'un pipeline spécialisé sans LLM; aucune baseline volontairement faible. |
-| B — LLM direct | Un LLM local, même prompt d'entrée, produit l'IR/réponse sans retour d'un vérificateur. | Capacité brute d'interprétation, à version et budget figés. |
-| C — LLM + validation schéma | Même sortie LLM que B; ne garder que contrôles structurels/typage. | Effet du schéma et des erreurs de format. |
-| D — auto-révision | Même LLM, second appel générique, appels totaux appariés au système de vérification. | Bénéfice d'une révision simple vs feedback spécialisé. |
-| E — IR + vérificateurs + feedback | Parse → math/units → SDK/Device → diagnostics minimaux → révision bornée → acceptation/clarification/abstention. | Architecture ciblée; ne peut pas avaliser le gold lui-même. |
-| F — garde-fous sans retour LLM | Réception d'une IR directe puis vérifications indépendantes et acceptation/refus; aucun « réparer automatiquement » | Valeur d'un contrôleur de sécurité par rapport à la génération d'agent. |
+| Compilateur déterministe spécialisé | Même contrat, grammaire annoncée, production du profil Pulser et évaluateur déclaratif sans LLM. Abstention explicite hors grammaire. Comparer réussite et coût de couverture sur son domaine et sur l'ensemble. | A |
+| Génération directe | Même modèle et contrat sans instructions du toolkit. | B |
+| Toolkit Pasqal seul (P) | Référence principale : mêmes contrôles natifs applicables, tests et procédure de revue. Fixer la décision d'acceptation locale à l'avance. | Ajout P, remplace B comme comparateur primaire. |
+| P + contrôle structurel (S) | Même candidat et mêmes contrôles natifs, ajouter L1 seulement. | C, appliqué au toolkit. |
+| P + critique par un second agent | Critique générale, identités/informations/budget tracés. | Ajout, étude de comparaison de critiques. |
+| P + autorévision | Second essai générique apparié en budget avec la réparation. | D |
+| P + QuantAge sans réparation (Q) | Mêmes candidats, verdict natif et veto spécialisé fixé. | F |
+| P + QuantAge avec réparation | Même état initial, diagnostic local, au plus une révision, contrôle intégral, budgets comparables. | E |
 
-Tous les bras utilisent des données brutes conservées, un oracle externe au générateur, un plafond d'appels identique ou un coût total comparable, et des dénominateurs distincts pour supporté, ambigu, contradictoire et hors-domaine. Les versions C19 ne sont pas des baselines quantitatives de la tâche quantique.
+## Premier contraste
 
-## Limite du pilote
+P vs Q constitue l'unique contraste primaire avec candidats communs et décisions indépendamment évaluées. S est une ablation secondaire, à inclure ou écarter lors du gel sur la base des essais de développement et de son coût. La collecte réservée ne décide pas de son inclusion. Un petit corpus peut exercer le compilateur déterministe pour vérifier la force de cette référence sans fusionner ses sorties dans le test de filtrage. Enregistrer sa couverture formelle et ses échecs. Si le compilateur résout déjà correctement le besoin de construction à partir du contrat, restreindre la question à l'audit d'artefacts externes ou reconsidérer l'intérêt du volet agentique.
 
-Un unique essai local de développement sur Qwen2.5-0.5B pourrait tester la chaîne de chargement, l'IR et les journaux. Il n'est pas un comparatif de ces baselines et ne permet pas de trancher H_A/H_B. Le seuil et la sélection du modèle pour un jeu réservé exigent une validation humaine et un protocole ultérieur.
+Conserver les contrôles natifs par version et application. Le signal de GO matériel du script de scan est lié à un protocole avec bruit et à ses objectifs. Conserver le signal et documenter son statut pour ce profil idéal. La règle de verdict d'acceptation locale est fixée avant tout résultat avec revue distincte. Elle indique quelles sorties natives s'appliquent, quelles décisions humaines sont requises et comment les règles hors profil s'enregistrent. Elle ne doit ni désactiver des vérifications natives pertinentes ni convertir automatiquement un GO/NO-GO matériel en verdict de fidélité au contrat. Si aucun verdict natif local crédible et reproductible ne peut être défini, arrêter ce contraste et proposer un autre scénario.
+
+Réparation et pipelines complets : partir des mêmes demandes et, pour comparer les réparateurs, des mêmes candidats. Conserver modèle, appels/révision, plafond de tokens, outils, temps et information comparable. Documenter les différences intrinsèques du contexte et du calcul et chaque coût réel. Le même évaluateur aveugle tranche tous les bras. Mesurer séparément l'effet d'une clarification ou d'un chemin d'observable partagé ajouté à l'intégration, avant d'en généraliser les résultats au toolkit natif. [Audit Pasqal](../../runs/20261130-p2-ryd-01-decision/pasqal-audit.md).

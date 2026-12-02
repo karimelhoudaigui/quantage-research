@@ -1,0 +1,81 @@
+{
+  "profile": "RYD-IDEAL-1",
+  "provenance": {
+    "controls": {
+      "basis": "requested_specification.controls",
+      "status": "explicit"
+    },
+    "device": {
+      "basis": "requested_specification.device",
+      "status": "explicit"
+    },
+    "initial_state": {
+      "basis": "requested_specification.initial_state",
+      "status": "explicit"
+    },
+    "measurement": {
+      "basis": "requested_specification.measurement",
+      "status": "explicit"
+    },
+    "observable": {
+      "basis": "requested_specification.observable",
+      "status": "explicit"
+    },
+    "sites": {
+      "basis": "requested_specification.sites",
+      "status": "explicit"
+    }
+  },
+  "schema_version": "p2-ryd/1",
+  "source_sha256": "17304a8a11fb030dfbc5c13675f9f189dc7e375bde08e8447e56c3096a44fd9c",
+  "specification": {
+    "controls": [
+      {
+        "detuning": {
+          "unit": "rad/us",
+          "value": 0.0
+        },
+        "duration": {
+          "unit": "ns",
+          "value": 320
+        },
+        "omega": {
+          "unit": "rad/us",
+          "value": 9.817477042468104
+        },
+        "phase": {
+          "unit": "rad",
+          "value": 0.318
+        }
+      }
+    ],
+    "device": {
+      "c6": {
+        "unit": "rad um^6/us",
+        "value": 865723.02
+      },
+      "channel": "rydberg_global",
+      "name": "AnalogDevice",
+      "rydberg_level": 60
+    },
+    "initial_state": "all_ground",
+    "measurement": "ground-rydberg",
+    "observable": {
+      "kind": "site_population",
+      "sites": [
+        "zeta"
+      ]
+    },
+    "sites": [
+      {
+        "id": "zeta",
+        "unit": "um",
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  "unresolved_questions": [
+    "Unité de commande non arbitrée."
+  ]
+}

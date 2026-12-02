@@ -1,0 +1,9 @@
+{
+  "evaluator": "quantage.observable/1",
+  "observable": {
+    "kind": "total_population",
+    "sites": []
+  },
+  "profile": "RYD-IDEAL-1",
+  "schema_version": "p2-ryd/1"
+}

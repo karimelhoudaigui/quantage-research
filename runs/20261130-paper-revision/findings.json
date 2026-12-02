@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "manuscript_sha256": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+  "source_files_sha256": {
+    "source-before.md": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+    "article-reviewed.md": "c66c0bddd4e3c0cd13c19d9fa22a83c16c3d2c0730368613d5c5c1d32da8d41e",
+    "supplement-reviewed.md": "46532aa2027d5f96f59a27d282174d55a81633629f92836844ff00e6c65c220e",
+    "paper/article.md": "40d144682ceef29d861da5a47abe7b7826db6e894f30adb47549e8e5fcaabb61",
+    "paper/supplement-c19.md": "40640b417ad58da5ad8c05a1ae9c194ae40465a35d2753b6834c69b9647c924a",
+    "paper/main.tex": "bc43de64adae2b46160af9f020159d5a1d45a17477554dad2927a1942eda3d9e",
+    "paper/main.pdf": "f526598c2f21e86b5ea1daa9b478f9e56aec0708baa3f4922e07629d1aa7ffd1"
+  },
+  "contract_sha256": "a9ea88eba2049d8c944711d7f777a2874343c3a3edf2663e9e36443976fa6def",
+  "coverage": [
+    {
+      "pass_id": "editorial-final",
+      "lanes": [
+        "exposition",
+        "notation"
+      ],
+      "scope": "corps et supplément",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-after.tCGM4W/article.md"
+      ],
+      "executor": "editorial-final",
+      "method": "sous-agent séparé de l’intégrateur",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      }
+    },
+    {
+      "pass_id": "editorial",
+      "lanes": [
+        "exposition",
+        "notation"
+      ],
+      "scope": "corps avant révision",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-before.ZEjg5k/article.md"
+      ],
+      "executor": "editorial",
+      "method": "sous-agent séparé de l’intégrateur",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      }
+    },
+    {
+      "pass_id": "positioning-final",
+      "lanes": [
+        "claims"
+      ],
+      "scope": "corps et supplément",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-after.tCGM4W/article.md"
+      ],
+      "executor": "positioning-final",
+      "method": "sous-agent séparé de l’intégrateur",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      }
+    },
+    {
+      "pass_id": "positioning",
+      "lanes": [
+        "claims"
+      ],
+      "scope": "corps avant révision",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-before.ZEjg5k/article.md"
+      ],
+      "executor": "positioning",
+      "method": "sous-agent séparé de l’intégrateur",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      }
+    },
+    {
+      "pass_id": "science-final",
+      "lanes": [
+        "correctness",
+        "adversarial"
+      ],
+      "scope": "corps et supplément",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-after.tCGM4W/article.md"
+      ],
+      "executor": "science-final",
+      "method": "sous-agent séparé de l’intégrateur",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      }
+    },
+    {
+      "pass_id": "science",
+      "lanes": [
+        "correctness",
+        "adversarial"
+      ],
+      "scope": "corps avant révision",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-before.ZEjg5k/article.md"
+      ],
+      "executor": "science",
+      "method": "sous-agent séparé de l’intégrateur",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "editorial-final-F001",
+      "lane": "exposition",
+      "title": "Le tableau doit identifier les entrées communes et les consignes distinctes",
+      "severity": "moderate",
+      "type": "over-compressed",
+      "confidence": 0.99,
+      "location": "paper/article.md:47 (snapshot révisé)",
+      "quote": "| Auto-révision | Première proposition et consigne générique de relecture | Seconde proposition si son format est valide, sinon première valide |",
+      "analysis": "La suivante dit « | Révision guidée | Même demande et même première proposition, avec le message du vérificateur | Même règle que pour l'auto-révision | ». Il faut en déduire que les deux bras reçoivent la demande. Le pilote réel conserve aussi une consigne propre à chaque bras, quantage/repair_llama_linear.py:81–87 et 208–222. La l. 50 situe correctement l’effet au niveau des procédures complètes, mais la conclusion dit « l'ajout de contre-exemples exacts à la phase de révision apporte un cas fidèle de plus que l'auto-révision générique », ce qui peut se lire comme une intervention portant sur le seul contenu du retour.",
+      "suggested_fix": "Indiquer dans les deux cellules de révision la demande et la proposition initiale communes. L’auto-révision reçoit une consigne générique, la guidée une consigne d’usage du résultat de vérification et ce résultat. Présenter en conclusion le gain observé de la procédure guidée. Les libellés complets des deux consignes peuvent être référencés dans le supplément.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F002",
+      "lane": "notation",
+      "title": "La moyenne des log-probabilités concerne seulement le direct",
+      "severity": "minor",
+      "type": "convention-drift",
+      "confidence": 0.98,
+      "location": "paper/article.md:50 (snapshot révisé)",
+      "quote": "La sélection utilise la moyenne des log-probabilités des jetons choisis, telle que rapportée par le moteur de génération.",
+      "analysis": "Le sujet de cette phrase n’identifie aucun bras, alors que le paragraphe venait de parler de leur règle de sélection commune et propre aux deux révisions. Le tableau l. 46 et S2 l. 33 indiquent explicitement le départage par score pour la génération directe. Le scorer C19 sépare ce départage et le contrôle de validité de schéma pour la révision, quantage/repair_study_c19.py:100–110.",
+      "suggested_fix": "Écrire « Pour le départage en génération directe, le score est la moyenne des log-probabilités des jetons choisis, telle que la rapporte le moteur. »",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F003",
+      "lane": "notation",
+      "title": "Le pronom attribue au compilateur un accès à la référence",
+      "severity": "moderate",
+      "type": "hypothesis-mismatch",
+      "confidence": 0.99,
+      "location": "paper/supplement-c19.md:19 (snapshot révisé)",
+      "quote": "Il compare le modèle candidat à la référence par énumération entière de l'hypercube, sans compléter les clauses.",
+      "analysis": "La phrase précédente nomme le compilateur. S1 l. 23 précise « La référence complète demeure dans le processus de vérification. » Le scorer soumet séparément le candidat analysé à verify_model, quantage/repair_study_c19.py:143 et quantage/repair_model.py:88–116.",
+      "suggested_fix": "Attribuer au compilateur la traduction des expressions en coefficients entiers sans compléter les clauses. Attribuer explicitement au vérificateur l’énumération du cube et la comparaison à la référence.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F004",
+      "lane": "notation",
+      "title": "Une borne de cardinalité peut être présente sans l’autre",
+      "severity": "minor",
+      "type": "undefined-symbol",
+      "confidence": 0.97,
+      "location": "paper/supplement-c19.md:13 (snapshot révisé)",
+      "quote": "L &\\leq \\sum_i x_i\\leq U && (\\text{bornes de cardinalité}),\\\\",
+      "analysis": "La ligne associe L et U dans une seule inégalité et S2 l. 27 les inclut en familles optionnelles distinctes, avec des signatures qui ne comportent que L ou U. La l. 7 permet de n’appliquer que les contraintes demandées, mais L et U apparaissent comme une paire et B n’est relié à son sens que par la parenthèse et le tableau.",
+      "suggested_fix": "Définir B comme plafond budgétaire, L et U comme bornes indépendamment optionnelles, et afficher deux inégalités pour la cardinalité.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F005",
+      "lane": "exposition",
+      "title": "L’emplacement des traces brutes et du texte illustratif reste indirect",
+      "severity": "minor",
+      "type": "missing-signpost",
+      "confidence": 0.98,
+      "location": "paper/article.md:101 (snapshot révisé)",
+      "quote": "les liens vers les résultats agrégés et les traces.",
+      "analysis": "Le cas de S3 reproduit les données et le message exact, mais paraphrase la demande (supplément l. 66) et S6 relie aux agrégats, à un audit et au protocole plutôt qu’à la demande ou aux traces de génération. Le texte exact est dans test_cases.json à l’identifiant 66f7838312e1. Le chemin des traces existe dans le dossier du test C19.",
+      "suggested_fix": "En S3, lier test_cases.json et préciser l’identifiant, ou reproduire le texte original. En S6, donner un accès direct aux observations par instance et aux réponses de génération conservées par phase.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-F001",
+      "lane": "exposition",
+      "title": "Le contraste primaire doit précéder les comparaisons secondaires",
+      "severity": "major",
+      "type": "missing-signpost",
+      "confidence": 0.99,
+      "location": "paper/article.md:7 (snapshot avant révision)",
+      "quote": "Le gain guidé contre auto est de 1 cas; le critère H19 est non satisfait.",
+      "analysis": "Le résumé présente les trois traitements avec un poids égal puis invoque H19 sans seuil. Le contraste guidée–auto est déclaré primaire à la fin de la discussion technique du sélecteur (l. 65, « La comparaison primaire est guidée contre auto, avec le même sélecteur. »). L'appariement par requête et réponse initiale commune (l. 57) permet de lire ce contraste comme l'effet observé d'ajouter le retour dans ce protocole. Le direct change le second appel et le sélecteur. Les fiches gelées donnent douze formulations fidèles dans les deux bras, sept dans aucun, une en guidée seule et zéro en auto seule.",
+      "suggested_fix": "Dès le résumé et l’introduction, préciser que le contraste primaire est apparié, l’auto-révision partageant la règle de sélection et la réponse initiale de la révision guidée. Donner le gain d’un cas, le minimum préenregistré de quatre et la régression au plafond autorisé d’une. Présenter le direct à deux candidats comme comparateur opérationnel secondaire. Le protocole formalise H19 et le résultat peut inclure les quatre cellules appariées, à titre descriptif.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F002",
+      "lane": "exposition",
+      "title": "L’ordre des méthodes dissimule les choix dont dépend le contraste",
+      "severity": "major",
+      "type": "misplaced-prerequisite",
+      "confidence": 0.97,
+      "location": "paper/article.md:57 (snapshot avant révision)",
+      "quote": "Les méthodes partagent la même proposition initiale.",
+      "analysis": "Le lecteur traverse le corpus, les incidents et quatre cycles historiques (l. 49–55) avant de connaître le plan expérimental, après avoir rencontré « Le comparatif C19 fixe une seule révision » (l. 43). La figure conceptuelle manque, alors que le choix final à schéma valide explique les régressions et que les solveurs n’interviennent qu’après la formulation finale. Le lecteur doit recoller l. 41–45, l. 57–65, l. 69 et l. 139–141.",
+      "suggested_fix": "En tête de Méthodes, exposer la chaîne texte et données → proposition initiale → trois suites → sélection → évaluation et profilage. Définir les témoins, leur ordre, la priorité par affectation, le retour en absence de témoin et leurs deux usages distincts, intervention et diagnostic. Présenter le tableau des bras avec la règle de repli, puis le protocole de corpus, gel, budget et critère primaire. Résumer dans le corps la continuité d’observation et placer la chronologie C15–C18 et des reprises en annexe.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F003",
+      "lane": "notation",
+      "title": "Les symboles des ensembles et les codes de familles exigent deux lectures",
+      "severity": "moderate",
+      "type": "undefined-symbol",
+      "confidence": 0.98,
+      "location": "paper/article.md:25 (snapshot avant révision)",
+      "quote": "$$x_i+x_j\\leq1\\ ((i,j)\\in E),\\qquad \\sum_i c_i x_i\\leq B,\\qquad L\\leq\\sum_i x_i\\leq U.$$",
+      "analysis": "La formule utilise E, puis M, Z et I (l. 27), sans introduire ces ensembles et le sens des couples avant leur emploi. La l. 29 dit exactement « F désigne ici la famille interdiction; le domaine faisable est noté D. » et la l. 51 utilise des codes de signatures qui reprennent F alors que l’ensemble interdit utilise Z. La lecture intégrale et la recherche globale n’ont trouvé aucune introduction explicite de E, M, Z et I comme ensembles, au-delà des familles suggérées par le paragraphe précédent. D et f sont identifiés, et les chapeaux du candidat apparaissent d’abord dans le critère.",
+      "suggested_fix": "Introduire d’abord le domaine binaire X, les poids et coûts, E pour les paires d’exclusion, M et Z pour les indices imposés et interdits et I pour les implications orientées de i vers j. Nommer (D,f) et les deux objets candidats avant le test. Expliquer une fois la différence entre le code de famille F dans les signatures et l’ensemble Z des indices, ou laisser les codes techniques au tableau d’annexe.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F004",
+      "lane": "notation",
+      "title": "Les trois verdicts du tableau n’ont pas tous une définition opératoire préalable",
+      "severity": "moderate",
+      "type": "unresolved-placeholder",
+      "confidence": 0.99,
+      "location": "paper/article.md:75 (snapshot avant révision)",
+      "quote": "| Méthode | Schéma valide /20 | Fidèle /20 | Équiv. optimisation /20 | Utilisable /20 |",
+      "analysis": "La fidélité distingue bien le domaine et la fonction sur le cube (l. 33–37). La l. 37 ne donne pas la convention d’optimiseurs lorsque le domaine est vide, alors que trois cas le sont. Le seul début de définition de la dernière colonne arrive l. 141, « Leur accord peut résoudre précisément un modèle infidèle; utilisable pour le problème initial exige aussi la fidélité. » Le scorer C19, l. 145–149, est explicite et inclut le verdict conjoint d’infaisabilité comme concordance, via repair_solvers.py:175–183.",
+      "suggested_fix": "Placer avant le tableau la validité de schéma, la fidélité avec indicatrices et objectif sur tout le cube, l’équivalence d’optimisation avec domaine identique et ensemble argmax complet (∅ pour domaine vide), et l’utilisabilité comme conjonction de fidélité et concordance des solveurs. Expliquer qu’une infaisabilité fidèlement établie relève de cette mesure. Donner des légendes courtes et autonomes aux tableaux.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F005",
+      "lane": "notation",
+      "title": "Une graine par condition se lit comme une graine unique pour tout le test",
+      "severity": "moderate",
+      "type": "convention-drift",
+      "confidence": 0.95,
+      "location": "paper/article.md:180 (snapshot avant révision)",
+      "quote": "L'évaluation principale C19 porte sur un seul modèle de 4B, une seule graine et un petit corpus, ce qui limite sa maturité;",
+      "analysis": "La l. 67 précise « Graine initiale dérivée du SHA-256 de l’identifiant; seconds appels au décalage +1. » et la l. 178 évoque « d'une graine par condition ». Une seule réalisation d’échantillonnage par cas et condition ne signifie donc pas graine globale unique.",
+      "suggested_fix": "Écrire « une réalisation par instance et par condition, avec graines déterministes dérivées des identifiants » dans les limites. Donner la dérivation exacte, le décalage et les éventuels détails de reprise en annexe.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F006",
+      "lane": "exposition",
+      "title": "Les identifiants machine et les événements de maintenance coupent le protocole",
+      "severity": "moderate",
+      "type": "unmotivated-machinery",
+      "confidence": 1.0,
+      "location": "paper/article.md:67 (snapshot avant révision)",
+      "quote": "Messages, tokens, paramètres et hashes avant/après sont conservés.",
+      "analysis": "Ce même paragraphe contient deux révisions brutes, une empreinte de modèle, un périphérique interne, des paramètres d’échantillonnage, deux limites, deux incidents et le nettoyage Git. L. 200 mélange encore points d’entrée de code, fichiers de continuation et limites d’indépendance d’audit. Le lecteur perd les paramètres qui caractérisent la condition expérimentale.",
+      "suggested_fix": "Garder dans le corps le checkpoint et la quantification, le moteur et la machine, le gel après développement, les budgets, la reprise des seuls cas jamais appelés et l’absence d’imputation. Dans l’annexe de reproductibilité, conserver les trois valeurs brutes exactes de la l. 67, les paramètres d’échantillonnage et les graines, le placement Metal observé, les noms et versions des scripts, les deux incidents et l’union des treize réponses avec les sept restantes. Indexer protocole, manuels, réponses, métriques, vérification et manifestes par des liens vérifiables en Markdown et à partir du PDF.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F007",
+      "lane": "exposition",
+      "title": "Le cas réparé cache la relation entre le témoin et la contrainte ajoutée",
+      "severity": "moderate",
+      "type": "buried-reduction",
+      "confidence": 0.99,
+      "location": "paper/article.md:133 (snapshot avant révision)",
+      "quote": "Retour effectivement transmis :",
+      "analysis": "L’exemple déroule 31 lignes de requête, JSON et contraintes dupliquées (l. 104–135). Le témoin (0,0,1,0) et la seule différence mathématique, la cardinalité minimale, sont présentés après deux blocs complets.",
+      "suggested_fix": "Garder dans les résultats un court paragraphe indiquant que (0,0,1,0) satisfait le candidat initial et viole la cardinalité minimale de deux éléments, et que la révision ajoute cette contrainte. Conserver en annexe la règle de sélection descriptive, l’identifiant 66f7838312e1, le texte exact, les données, les deux propositions et le message JSON effectivement envoyé.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F008",
+      "lane": "exposition",
+      "title": "Le sens du chronométrage se trouve après la répartition des solveurs",
+      "severity": "moderate",
+      "type": "missing-signpost",
+      "confidence": 0.97,
+      "location": "paper/article.md:143 (snapshot avant révision)",
+      "quote": "Temps total des profils : 1.221463 s; somme des seuls temps sélectionnés : 0.012508 s.",
+      "analysis": "Bien que la l. 141 décrive l’exécution des deux solveurs, le nombre des solveurs retenus et un temps ex post apparaissent dans le même paragraphe, suivis du périmètre des temporisateurs. Le tableau de coûts appelle « Physique test » une ligne de 80 appels, alors que les trois lignes de 40 partagent leur première génération et totalisent 120 appels attribués. La séparation annoncée l. 147 gagnerait à être intelligible dans le tableau lui-même.",
+      "suggested_fix": "Intituler la sous-section « Profilage des solveurs après résolution ». Donner en premier le coût des 160 exécutions et décrire la somme minimale comme statistique descriptive ex post. Spécifier les imports et le périmètre de la limite HiGHS en légende ou annexe. Renommer « Physique test » en « Ensemble des appels effectivement exécutés » et titrer explicitement les trois lignes par bras, première génération comprise. Distinguer temps de réponse, durée d’exécution des processus, CPU et postes inconnus.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F009",
+      "lane": "exposition",
+      "title": "Les études annexes repoussent les limites du résultat principal",
+      "severity": "major",
+      "type": "missing-signpost",
+      "confidence": 0.98,
+      "location": "paper/article.md:160 (snapshot avant révision)",
+      "quote": "## Restrictions quantiques et étude initiale",
+      "analysis": "La section qui suit les coûts combine les restrictions valables pour le problème étudié, les validations C12/C13, trois états du programme P2-RYD et un incident de rendu. Le lecteur atteint les limites C19 l. 176 puis deux pilotes opérationnels l. 184–196, sans conclusion dédiée ni bibliographie structurée. Les portées sont généralement écrites dans les paragraphes, mais la hiérarchie visuelle les place au même niveau.",
+      "suggested_fix": "Après les résultats et les coûts, donner une discussion C19 avec fidélité extensionnelle, plafond prospectif, dépendance à l’annotation et absence de portée matérielle. Conclure par H19 et la contrainte de généralisation. Mettre C27 et C28 en annexe de pilotes, C12/C13 et P2-RYD en annexe de travaux connexes, et les incidents de fabrication du PDF en note technique. Centraliser les références primaires citées (auteurs, titre, lieu ou version) dans une bibliographie reliée aux passages concernés.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F010",
+      "lane": "exposition",
+      "title": "L’état du prérequis Rydberg est formulé au présent avant son franchissement historique",
+      "severity": "moderate",
+      "type": "misplaced-prerequisite",
+      "confidence": 0.99,
+      "location": "paper/article.md:168 (snapshot avant révision)",
+      "quote": "La question et le critère primaire restent soumis à décision humaine avant le prototype.",
+      "analysis": "Deux lignes plus loin, le manuscrit indique « Le cycle de développement P2-RYD-02 a ensuite qualifié un vérificateur déterministe sur 18 cas à contrat explicite, avec Pulser 1.9.0 et le modèle local AnalogDevice. » Le dossier de clôture P2-RYD-02 attribue explicitement une autorisation à la qualification locale et le futur pilote conserve une décision distincte. Sans repère temporel, le présent du premier passage laisse croire que le statut de décision est encore ouvert pour le prototype déjà décrit.",
+      "suggested_fix": "Écrire que cette décision était attendue à la clôture du dossier P2-RYD-01, puis que P2-RYD-02 a été autorisé et a qualifié le prototype sur des cas déterministes. Terminer l’annexe sur l’étape prospective de comparaison de candidats réels, dont l’autorisation et l’effet restent à établir.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F011",
+      "lane": "exposition",
+      "title": "Le vocabulaire des traces crée des hésitations évitables en français",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "paper/article.md:59 (snapshot avant révision)",
+      "quote": "| Méthode | Information du second appel | Choix final sans gold |",
+      "analysis": "« gold » et « feedback » cohabitent avec « référence annotée » et « retour » (l. 45). « parser-valide » (l. 196), « reap » (l. 190, 194) et « run QPU » (l. 164) introduisent le jargon d’exécution dans la phrase, alors que les noms d’artefacts peuvent rester dans l’annexe. On relève aussi « totalisent907,255 s » (l. 156), « version1.7.2 » (l. 164) et « contrôle23 506 contrôles » (l. 200).",
+      "suggested_fix": "Uniformiser « référence annotée », « retour de vérification », « conforme au schéma », « processus arrêté et récupéré » lorsque l’état du processus est pertinent, et « exécution sur processeur quantique ». Développer DFS, AST et EOS au premier usage requis. Normaliser unités, espaces, décimales françaises et nombres, tout en conservant à l’identique les extraits bruts reproduits.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "positioning-final-F001",
+      "lane": "claims",
+      "title": "Le contraste mesure deux procédures de révision",
+      "severity": "moderate",
+      "type": "overclaim",
+      "confidence": 0.99,
+      "location": "article.md:97, également lignes 5, 13 et 48",
+      "quote": "Sur les vingt problèmes étudiés, l'ajout de contre-exemples exacts à la phase de révision apporte un cas fidèle de plus que l'auto-révision générique, en deçà du seuil fixé à quatre.",
+      "analysis": "La formulation de la ligne 97 attribue l'écart de score à l'ajout isolé de témoins. La méthode définit plus précisément son objet ligne 50 : « Le contraste principal porte sur les procédures de révision guidée et d'auto-révision telles qu'elles sont définies ici. » Le code de construction des messages (quantage/repair_llama_linear.py:208–221) passe SELF_INSTRUCTION au bras auto et un objet composé de verifier_feedback et de GUIDED_INSTRUCTION au bras guidé. Le message du vérificateur est un témoin sur 7 cas et un constat d'absence de contre-exemple sur 13 cas. La différence d'un cas compare ces procédures. Elle ne permet pas de dissocier le contenu du retour, sa mise en forme et l'instruction finale. L'écart, le dénominateur et H19 sont exacts.",
+      "suggested_fix": "Dans la question et la conclusion, nommer la procédure guidée par le message du vérificateur comme intervention. Dire explicitement que la consigne guidée est adaptée à ce message et que l'expérience ne sépare pas les contributions de ces éléments. En conclusion, écrire que la révision guidée donne un cas fidèle supplémentaire par rapport à l'auto-révision générique.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-final-F002",
+      "lane": "claims",
+      "title": "La comparaison exhaustive relève du vérificateur",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "supplement-c19.md:19 et article.md:89",
+      "quote": "Il compare le modèle candidat à la référence par énumération entière de l'hypercube, sans compléter les clauses.",
+      "analysis": "L'antécédent grammatical est le compilateur. Le compilateur produit une représentation du candidat sans consulter la référence, puis le vérificateur compare ses valeurs et sa faisabilité aux valeurs et faisabilités de la référence donnée. quantage/repair_model.py:88–117 réalise précisément cette seconde opération. La formulation « L'énumération complète donne une référence exacte sur les petites instances à condition que l'annotation soit correcte. » (article.md:89) expose aussi à confondre l'élaboration de la référence et l'exactitude de la comparaison.",
+      "suggested_fix": "Terminer l'explication du compilateur en précisant qu'il ne complète aucune clause. Donner le vérificateur comme sujet de la phrase suivante. Dans la discussion, écrire que l'énumération vérifie exactement la fidélité à la référence annotée, conditionnellement à sa qualité pour caractériser la demande.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-final-F003",
+      "lane": "claims",
+      "title": "Une édition d'actes existe pour SOVER",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "article.md:113, référence [5]",
+      "quote": "[5] S. Bhattacharyya et M. Baranwal. « SOVER: Formal Certification of Optimization Reformulations via LLM-Assisted SMT Verification ». Prépublication, 2026, version 1. [arXiv:2609.00728v1](https://arxiv.org/abs/2609.00728v1).",
+      "analysis": "La prépublication versionnée existe et contient bien le résultat utilisé sur les ensembles faisables et l'ordre faible. La notice primaire de l'ACL identifie aussi une version parue en octobre 2026 dans Findings of the Association for Computational Linguistics: EMNLP 2026, pages 40213–40230. Le résumé des actes confirme la portée invoquée. La référence [4] attribue correctement Opt-Verifier à ICML 2026 ; le lien pointe vers la prépublication alors que PMLR fournit la version publiée.",
+      "suggested_fix": "Citer les actes de SOVER avec https://aclanthology.org/2026.findings-emnlp.1886/ et conserver arXiv v1 comme version examinée si souhaité. Pour Opt-Verifier, préférer la notice https://proceedings.mlr.press/v306/liu26el.html, PMLR 306, pages 78808–78849.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-final-F004",
+      "lane": "claims",
+      "title": "Le lien vers le gel ne mène pas au protocole contenant H19",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "supplement-c19.md:109",
+      "quote": "| [Protocole C19](../runs/20261115-c19-instruct-repair/protocol.md) | Question, budget, critère H19 et comparaison figée |",
+      "analysis": "Le document lié annonce le préenregistrement du test après la vérification de capacité (protocol.md:19–23). Le seuil, la règle de régression et la sélection appariée figurent dans protocol-test.md:15–27.",
+      "suggested_fix": "Faire pointer le lien vers ../runs/20261115-c19-instruct-repair/protocol-test.md ou référencer les deux protocoles avec leurs portées respectives.",
+      "unit_id": null,
+      "reviewer": "positioning-final"
+    },
+    {
+      "id": "positioning-F001",
+      "lane": "claims",
+      "title": "Le résultat négatif apparié ressort peu du titre et de l'interprétation finale",
+      "severity": "moderate",
+      "type": "unsupported-framing",
+      "confidence": 0.96,
+      "location": "Titre, article.md:1. Résumé, lignes 5–7. Résultats, lignes 75–86. Interprétation, lignes 176–182.",
+      "quote": "# Formulation et réparation de programmes binaires par contre-exemples",
+      "analysis": "Le titre s'applique à une méthode générale et peut laisser attendre des réparations systématiques. La question et le résumé sont déjà prudents. Le résultat livré ligne 82 est explicite : « H19 : critère non satisfait. Gain guidé contre auto : 1 cas, pour un seuil de quatre ; 1 régression guidée, maximum une. » Les scores figés livrent 12 cas fidèles dans les deux bras, 7 dans aucun et 1 seulement avec guidage. Par rapport à l'initiale, le guidage répare un cas sur sept et dégrade un cas sur treize. La révision se poursuit même après une initiale exacte (ligne 43). C19 mesure donc l'effet descriptif du paquet de feedback exact sur la sortie d'une révision obligatoire, à référence annotée fournie. L'expérience ne mesure pas un filtre qui refuse une sortie finale, un mécanisme d'arrêt au certificat, une borne générale du gain ni l'utilité d'un retour qui localise les clauses. La ligne 182 ne formule pas cette conclusion avec les résultats dont elle dépend.",
+      "suggested_fix": "Adopter un titre comme « Révision de formulations binaires par retour d’un vérificateur : une étude contrôlée sur 20 instances ». Dans le résumé, l'introduction et une conclusion dédiée, annoncer la tâche de sélection pondérée, le contrat fourni, le contraste guidé–auto, puis l'unique discordance favorable et les deux transitions opposées face à l'initiale. Présenter le direct à 15/20 comme comparateur descriptif de stratégie complète (second échantillon et autre sélecteur). Rattacher l'absence de généralisation au checkpoint, à la sélection des cas, à la graine et à la forme du retour.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "positioning-F002",
+      "lane": "claims",
+      "title": "La liste de travaux proches laisse implicite la différence de question et de mesure",
+      "severity": "major",
+      "type": "missing-positioning",
+      "confidence": 0.97,
+      "location": "Question, motivation et antériorités, article.md:15. Définition du certificat, lignes 33–37.",
+      "quote": "L'identité des valeurs et la conservation des optimiseurs sont déjà distinguées dans la littérature.",
+      "analysis": "Le paragraphe cite quatre voisins puis annonce « La contribution candidate est l'évaluation contrôlée des formulations complètes et de leurs réparations. » OptiMUS-0.3 v4 §5.1 évalue l'exécution, la valeur optimale et, selon les références disponibles, le multiensemble des valeurs d'une solution optimale. Opt-Verifier v1 §§4.2–4.4 fait interpréter et évaluer par LLM la structure et une solution du modèle, puis raffine sur le commentaire. Son critère principal §5 est la résolution correcte. VeriSimpl v2 §§2–3 emploie des valuations issues de solveurs pour diagnostic et classement selon la lecture primaire ciblée consignée dans research/c15-method-positioning.md. SOVER v1 §§4.2–4.3 cherche par SMT des désaccords de faisabilité et d'ordre faible sur les paires faisables sous un alignement donné. Sa proposition 1 conclut à l'identité des argmin sous ses hypothèses. C19 exige, lignes 33–35, l'identité numérique point par point sur le cube entier à variables déjà alignées, y compris hors domaine faisable. Le diagnostic secondaire C19 ne demande que l'égalité du domaine et de l'ensemble des optimiseurs. Ces différences portent à la fois sur les entrées, la tâche, la décision du vérificateur et le résultat mesuré. Les résultats des références ne constituent pas une comparaison expérimentale avec C19.",
+      "suggested_fix": "Remplacer l'énumération par des différences opérationnelles et citer les passages correspondants. Conserver Solar-Lezama pour la mécanique du contre-exemple et l'accumulation des observations, Self-Refine pour le retour généré, OptiMUS et Opt-Verifier pour la formulation et le raffinement en RO, SOVER pour la notion d'équivalence. Garder VeriSimpl si ses valuations diagnostiques sont expliquées. Présenter l'apport comme l'observation appariée de l'usage des témoins, avec son périmètre, sans priorité revendiquée.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "positioning-F003",
+      "lane": "claims",
+      "title": "La comparaison de solveurs peut être lue comme une deuxième contribution",
+      "severity": "moderate",
+      "type": "inflated-contribution",
+      "confidence": 0.94,
+      "location": "Résumé, article.md:7. Solveurs et décision, lignes 137–143.",
+      "quote": "Deux solveurs classiques réellement exécutés, DFS exhaustif et HiGHS, sont comparés sur les modèles candidats.",
+      "analysis": "La ligne 141 reconnaît que « Leur accord peut résoudre précisément un modèle infidèle; utilisable pour le problème initial exige aussi la fidélité. » Les deux solveurs sont exécutés avant choix, des candidats peuvent se répéter et le profilage inclut les premiers imports différés. Les traces figées donnent 80 concordances sur 80 profils, dont 27 profils infidèles au sens du certificat C19. L'expérience apporte une illustration empirique de la dissociation entre consensus des solveurs et fidélité. Les étiquettes de rapidité et les temps conditionnels documentent l'exécution ; le protocole n'évalue pas une stratégie prédictive de sélection de solveur.",
+      "suggested_fix": "Relier directement l'accord des solveurs à la mesure sémantique dans le résumé ou dans les résultats. Si le décompte agrégé est repris, indiquer qu'il s'agit de 80 profils de quatre méthodes dont des candidats répétés, avec 27 infidélités. Conserver les temps complets et la sélection a posteriori comme détails de reproductibilité. Garder SATzilla uniquement si la discussion de la sélection d'algorithmes reste nécessaire.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "positioning-F004",
+      "lane": "claims",
+      "title": "Le développement Rydberg documente une question expérimentale distincte de C19",
+      "severity": "major",
+      "type": "unsupported-framing",
+      "confidence": 0.96,
+      "location": "Restrictions quantiques et étude initiale, article.md:160–174. Question primaire, ligne 11.",
+      "quote": "Le cycle de développement P2-RYD-02 a ensuite qualifié un vérificateur déterministe sur 18 cas à contrat explicite, avec Pulser 1.9.0 et le modèle local AnalogDevice.",
+      "analysis": "Ligne 11, la question primordiale concerne la révision sur des formulations émises par le même modèle. Ligne 172, le texte livre la distinction exacte : « La comparaison prospective sur candidats du toolkit et le taux d'acceptations infidèles en usage restent à mesurer. » Le protocole P2-RYD-02 ligne 22 précise l'absence d'appel au modèle et de candidat du toolkit. Les 18 verdicts attendus sont des contrôles sur des fixtures, avec un chemin déclaratif et 1–4 atomes sous un modèle idéal. Le résultat P2 porte sur l'artefact Pulser et l'observable, avec hypothèses numériques et états d'abstention distincts. Aucune population, intervention ou endpoint commun ne met C19 et P2 en correspondance expérimentale. Le détail des SDK, de Lean et des incidents de rendu, bien que qualifié, occupe ainsi une section de résultats voisine sans répondre à la question annoncée. La phrase de la ligne 168 place la décision avant le prototype alors que la suivante rapporte le prototype autorisé ; le résumé P2-RYD-02 distingue cette autorisation passée de la décision à venir sur le pilote.",
+      "suggested_fix": "Garder C19 comme seul résultat principal. En fin de discussion, une courte perspective peut relier les deux études par la vérification d'un objet candidat par rapport à un contrat fourni. Reporter les traces et les résultats déterministes P2/C12/C13 dans une annexe ou les dossiers cités, avec la distinction qualification–candidats réels–QPU. Actualiser la chronologie de la décision P2. Mettre C27 et C28 dans les compléments à C19, sous leurs questions de développement et de viabilité.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "science-final-F001",
+      "lane": "correctness",
+      "title": "Le supplément attribue au compilateur le travail du vérificateur",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "supplement-c19.md:19, S1. Définition des problèmes et du critère",
+      "quote": "Il compare le modèle candidat à la référence par énumération entière de l'hypercube, sans compléter les clauses.",
+      "analysis": "Le pronom désigne le compilateur de la phrase précédente. Le protocole C19 réserve la comparaison à l'oracle exhaustif. L'article, ligne 26, attribue au compilateur la traduction des expressions en coefficients entiers. Le supplément, ligne 23, affirme que la référence complète demeure dans le processus de vérification. La phrase actuelle donne deux rôles au compilateur et brouille une séparation sur laquelle repose l'interprétation de la réparation.",
+      "suggested_fix": "Rattacher la préservation des clauses écrites au compilateur. Donner au vérificateur une phrase dédiée qui attribue la comparaison exhaustive avec la référence à ce composant.",
+      "unit_id": null,
+      "reviewer": "science-final"
+    },
+    {
+      "id": "science-final-F002",
+      "lane": "claims",
+      "title": "La conclusion attribue l'écart au contenu des contre-exemples",
+      "severity": "moderate",
+      "type": "overclaim",
+      "confidence": 0.92,
+      "location": "article.md:97, Conclusion",
+      "quote": "Sur les vingt problèmes étudiés, l'ajout de contre-exemples exacts à la phase de révision apporte un cas fidèle de plus que l'auto-révision générique, en deçà du seuil fixé à quatre.",
+      "analysis": "L'article délimite correctement le contraste à la ligne 50 avec « Le contraste principal porte sur les procédures de révision guidée et d'auto-révision telles qu'elles sont définies ici. » La ligne 97 attribue l'écart aux seuls contre-exemples alors que le bras guidé reçoit un message de vérification, dont le contenu peut aussi signaler une absence de contre-exemple. Le message modifie le contexte dans lequel est produit l'ensemble de la révision. Les agrégats donnent un contraste entre procédures de +1 cas sur vingt, sans distinguer le rôle informatif des témoins des autres effets du message.",
+      "suggested_fix": "Dire que la révision guidée obtient un cas fidèle de plus que l'auto-révision générique. Dans le résumé, attribuer l'ajout de la contrainte au modèle pendant la révision guidée.",
+      "unit_id": null,
+      "reviewer": "science-final"
+    },
+    {
+      "id": "science-F001",
+      "lane": "correctness",
+      "title": "Le statut du critère Rydberg précède la décision enregistrée",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "article.md:168, Restrictions quantiques et étude initiale",
+      "quote": "La question et le critère primaire restent soumis à décision humaine avant le prototype.",
+      "analysis": "La phrase décrit le dossier P2-RYD-01 au présent, tandis que le paragraphe suivant rapporte un prototype P2-RYD-02 déjà qualifié. L'autorisation tracée dans le second cycle retient la question à contrat fourni et ΔE apparié, puis ouvre la qualification locale. La portée restante concerne la définition de la population, les seuils confirmatoires, les annotateurs et la comparaison prospective.",
+      "suggested_fix": "Présenter la décision comme une étape franchie après P2-RYD-01. Donner le sens de ΔE par demande sur les mêmes candidats du toolkit et indiquer que le prototype a été qualifié sur des cas déterministes. La comparaison prospective, sa couverture correcte et ses coûts restent à mesurer.",
+      "unit_id": null,
+      "reviewer": "science"
+    },
+    {
+      "id": "science-F002",
+      "lane": "correctness",
+      "title": "Le message sans contre-exemple accompagne uniquement la révision guidée",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.96,
+      "location": "article.md:86, Résultats de formulation et réparation",
+      "quote": "Auto et guidée changent en outre un poids de 46 à 48 dans un modèle initialement correct (64 désaccords sur le cube), malgré le retour sans contre-exemple.",
+      "analysis": "La proposition finale rattache le message aux deux sujets. Le tableau du protocole à la ligne 63 réserve ce message au bras guidé et la revue C19 documente le même changement de poids pour les deux bras. Les 64 désaccords suivent de 2^6 sur le cube à sept variables lorsque le bit portant le poids modifié vaut 1.",
+      "suggested_fix": "Rapporter le changement de poids commun dans une phrase. Préciser ensuite que la révision guidée avait reçu le message no_counterexample.",
+      "unit_id": null,
+      "reviewer": "science"
+    },
+    {
+      "id": "science-F003",
+      "lane": "correctness",
+      "title": "Le nombre de répétitions et le choix des graines sont distincts",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 0.98,
+      "location": "article.md:180, Limites et interprétation",
+      "quote": "L'évaluation principale C19 porte sur un seul modèle de 4B, une seule graine et un petit corpus",
+      "analysis": "La ligne 67 et le protocole indiquent une graine initiale dérivée de l'identifiant de chaque cas, puis le même décalage +1 pour les seconds appels par cas. La description « d'une graine par condition » à la ligne 178 peut aussi donner l'impression d'une graine commune à l'ensemble des cas. Le facteur limitant est une réalisation par cas et condition.",
+      "suggested_fix": "Employer « une exécution par cas et condition, avec une graine fixée pour chaque appel » et marquer l'absence de répétitions avec d'autres graines.",
+      "unit_id": null,
+      "reviewer": "science"
+    },
+    {
+      "id": "science-F004",
+      "lane": "adversarial",
+      "title": "Le rôle causal des plafonds et du contenu des témoins reste indéterminé",
+      "severity": "moderate",
+      "type": "implicit-assumption",
+      "confidence": 0.91,
+      "location": "article.md:178, Limites et interprétation",
+      "quote": "Les coûts et plafonds de sortie affectent les résultats",
+      "analysis": "Les bras partagent les plafonds, et les 80 générations observées terminent sur EOS. Les agrégats mesurent des coûts réalisés différents. À plafond égal, le guidé a utilisé 1 113 tokens d'entrée et 11 tokens de sortie supplémentaires en cumul par rapport à l'auto. Le contraste apparié porte sur les procédures telles qu'exécutées, y compris les contextes différents. Il ne varie pas le plafond et n'isole pas le contenu sémantique du témoin au moyen d'un retour neutre de longueur comparable. La réparation locale est réelle, et l'amélioration globale reste sous le seuil retenu.",
+      "suggested_fix": "Décrire les plafonds communs et les coûts observés. Rapporter le contraste fini entre les deux procédures, puis préciser que les observations ne séparent pas le contenu des témoins de leur effet sur le contexte.",
+      "unit_id": null,
+      "reviewer": "science"
+    }
+  ],
+  "initial_reader_leads": "prior-leads.md"
+}

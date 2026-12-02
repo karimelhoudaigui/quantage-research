@@ -1,0 +1,12 @@
+{
+  "evaluator": "quantage.observable/1",
+  "observable": {
+    "kind": "pair_coexcitation",
+    "sites": [
+      "zeta",
+      "alpha"
+    ]
+  },
+  "profile": "RYD-IDEAL-1",
+  "schema_version": "p2-ryd/1"
+}

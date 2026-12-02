@@ -1,0 +1,219 @@
+{
+  "pass_id": "editorial",
+  "coverage": [
+    {
+      "pass_id": "editorial",
+      "lanes": [
+        "exposition",
+        "notation"
+      ],
+      "scope": "Intégralité du manuscrit Markdown avant révision, 202 lignes, résumé, corps et sections de travaux associés.",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-before.ZEjg5k/article.md",
+        "README.md",
+        "research/state.md",
+        "research/backlog.json",
+        "research/claims.json",
+        "agents/orchestrator.md",
+        "runs/20261115-c19-instruct-repair/verification.md",
+        "runs/20261130-p2-ryd-01-decision/summary.md",
+        "runs/20261130-p2-ryd-02-prototype/summary.md"
+      ],
+      "executor": "/root/editorial",
+      "method": "delegated review of exact source with contextual checks",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      },
+      "notes": "Paramètres hérités du service; les réglages effectifs ne sont pas exposés."
+    }
+  ],
+  "checks": {
+    "manuscript_sha256": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+    "commands_and_derivations": [
+      "nl -ba sur les 202 lignes de la copie Markdown, puis rg des sections et occurrences de la terminologie sur le document complet, avec repérage analogue dans main.tex et template-c19.md.",
+      "Contrôle des formules des métriques dans quantage/repair_study_c19.py:143-172, quantage/repair_feedback.py:47-63 et quantage/repair_solvers.py:162-183.",
+      "Tabulation des quatre couples de verdicts auto × guidée à partir des 20 lignes C19 existantes de test-score-v2/raw.jsonl, dans l’ordre (vrai,vrai), (vrai,faux), (faux,vrai), (faux,faux) = (12,0,1,7).",
+      "Vérification systématique des citations principales contre la ligne exacte avant écriture du rapport."
+    ],
+    "partial_or_unreviewed": [
+      "Mise en page et rendu du PDF hors de cette passe.",
+      "Nouvelle vérification des sources externes et audit de correction confiés aux autres dimensions.",
+      "Évaluation scientifique des pilotes ou des données réservées hors périmètre."
+    ]
+  },
+  "suggested_outline": [
+    "Résumé et mots-clés. Question, comparaison appariée, résultat et portée.",
+    "Introduction. Problème, antériorités, contribution de l’évaluation et plan.",
+    "Problème, critères sémantiques et méthodes. Modèle binaire, référence, boucle, trois bras, règles de sélection.",
+    "Protocole C19. Corpus, appariement, gel, budget, critère primaire.",
+    "Résultats. Fidélité et verdict H19, diagnostics de réparation et court exemple.",
+    "Coûts et profilage des solveurs. Invoquer l’accord sur le candidat, puis rendre compte des deux exécutions.",
+    "Discussion et conclusion. Portée du résultat négatif et disponibilité de la référence.",
+    "Disponibilité des données et du code, références bibliographiques.",
+    "Annexes. Corpus et historique de développement, exemple brut, gel et reproductibilité, pilotes opérationnels et travaux quantiques associés."
+  ],
+  "issues": [
+    {
+      "id": "editorial-F001",
+      "lane": "exposition",
+      "title": "Le contraste primaire doit précéder les comparaisons secondaires",
+      "severity": "major",
+      "type": "missing-signpost",
+      "confidence": 0.99,
+      "location": "paper/article.md:7 (snapshot avant révision)",
+      "quote": "Le gain guidé contre auto est de 1 cas; le critère H19 est non satisfait.",
+      "analysis": "Le résumé présente les trois traitements avec un poids égal puis invoque H19 sans seuil. Le contraste guidée–auto est déclaré primaire à la fin de la discussion technique du sélecteur (l. 65, « La comparaison primaire est guidée contre auto, avec le même sélecteur. »). L'appariement par requête et réponse initiale commune (l. 57) permet de lire ce contraste comme l'effet observé d'ajouter le retour dans ce protocole. Le direct change le second appel et le sélecteur. Les fiches gelées donnent douze formulations fidèles dans les deux bras, sept dans aucun, une en guidée seule et zéro en auto seule.",
+      "suggested_fix": "Dès le résumé et l’introduction, préciser que le contraste primaire est apparié, l’auto-révision partageant la règle de sélection et la réponse initiale de la révision guidée. Donner le gain d’un cas, le minimum préenregistré de quatre et la régression au plafond autorisé d’une. Présenter le direct à deux candidats comme comparateur opérationnel secondaire. Le protocole formalise H19 et le résultat peut inclure les quatre cellules appariées, à titre descriptif.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F002",
+      "lane": "exposition",
+      "title": "L’ordre des méthodes dissimule les choix dont dépend le contraste",
+      "severity": "major",
+      "type": "misplaced-prerequisite",
+      "confidence": 0.97,
+      "location": "paper/article.md:57 (snapshot avant révision)",
+      "quote": "Les méthodes partagent la même proposition initiale.",
+      "analysis": "Le lecteur traverse le corpus, les incidents et quatre cycles historiques (l. 49–55) avant de connaître le plan expérimental, après avoir rencontré « Le comparatif C19 fixe une seule révision » (l. 43). La figure conceptuelle manque, alors que le choix final à schéma valide explique les régressions et que les solveurs n’interviennent qu’après la formulation finale. Le lecteur doit recoller l. 41–45, l. 57–65, l. 69 et l. 139–141.",
+      "suggested_fix": "En tête de Méthodes, exposer la chaîne texte et données → proposition initiale → trois suites → sélection → évaluation et profilage. Définir les témoins, leur ordre, la priorité par affectation, le retour en absence de témoin et leurs deux usages distincts, intervention et diagnostic. Présenter le tableau des bras avec la règle de repli, puis le protocole de corpus, gel, budget et critère primaire. Résumer dans le corps la continuité d’observation et placer la chronologie C15–C18 et des reprises en annexe.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F003",
+      "lane": "notation",
+      "title": "Les symboles des ensembles et les codes de familles exigent deux lectures",
+      "severity": "moderate",
+      "type": "undefined-symbol",
+      "confidence": 0.98,
+      "location": "paper/article.md:25 (snapshot avant révision)",
+      "quote": "$$x_i+x_j\\leq1\\ ((i,j)\\in E),\\qquad \\sum_i c_i x_i\\leq B,\\qquad L\\leq\\sum_i x_i\\leq U.$$",
+      "analysis": "La formule utilise E, puis M, Z et I (l. 27), sans introduire ces ensembles et le sens des couples avant leur emploi. La l. 29 dit exactement « F désigne ici la famille interdiction; le domaine faisable est noté D. » et la l. 51 utilise des codes de signatures qui reprennent F alors que l’ensemble interdit utilise Z. La lecture intégrale et la recherche globale n’ont trouvé aucune introduction explicite de E, M, Z et I comme ensembles, au-delà des familles suggérées par le paragraphe précédent. D et f sont identifiés, et les chapeaux du candidat apparaissent d’abord dans le critère.",
+      "suggested_fix": "Introduire d’abord le domaine binaire X, les poids et coûts, E pour les paires d’exclusion, M et Z pour les indices imposés et interdits et I pour les implications orientées de i vers j. Nommer (D,f) et les deux objets candidats avant le test. Expliquer une fois la différence entre le code de famille F dans les signatures et l’ensemble Z des indices, ou laisser les codes techniques au tableau d’annexe.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F004",
+      "lane": "notation",
+      "title": "Les trois verdicts du tableau n’ont pas tous une définition opératoire préalable",
+      "severity": "moderate",
+      "type": "unresolved-placeholder",
+      "confidence": 0.99,
+      "location": "paper/article.md:75 (snapshot avant révision)",
+      "quote": "| Méthode | Schéma valide /20 | Fidèle /20 | Équiv. optimisation /20 | Utilisable /20 |",
+      "analysis": "La fidélité distingue bien le domaine et la fonction sur le cube (l. 33–37). La l. 37 ne donne pas la convention d’optimiseurs lorsque le domaine est vide, alors que trois cas le sont. Le seul début de définition de la dernière colonne arrive l. 141, « Leur accord peut résoudre précisément un modèle infidèle; utilisable pour le problème initial exige aussi la fidélité. » Le scorer C19, l. 145–149, est explicite et inclut le verdict conjoint d’infaisabilité comme concordance, via repair_solvers.py:175–183.",
+      "suggested_fix": "Placer avant le tableau la validité de schéma, la fidélité avec indicatrices et objectif sur tout le cube, l’équivalence d’optimisation avec domaine identique et ensemble argmax complet (∅ pour domaine vide), et l’utilisabilité comme conjonction de fidélité et concordance des solveurs. Expliquer qu’une infaisabilité fidèlement établie relève de cette mesure. Donner des légendes courtes et autonomes aux tableaux.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F005",
+      "lane": "notation",
+      "title": "Une graine par condition se lit comme une graine unique pour tout le test",
+      "severity": "moderate",
+      "type": "convention-drift",
+      "confidence": 0.95,
+      "location": "paper/article.md:180 (snapshot avant révision)",
+      "quote": "L'évaluation principale C19 porte sur un seul modèle de 4B, une seule graine et un petit corpus, ce qui limite sa maturité;",
+      "analysis": "La l. 67 précise « Graine initiale dérivée du SHA-256 de l’identifiant; seconds appels au décalage +1. » et la l. 178 évoque « d'une graine par condition ». Une seule réalisation d’échantillonnage par cas et condition ne signifie donc pas graine globale unique.",
+      "suggested_fix": "Écrire « une réalisation par instance et par condition, avec graines déterministes dérivées des identifiants » dans les limites. Donner la dérivation exacte, le décalage et les éventuels détails de reprise en annexe.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F006",
+      "lane": "exposition",
+      "title": "Les identifiants machine et les événements de maintenance coupent le protocole",
+      "severity": "moderate",
+      "type": "unmotivated-machinery",
+      "confidence": 1.0,
+      "location": "paper/article.md:67 (snapshot avant révision)",
+      "quote": "Messages, tokens, paramètres et hashes avant/après sont conservés.",
+      "analysis": "Ce même paragraphe contient deux révisions brutes, une empreinte de modèle, un périphérique interne, des paramètres d’échantillonnage, deux limites, deux incidents et le nettoyage Git. L. 200 mélange encore points d’entrée de code, fichiers de continuation et limites d’indépendance d’audit. Le lecteur perd les paramètres qui caractérisent la condition expérimentale.",
+      "suggested_fix": "Garder dans le corps le checkpoint et la quantification, le moteur et la machine, le gel après développement, les budgets, la reprise des seuls cas jamais appelés et l’absence d’imputation. Dans l’annexe de reproductibilité, conserver les trois valeurs brutes exactes de la l. 67, les paramètres d’échantillonnage et les graines, le placement Metal observé, les noms et versions des scripts, les deux incidents et l’union des treize réponses avec les sept restantes. Indexer protocole, manuels, réponses, métriques, vérification et manifestes par des liens vérifiables en Markdown et à partir du PDF.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F007",
+      "lane": "exposition",
+      "title": "Le cas réparé cache la relation entre le témoin et la contrainte ajoutée",
+      "severity": "moderate",
+      "type": "buried-reduction",
+      "confidence": 0.99,
+      "location": "paper/article.md:133 (snapshot avant révision)",
+      "quote": "Retour effectivement transmis :",
+      "analysis": "L’exemple déroule 31 lignes de requête, JSON et contraintes dupliquées (l. 104–135). Le témoin (0,0,1,0) et la seule différence mathématique, la cardinalité minimale, sont présentés après deux blocs complets.",
+      "suggested_fix": "Garder dans les résultats un court paragraphe indiquant que (0,0,1,0) satisfait le candidat initial et viole la cardinalité minimale de deux éléments, et que la révision ajoute cette contrainte. Conserver en annexe la règle de sélection descriptive, l’identifiant 66f7838312e1, le texte exact, les données, les deux propositions et le message JSON effectivement envoyé.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F008",
+      "lane": "exposition",
+      "title": "Le sens du chronométrage se trouve après la répartition des solveurs",
+      "severity": "moderate",
+      "type": "missing-signpost",
+      "confidence": 0.97,
+      "location": "paper/article.md:143 (snapshot avant révision)",
+      "quote": "Temps total des profils : 1.221463 s; somme des seuls temps sélectionnés : 0.012508 s.",
+      "analysis": "Bien que la l. 141 décrive l’exécution des deux solveurs, le nombre des solveurs retenus et un temps ex post apparaissent dans le même paragraphe, suivis du périmètre des temporisateurs. Le tableau de coûts appelle « Physique test » une ligne de 80 appels, alors que les trois lignes de 40 partagent leur première génération et totalisent 120 appels attribués. La séparation annoncée l. 147 gagnerait à être intelligible dans le tableau lui-même.",
+      "suggested_fix": "Intituler la sous-section « Profilage des solveurs après résolution ». Donner en premier le coût des 160 exécutions et décrire la somme minimale comme statistique descriptive ex post. Spécifier les imports et le périmètre de la limite HiGHS en légende ou annexe. Renommer « Physique test » en « Ensemble des appels effectivement exécutés » et titrer explicitement les trois lignes par bras, première génération comprise. Distinguer temps de réponse, durée d’exécution des processus, CPU et postes inconnus.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F009",
+      "lane": "exposition",
+      "title": "Les études annexes repoussent les limites du résultat principal",
+      "severity": "major",
+      "type": "missing-signpost",
+      "confidence": 0.98,
+      "location": "paper/article.md:160 (snapshot avant révision)",
+      "quote": "## Restrictions quantiques et étude initiale",
+      "analysis": "La section qui suit les coûts combine les restrictions valables pour le problème étudié, les validations C12/C13, trois états du programme P2-RYD et un incident de rendu. Le lecteur atteint les limites C19 l. 176 puis deux pilotes opérationnels l. 184–196, sans conclusion dédiée ni bibliographie structurée. Les portées sont généralement écrites dans les paragraphes, mais la hiérarchie visuelle les place au même niveau.",
+      "suggested_fix": "Après les résultats et les coûts, donner une discussion C19 avec fidélité extensionnelle, plafond prospectif, dépendance à l’annotation et absence de portée matérielle. Conclure par H19 et la contrainte de généralisation. Mettre C27 et C28 en annexe de pilotes, C12/C13 et P2-RYD en annexe de travaux connexes, et les incidents de fabrication du PDF en note technique. Centraliser les références primaires citées (auteurs, titre, lieu ou version) dans une bibliographie reliée aux passages concernés.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F010",
+      "lane": "exposition",
+      "title": "L’état du prérequis Rydberg est formulé au présent avant son franchissement historique",
+      "severity": "moderate",
+      "type": "misplaced-prerequisite",
+      "confidence": 0.99,
+      "location": "paper/article.md:168 (snapshot avant révision)",
+      "quote": "La question et le critère primaire restent soumis à décision humaine avant le prototype.",
+      "analysis": "Deux lignes plus loin, le manuscrit indique « Le cycle de développement P2-RYD-02 a ensuite qualifié un vérificateur déterministe sur 18 cas à contrat explicite, avec Pulser 1.9.0 et le modèle local AnalogDevice. » Le dossier de clôture P2-RYD-02 attribue explicitement une autorisation à la qualification locale et le futur pilote conserve une décision distincte. Sans repère temporel, le présent du premier passage laisse croire que le statut de décision est encore ouvert pour le prototype déjà décrit.",
+      "suggested_fix": "Écrire que cette décision était attendue à la clôture du dossier P2-RYD-01, puis que P2-RYD-02 a été autorisé et a qualifié le prototype sur des cas déterministes. Terminer l’annexe sur l’étape prospective de comparaison de candidats réels, dont l’autorisation et l’effet restent à établir.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    },
+    {
+      "id": "editorial-F011",
+      "lane": "exposition",
+      "title": "Le vocabulaire des traces crée des hésitations évitables en français",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "paper/article.md:59 (snapshot avant révision)",
+      "quote": "| Méthode | Information du second appel | Choix final sans gold |",
+      "analysis": "« gold » et « feedback » cohabitent avec « référence annotée » et « retour » (l. 45). « parser-valide » (l. 196), « reap » (l. 190, 194) et « run QPU » (l. 164) introduisent le jargon d’exécution dans la phrase, alors que les noms d’artefacts peuvent rester dans l’annexe. On relève aussi « totalisent907,255 s » (l. 156), « version1.7.2 » (l. 164) et « contrôle23 506 contrôles » (l. 200).",
+      "suggested_fix": "Uniformiser « référence annotée », « retour de vérification », « conforme au schéma », « processus arrêté et récupéré » lorsque l’état du processus est pertinent, et « exécution sur processeur quantique ». Développer DFS, AST et EOS au premier usage requis. Normaliser unités, espaces, décimales françaises et nombres, tout en conservant à l’identique les extraits bruts reproduits.",
+      "unit_id": null,
+      "reviewer": "editorial"
+    }
+  ],
+  "specialist_obligations": []
+}

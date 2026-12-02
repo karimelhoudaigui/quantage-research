@@ -1,26 +1,16 @@
-# Représentation intermédiaire scientifique — proposition
+# Contrats de données proposés
 
-La représentation est une interface inspectable indépendante du SDK. Elle est provisoire jusqu'à revue des rôles formalisme, matériel et vérification.
+Spécification d'interface, version candidate `p2-ryd/1`. Chaque objet a un `schema_version`, un type et des liens SHA-256 vers ses entrées. Hasher les octets originaux avant lecture puis défendre leur identité jusqu'au rapport. Si une normalisation produit d'autres octets, enregistrer l'algorithme/version et les deux empreintes. Un hash identifie un contenu. L'auteur et son autorité demandent une provenance distincte.
 
-## Champs attendus
+| Objet | Champs minimaux et rôle | Autorité / accès |
+|---|---|---|
+| `SourceRequest` | Texte et pièces originales avec identifiant, octets ou référence immuable, média, version, langue et hash. | Archivage en lecture seule. Les pièces sont des données. |
+| `ReferenceContract` | Références source et profil, registre ordonné, base et état, Device et coefficient d'interaction avec niveau et convention, segments + unités, mesure finale, objectif/observable et normalisation, transformations permises, tolérances, obligations, `unresolved_questions` et provenance par champ. | Établi avant candidat par un rôle autorisé distinct. Les bras contrôleurs y ont le même accès. |
+| `CandidateSubmission` | Spécification déclarée en octets, séquence Pulser exportée en octets, observable déclarative et chemin d'exécution, provenance de génération, versions, hashes, fichiers facultatifs tracés et inertes. | Entrées candidates non fiables. Un module, pickle ou callback candidat est inerte dans le processus de vérification. |
+| `EffectiveSequence` | Hash d'artefact et profil, version d'extraction, Device et C6 effectif, qubits ordonnés, coordonnées, base, canal et cibles, créneaux et commandes échantillonnées, délais, durée, mesure, avertissements, provenance du calcul de l'observable. | Généré par l'adaptateur sur les octets identifiés, avec données normalisées à côté des données originales. |
+| `VerificationReport` | Hashes du contrat, de la spécification, de la séquence et de l'évaluateur d'observable, versions, profil, contrôles exécutés, diagnostic, limites, verdict, possibilité de réparation/clarification, état d'exécution et coûts. | Rapport auditable du vérificateur. Aucune dépendance au gold. |
+| `EvaluationGold` | Version du périmètre évalué, avis indépendants sur catégorie et fidélité, références, critères d'arbitrage, décision correcte, désaccord, statut irréductible et version des preuves. | Accès réservé aux annotateurs et à l'évaluation séparée. Jamais accessible par fichier, outil, canal, prompt, cache ou diagnostic au générateur, au vérificateur ou au réparateur. |
 
-1. `schema_version`.
-2. `physical_system`: nombre d'atomes, niveaux, registre et coordonnées avec unités, hypothèses d'indiscernabilité/non-interaction si pertinentes.
-3. `initial_state`: état de chaque atome ou état quantique défini, ordre de base.
-4. `hamiltonian`: convention de signe, drive, désaccord, phase et loi d'interaction; `C6`/version Device si nécessaire.
-5. `controls`: canal, global/local, créneaux, début/fin, durée demandée et arrondie, unités, continuité/modulation.
-6. `observable`: distribution, valeur attendue ou probabilité, opérateur et post-traitement demandé.
-7. `constraints`: appareil virtuel/documenté, limites prises en compte, temps/mémoire/précision, disponibilité des ressources.
-8. `missing_information`: champs manquants et décision attendue (question, hypothèse explicitement autorisée, abstention).
-9. `strategy`: algorithme/SDK, version, raison ex ante, préconditions, ressources estimées et niveau de preuve.
-10. `claims`: séparations entre modèle vérifié, validation mathématique, séquence SDK, simulation, conformité Device et statut QPU.
+Chaque choix contractuel porte `value`, unité source, référence au passage, et l'un de `explicit`, `inferred_with_justification`, `chosen_with_agreement`, `unknown`. Pour les deux catégories intermédiaires, joindre justification et, si nécessaire, décision datée. Déductions à enjeu déterminant requièrent arbitrage. Une quantité manquante, une unité ambiguë ou une convention non autorisée figure aussi dans `unresolved_questions`; une obligation dépendante reste indéterminée. Deux objets du même modèle peuvent partager une erreur. Une référence écrite avec assistance de modèle indique modèle, contexte et présence ou absence d'arbitrage distinct.
 
-## Unités et forme
-
-Le parseur ne doit pas inférer silencieusement les unités. Les quantités sont normalisées dans des unités canoniques explicites et la valeur d'origine est conservée. Durée demandée et durée effective doivent être différentes si le SDK normalise; la différence interdit d'annoncer fidélité exacte sans autorisation sémantique documentée.
-
-Le JSON doit avoir des clés fermées, types stricts, dimensions cohérentes et champs obligatoires conditionnels. Nombres non finis, clés inconnues, état de mauvaise longueur et indices hors plage sont refusés explicitement. Les champs absents ne reçoivent pas de defaults physiques implicites.
-
-## Variantes et statut
-
-Une IR valide n'est pas un certificat de fidélité au texte. Le registre de référence et la vérification sémantique sont distincts du parseur. Le code n'est pas commencé tant que le protocole n'est pas relu.
+Types fermés, version connue, tailles bornées, nombres finis, longueurs et indices cohérents, codes d'unités explicites. Rejeter clés dupliquées, booléens déguisés en entiers, versions, structures et références inattendues. Conserver les unités source et comparer des formes canoniques seulement avec transformations autorisées. Rapporter la quantité réellement changée et sa source. Toute information opératoire supplémentaire fournie à un seul bras (par exemple une clarification) demande une comparaison séparée et une comptabilité de son coût.

@@ -1,0 +1,264 @@
+{
+  "scope": "qualification at frozen source and final boundary tests and three CLI examples",
+  "current_sha256": {
+    "quantage/rydberg_contract.py": "4e134b34b2a4c233e24169df3bb60f97ff0295281fac127824b258d6b99c048c",
+    "quantage/rydberg_dynamics.py": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047",
+    "quantage/rydberg_sdk.py": "190cf74ff64f37e0171d20c6e1c89ab1ce7fc2f91212dcb8cbba7a3217807f10",
+    "quantage/rydberg_verify.py": "df0392e516a6c3e6f5c731eddb1e4be0aae639c289fa1031b06d7abd52b4a511",
+    "tests/test_rydberg_prototype.py": "682bd3ef9d1ab8a2fde38c1352cb22d2c110bcfd322fbd5a765ca21a33d52815",
+    "scripts/run_p2_ryd_development.py": "205824b441168ff712bd41479cb3cd087f6b597b8ff9caddeca7a35e6a2f24ba",
+    "formal/RydbergCounts.lean": "360476eecdce8c391ab70d7e66bec4376b8dedd51cf0f86411a7ee0d44b22e67",
+    "paper/main.pdf": "d679546bf530ddb8514b55a9624b1cace41126795c3260ea22f1510122e5508f"
+  },
+  "qualification_manifest": "runs/20261130-p2-ryd-02-prototype/development/manifest.json",
+  "qualification_implementation_snapshot": "runs/20261130-p2-ryd-02-prototype/development/frozen-inputs/rydberg_contract.py.txt",
+  "note": "The completed manifest verifies against the frozen input snapshot. The final parser additionally catches out-of-range Decimal exceptions and passes targeted tests and CLI smoke checks.",
+  "fixture_counts": {
+    "ACCEPT_WITHIN_SCOPE": 6,
+    "REJECT": 8,
+    "ABSTAIN": 4
+  },
+  "test_count": 40,
+  "relative_links_checked": 11,
+  "fixture_inputs_verified": 90,
+  "test_suites": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_core.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T17:02:29.929093+00:00",
+      "wall_seconds": 0.19746904200292192,
+      "exit_code": 0,
+      "cumulative_child_peak_rss_bytes": 19415040,
+      "stdout": "",
+      "stderr": "test_interference_and_global_phase (test_core.Contracts.test_interference_and_global_phase) ... ok\ntest_no_false_hardware_access (test_core.Contracts.test_no_false_hardware_access) ... ok\ntest_penalty_boundary_retains_all_optima (test_core.Contracts.test_penalty_boundary_retains_all_optima) ... ok\ntest_strict_input_validation (test_core.Contracts.test_strict_input_validation) ... ok\ntest_weighted_not_cardinality (test_core.Contracts.test_weighted_not_cardinality) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_contracts.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T17:02:30.126904+00:00",
+      "wall_seconds": 0.07340429199393839,
+      "exit_code": 0,
+      "cumulative_child_peak_rss_bytes": 19415040,
+      "stdout": "",
+      "stderr": "test_metadata_and_overflow_fail_before_execution (test_contracts.ExternalContracts.test_metadata_and_overflow_fail_before_execution) ... ok\ntest_optical_enums_and_tolerance (test_contracts.ExternalContracts.test_optical_enums_and_tolerance) ... ok\ntest_output_equivalent_models_remain_admissible (test_contracts.ExternalContracts.test_output_equivalent_models_remain_admissible) ... ok\ntest_python_indices_and_boolean_indices_rejected (test_contracts.ExternalContracts.test_python_indices_and_boolean_indices_rejected) ... ok\ntest_unknown_sense_never_uses_max_default (test_contracts.ExternalContracts.test_unknown_sense_never_uses_max_default) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runner.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T17:02:30.200367+00:00",
+      "wall_seconds": 0.28850900000543334,
+      "exit_code": 0,
+      "cumulative_child_peak_rss_bytes": 26263552,
+      "stdout": "['codex', 'exec', '-C', '/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpe29n4s7s', '--sandbox', 'workspace-write', '-'] 1\nCompleted 20261130T170230457493Z\nCompleted 20261130T170230458680Z\nCompleted 20261130T170230461468Z\n",
+      "stderr": "test_blocked_stops_and_resume_refuses (test_runner.Runner.test_blocked_stops_and_resume_refuses) ... Stopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpn8ad2lvc/runs/20261130T170230343003Z\nReview previous run before resuming: previous run is blocked\nok\ntest_dry_run_never_executes (test_runner.Runner.test_dry_run_never_executes) ... ok\ntest_missing_handoff_lock_and_dirty (test_runner.Runner.test_missing_handoff_lock_and_dirty) ... Stopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpnbok_31o/runs/20261130T170230450804Z\nReview previous run before resuming: [Errno 2] No such file or directory: '/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpnbok_31o/runs/20261130T170230450804Z/completion.json'\nReview and commit changes first.\nRunner lock exists; inspect the running process before removing it.\nok\ntest_success_resume_and_bound (test_runner.Runner.test_success_resume_and_bound) ... ok\ntest_timeout_and_missing_completion_stop (test_runner.Runner.test_timeout_and_missing_completion_stop) ... Stopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpn9gmzhrc/runs/20261130T170230466439Z\nStopped: inspect /var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/tmpn9gmzhrc/runs/20261130T170230468169Z\nok\ntest_timeout_kills_group (test_runner.Runner.test_timeout_kills_group) ... ok\ntest_validation_survives_python_optimization (test_runner.Runner.test_validation_survives_python_optimization) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.141s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_manuscript_math.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T17:02:30.488928+00:00",
+      "wall_seconds": 0.10147654201136902,
+      "exit_code": 0,
+      "cumulative_child_peak_rss_bytes": 26263552,
+      "stdout": "",
+      "stderr": "test_all_unsupported_c0_characters_are_rejected (test_manuscript_math.MathematicalRendering.test_all_unsupported_c0_characters_are_rejected) ... ok\ntest_control_characters_are_rejected_before_line_splitting (test_manuscript_math.MathematicalRendering.test_control_characters_are_rejected_before_line_splitting) ... ok\ntest_display_like_code_is_literal_and_adjacent_inline_math_is_valid (test_manuscript_math.MathematicalRendering.test_display_like_code_is_literal_and_adjacent_inline_math_is_valid) ... ok\ntest_displays_can_start_or_end_on_body_lines_without_losing_newlines (test_manuscript_math.MathematicalRendering.test_displays_can_start_or_end_on_body_lines_without_losing_newlines) ... ok\ntest_incomplete_display_is_rejected_instead_of_escaped_as_prose (test_manuscript_math.MathematicalRendering.test_incomplete_display_is_rejected_instead_of_escaped_as_prose) ... ok\ntest_long_table_uses_wrapping_columns_and_repeatable_page_heads (test_manuscript_math.MathematicalRendering.test_long_table_uses_wrapping_columns_and_repeatable_page_heads) ... ok\ntest_math_commands_and_backslashes_in_code_keep_their_distinct_meanings (test_manuscript_math.MathematicalRendering.test_math_commands_and_backslashes_in_code_keep_their_distinct_meanings) ... ok\ntest_mathematical_bodies_survive_conversion (test_manuscript_math.MathematicalRendering.test_mathematical_bodies_survive_conversion) ... ok\ntest_multiline_display_preserves_every_body_character (test_manuscript_math.MathematicalRendering.test_multiline_display_preserves_every_body_character) ... ok\ntest_multiple_backtick_code_delimiters_protect_internal_backtick_and_pipe (test_manuscript_math.MathematicalRendering.test_multiple_backtick_code_delimiters_protect_internal_backtick_and_pipe) ... ok\ntest_operators_and_complete_hamiltonian_are_present (test_manuscript_math.MathematicalRendering.test_operators_and_complete_hamiltonian_are_present) ... ok\ntest_table_alignment_is_preserved_and_bad_column_counts_are_rejected (test_manuscript_math.MathematicalRendering.test_table_alignment_is_preserved_and_bad_column_counts_are_rejected) ... ok\ntest_table_pipes_in_math_code_and_escaped_text_are_not_columns (test_manuscript_math.MathematicalRendering.test_table_pipes_in_math_code_and_escaped_text_are_not_columns) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.030s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_sdk_rydberg.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T17:02:30.590486+00:00",
+      "wall_seconds": 0.26198629100690596,
+      "exit_code": 0,
+      "cumulative_child_peak_rss_bytes": 32030720,
+      "stdout": "",
+      "stderr": "test_interaction_lifts_only_double_excitation (test_sdk_rydberg.RydbergOracle.test_interaction_lifts_only_double_excitation) ... ok\ntest_no_interaction_is_product_of_rabi_rotations (test_sdk_rydberg.RydbergOracle.test_no_interaction_is_product_of_rabi_rotations) ... ok\ntest_zero_drive_preserves_ground (test_sdk_rydberg.RydbergOracle.test_zero_drive_preserves_ground) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.124s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_rydberg_prototype.py",
+        "-v"
+      ],
+      "start_utc": "2026-11-30T17:02:30.852555+00:00",
+      "wall_seconds": 1.4900948340073228,
+      "exit_code": 0,
+      "cumulative_child_peak_rss_bytes": 108429312,
+      "stdout": "",
+      "stderr": "test_duplicate_keys_cannot_override_the_first_value (test_rydberg_prototype.DataBoundaries.test_duplicate_keys_cannot_override_the_first_value) ... ok\ntest_exact_count_estimator_respects_site_names_and_bits (test_rydberg_prototype.DataBoundaries.test_exact_count_estimator_respects_site_names_and_bits) ... ok\ntest_extreme_decimal_exponents_are_rejected_as_input_errors (test_rydberg_prototype.DataBoundaries.test_extreme_decimal_exponents_are_rejected_as_input_errors) ... ok\ntest_fifo_is_rejected_without_waiting_for_a_writer (test_rydberg_prototype.DataBoundaries.test_fifo_is_rejected_without_waiting_for_a_writer) ... ok\ntest_duration_arbitrarily_close_to_integer_keeps_its_obligation (test_rydberg_prototype.DevelopmentReplay.test_duration_arbitrarily_close_to_integer_keeps_its_obligation) ... ok\ntest_invalid_decimals_yield_an_explicit_candidate_diagnostic (test_rydberg_prototype.DevelopmentReplay.test_invalid_decimals_yield_an_explicit_candidate_diagnostic) ... ok\ntest_oversized_coordinates_have_a_serializable_diagnostic (test_rydberg_prototype.DevelopmentReplay.test_oversized_coordinates_have_a_serializable_diagnostic) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.324s\n\nOK\n"
+    }
+  ],
+  "historical_claims_preserved": 33,
+  "commands": [
+    {
+      "label": "verify frozen qualification manifest",
+      "argv": [
+        "python3",
+        "/Users/karimelhoudaigui/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+        "/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/quantage-p2-ryd-validation-dz5853j0/runs/20261130-p2-ryd-02-prototype/development/manifest.json",
+        "--root",
+        "/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/quantage-p2-ryd-validation-dz5853j0"
+      ],
+      "start_utc": "2026-11-30T17:03:30.287477+00:00",
+      "exit_code": 0,
+      "wall_seconds": 0.16555341699859127,
+      "stdout": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+      "stderr": ""
+    },
+    {
+      "label": "CLI opens final source on rabi",
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "quantage.rydberg_verify",
+        "--source",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/rabi/source.json",
+        "--contract",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/rabi/contract.json",
+        "--declaration",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/rabi/declaration.json",
+        "--sequence",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/rabi/sequence.raw",
+        "--observable",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/rabi/observable.json"
+      ],
+      "start_utc": "2026-11-30T17:03:30.453168+00:00",
+      "exit_code": 0,
+      "wall_seconds": 3.53709941598936,
+      "stdout": "{\n  \"schema_version\": \"p2-ryd/1\",\n  \"profile\": \"RYD-IDEAL-1\",\n  \"verdict\": \"ACCEPT_WITHIN_SCOPE\",\n  \"inputs_sha256\": {\n    \"source\": \"9f79ab64503b96de09c07f12d2e127df035a54178c9b29847c1ab40471988be2\",\n    \"contract\": \"754987c2e23a9f16a60531c15efaba664085b72a44e5b447ff463b27bd63d8a0\",\n    \"declaration\": \"85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608\",\n    \"sequence\": \"735a692fe5d3bafab0042aa80d73fc64c6cad93b974ced6813aac38caaf1b278\",\n    \"observable\": \"e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c\"\n  },\n  \"observable_evaluator\": \"quantage.observable/1\",\n  \"observable_evaluator_sources_sha256\": {\n    \"rydberg_contract.py\": \"4e134b34b2a4c233e24169df3bb60f97ff0295281fac127824b258d6b99c048c\",\n    \"rydberg_dynamics.py\": \"063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047\"\n  },\n  \"checks\": [\n    {\n      \"check_id\": \"reference.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"declaration.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"observable.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"declaration.fidelity\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"observable.execution\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"sequence.fidelity\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"math.hamiltonian\",\n      \"level\": \"L3\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"residuals\": {\n          \"hermiticity_relative_error\": 0.0,\n          \"operator_relative_error\": 0.0\n        },\n        \"tolerances\": {\n          \"hermiticity_relative_error\": 1e-12,\n          \"operator_relative_error\": 1e-09\n        },\n        \"reason\": \"within development tolerances\"\n      },\n      \"limits\": \"ideal sampled commands with zero-order hold; observable from the reference contract\"\n    },\n    {\n      \"check_id\": \"sdk.extraction\",\n      \"level\": \"L4\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"pulser_version\": \"1.9.0\",\n        \"modulation\": false,\n        \"duration_ns\": 320,\n        \"warnings\": []\n      },\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"device.local\",\n      \"level\": \"L5\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": \"local AnalogDevice only; no backend or calibration check\"\n    },\n    {\n      \"check_id\": \"simulation.ideal\",\n      \"level\": \"L6\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"residuals\": {\n          \"norm_error\": 2.220446049250313e-16,\n          \"state_error\": 1.2738115944464653e-16,\n          \"probability_error\": 2.220446049250313e-16,\n          \"observable_error\": 2.220446049250313e-16\n        },\n        \"tolerances\": {\n          \"norm_error\": 1e-08,\n          \"state_error\": 1e-08,\n          \"probability_error\": 1e-08,\n          \"observable_error\": 1e-08\n        },\n        \"reason\": \"within development tolerances\"\n      },\n      \"limits\": \"ideal sampled commands with zero-order hold; observable from the reference contract\"\n    },\n    {\n      \"check_id\": \"qpu\",\n      \"level\": \"L7\",\n      \"status\": \"NOT_APPLICABLE\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": \"disabled\"\n    }\n  ],\n  \"effective_sequence\": {\n    \"sites\": [\n      [\n        \"zeta\",\n        0.0,\n        0.0\n      ]\n    ],\n    \"segments\": [\n      [\n        320,\n        9.817477042468104,\n        0.0,\n        0.318\n      ]\n    ],\n    \"requested_durations_ns\": [\n      320\n    ],\n    \"timeline\": [\n      [\n        0,\n        320\n      ]\n    ],\n    \"duration_ns\": 320,\n    \"measurement\": \"ground-rydberg\",\n    \"interaction_coeff\": 865723.02,\n    \"rydberg_level\": 60,\n    \"pulser_version\": \"1.9.0\",\n    \"warnings\": [],\n    \"channel\": \"rydberg_global\",\n    \"basis\": \"ground-rydberg\",\n    \"device_sha256\": \"8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538\",\n    \"sdk_limits\": {\n      \"clock_period_ns\": 4,\n      \"min_duration_ns\": 16,\n      \"max_pulse_duration_ns\": 100000000,\n      \"max_sequence_duration_ns\": 6000,\n      \"max_amp_rad_us\": 12.566370614359172,\n      \"max_abs_detuning_rad_us\": 125.66370614359172,\n      \"min_atom_distance_um\": 5,\n      \"max_radial_distance_um\": 38,\n      \"requires_layout_for_qpu\": true,\n      \"layout_present\": false\n    }\n  },\n  \"metrics\": {\n    \"operator_relative_error\": 0.0,\n    \"hermiticity_relative_error\": 0.0,\n    \"state_error\": 1.2738115944464653e-16,\n    \"probability_error\": 2.220446049250313e-16,\n    \"observable_error\": 2.220446049250313e-16,\n    \"norm_error\": 2.220446049250313e-16,\n    \"reference_observable\": 1.0,\n    \"effective_observable\": 0.9999999999999998,\n    \"reference_probabilities\": [\n      0.0,\n      1.0\n    ],\n    \"effective_probabilities\": [\n      8.185202263645752e-34,\n      0.9999999999999998\n    ]\n  },\n  \"repairable_observable\": false,\n  \"scope\": \"supplied contract and digested artifact; ideal closed dynamics and local Device\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "CLI opens final source on changed-pair",
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "quantage.rydberg_verify",
+        "--source",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/changed-pair/source.json",
+        "--contract",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/changed-pair/contract.json",
+        "--declaration",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/changed-pair/declaration.json",
+        "--sequence",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/changed-pair/sequence.raw",
+        "--observable",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/changed-pair/observable.json",
+        "--repair-dir",
+        "/var/folders/50/gcqfpw_j5jndbr0zxzlxvr_r0000gn/T/quantage-p2-ryd-validation-dz5853j0/repair"
+      ],
+      "start_utc": "2026-11-30T17:03:33.990773+00:00",
+      "exit_code": 3,
+      "wall_seconds": 2.1475995410000905,
+      "stdout": "{\n  \"schema_version\": \"p2-ryd/1\",\n  \"profile\": \"RYD-IDEAL-1\",\n  \"verdict\": \"REJECT\",\n  \"inputs_sha256\": {\n    \"source\": \"0f8310c6e8889c542f2b02a207febc0ca8b3e91ef240a2484dd48374b7c385d6\",\n    \"contract\": \"e3e9c092b15d15eb41b1338f2136796eb16ba36963eb6b4aafa16d488bf619bc\",\n    \"declaration\": \"422fce4469e87c942dd8415877008e4818bb6599417d73d1f8bb5b573fdc1f9c\",\n    \"sequence\": \"380a56197b75efa432415cf7b91cbd7e2bb04a2d1d9268d2db05ab6f702a6c7b\",\n    \"observable\": \"6be7e7509e68ee66615a271451d703bd0dd583c1ab4370a9baec4bacca2f9f16\"\n  },\n  \"observable_evaluator\": \"quantage.observable/1\",\n  \"observable_evaluator_sources_sha256\": {\n    \"rydberg_contract.py\": \"4e134b34b2a4c233e24169df3bb60f97ff0295281fac127824b258d6b99c048c\",\n    \"rydberg_dynamics.py\": \"063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047\"\n  },\n  \"checks\": [\n    {\n      \"check_id\": \"reference.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"declaration.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"observable.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"declaration.fidelity\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"observable.execution\",\n      \"level\": \"L2\",\n      \"status\": \"FAIL\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"path\": \"observable.execution\",\n        \"expected\": {\n          \"kind\": \"pair_coexcitation\",\n          \"sites\": [\n            \"mid\",\n            \"zeta\"\n          ]\n        },\n        \"observed\": {\n          \"kind\": \"pair_coexcitation\",\n          \"sites\": [\n            \"alpha\",\n            \"zeta\"\n          ]\n        },\n        \"tolerance\": null\n      },\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"sequence.fidelity\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"math.hamiltonian\",\n      \"level\": \"L3\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"residuals\": {\n          \"hermiticity_relative_error\": 0.0,\n          \"operator_relative_error\": 2.4668819184801726e-16\n        },\n        \"tolerances\": {\n          \"hermiticity_relative_error\": 1e-12,\n          \"operator_relative_error\": 1e-09\n        },\n        \"reason\": \"within development tolerances\"\n      },\n      \"limits\": \"ideal sampled commands with zero-order hold; observable from the reference contract\"\n    },\n    {\n      \"check_id\": \"sdk.extraction\",\n      \"level\": \"L4\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"pulser_version\": \"1.9.0\",\n        \"modulation\": false,\n        \"duration_ns\": 468,\n        \"warnings\": []\n      },\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"device.local\",\n      \"level\": \"L5\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": \"local AnalogDevice only; no backend or calibration check\"\n    },\n    {\n      \"check_id\": \"simulation.ideal\",\n      \"level\": \"L6\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"residuals\": {\n          \"norm_error\": 1.4432899320127035e-15,\n          \"state_error\": 1.0718485627851163e-15,\n          \"probability_error\": 2.914335439641036e-16,\n          \"observable_error\": 1.457167719820518e-16\n        },\n        \"tolerances\": {\n          \"norm_error\": 1e-08,\n          \"state_error\": 1e-08,\n          \"probability_error\": 1e-08,\n          \"observable_error\": 1e-08\n        },\n        \"reason\": \"within development tolerances\"\n      },\n      \"limits\": \"ideal sampled commands with zero-order hold; observable from the reference contract\"\n    },\n    {\n      \"check_id\": \"qpu\",\n      \"level\": \"L7\",\n      \"status\": \"NOT_APPLICABLE\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": \"disabled\"\n    }\n  ],\n  \"effective_sequence\": {\n    \"sites\": [\n      [\n        \"zeta\",\n        0.0,\n        0.0\n      ],\n      [\n        \"alpha\",\n        6.0,\n        0.0\n      ],\n      [\n        \"mid\",\n        2.0,\n        6.0\n      ]\n    ],\n    \"segments\": [\n      [\n        176,\n        2.1,\n        -1.5,\n        0.37\n      ],\n      [\n        292,\n        3.2,\n        1.5,\n        5.383185307179586\n      ]\n    ],\n    \"requested_durations_ns\": [\n      176,\n      292\n    ],\n    \"timeline\": [\n      [\n        0,\n        176\n      ],\n      [\n        176,\n        468\n      ]\n    ],\n    \"duration_ns\": 468,\n    \"measurement\": \"ground-rydberg\",\n    \"interaction_coeff\": 865723.02,\n    \"rydberg_level\": 60,\n    \"pulser_version\": \"1.9.0\",\n    \"warnings\": [],\n    \"channel\": \"rydberg_global\",\n    \"basis\": \"ground-rydberg\",\n    \"device_sha256\": \"8b18d7f54a9c70f6f235333d086e516bf56912a15033a9f4bf0ad2aee6dea538\",\n    \"sdk_limits\": {\n      \"clock_period_ns\": 4,\n      \"min_duration_ns\": 16,\n      \"max_pulse_duration_ns\": 100000000,\n      \"max_sequence_duration_ns\": 6000,\n      \"max_amp_rad_us\": 12.566370614359172,\n      \"max_abs_detuning_rad_us\": 125.66370614359172,\n      \"min_atom_distance_um\": 5,\n      \"max_radial_distance_um\": 38,\n      \"requires_layout_for_qpu\": true,\n      \"layout_present\": false\n    }\n  },\n  \"metrics\": {\n    \"operator_relative_error\": 2.4668819184801726e-16,\n    \"hermiticity_relative_error\": 0.0,\n    \"state_error\": 1.0718485627851163e-15,\n    \"probability_error\": 2.914335439641036e-16,\n    \"observable_error\": 1.457167719820518e-16,\n    \"norm_error\": 1.4432899320127035e-15,\n    \"reference_observable\": 0.04492962373034985,\n    \"effective_observable\": 0.044929623730349706,\n    \"reference_probabilities\": [\n      0.48324774322056224,\n      0.11281153823164299,\n      0.12809069452337182,\n      0.07834376332150494,\n      0.14022365214661636,\n      0.04435654097404215,\n      0.012352984825952009,\n      0.0005730827563076965\n    ],\n    \"effective_probabilities\": [\n      0.4832477432205625,\n      0.1128115382316427,\n      0.12809069452337193,\n      0.07834376332150503,\n      0.14022365214661628,\n      0.044356540974042014,\n      0.012352984825951985,\n      0.0005730827563076949\n    ]\n  },\n  \"repairable_observable\": true,\n  \"scope\": \"supplied contract and digested artifact; ideal closed dynamics and local Device\",\n  \"repair\": {\n    \"attempts\": 1,\n    \"revised_verdict\": \"ACCEPT_WITHIN_SCOPE\",\n    \"revised_observable_sha256\": \"33085a57ef694cadaead3fc563d8fc1d48102324f20c0e7a1af197b399f19925\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "CLI opens final source on opaque-python",
+      "argv": [
+        "/opt/homebrew/bin/python3.11",
+        "-m",
+        "quantage.rydberg_verify",
+        "--source",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/opaque-python/source.json",
+        "--contract",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/opaque-python/contract.json",
+        "--declaration",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/opaque-python/declaration.json",
+        "--sequence",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/opaque-python/sequence.raw",
+        "--observable",
+        "runs/20261130-p2-ryd-02-prototype/development/cases/opaque-python/observable.json"
+      ],
+      "start_utc": "2026-11-30T17:03:36.138883+00:00",
+      "exit_code": 2,
+      "wall_seconds": 0.0923431669943966,
+      "stdout": "{\n  \"schema_version\": \"p2-ryd/1\",\n  \"profile\": \"RYD-IDEAL-1\",\n  \"verdict\": \"ABSTAIN\",\n  \"inputs_sha256\": {\n    \"source\": \"2d89d671cdf1011490f0fde0aebbbbabbce98797b3a339db5297ea020e1cbb65\",\n    \"contract\": \"e6471ea042b446c9fe0637ca92ab4de6cf0f68e9fa4bc1370a7ffe619a79f177\",\n    \"declaration\": \"85520b847f9e8c1bac800a17a12c4ec83e49693b9b0882244167b4e724daf608\",\n    \"sequence\": \"dab1de038e7d8db4ad6536c1ced810329043339cb04494d49ff77bbd7d4e3815\",\n    \"observable\": \"e2039614c62e1044a6be15f9698eb33e5266fe92567e6e6319954fe975d7bf2c\"\n  },\n  \"observable_evaluator\": \"quantage.observable/1\",\n  \"observable_evaluator_sources_sha256\": {\n    \"rydberg_contract.py\": \"4e134b34b2a4c233e24169df3bb60f97ff0295281fac127824b258d6b99c048c\",\n    \"rydberg_dynamics.py\": \"063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047\"\n  },\n  \"checks\": [\n    {\n      \"check_id\": \"reference.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"declaration.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"observable.structure\",\n      \"level\": \"L1\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"declaration.fidelity\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"observable.execution\",\n      \"level\": \"L2\",\n      \"status\": \"PASS\",\n      \"execution\": \"finished\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"sequence.fidelity\",\n      \"level\": \"L2\",\n      \"status\": \"UNKNOWN\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"math.hamiltonian\",\n      \"level\": \"L3\",\n      \"status\": \"UNKNOWN\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"sdk.extraction\",\n      \"level\": \"L4\",\n      \"status\": \"UNKNOWN\",\n      \"execution\": \"finished\",\n      \"evidence\": {\n        \"reason\": \"artifact is not a Pulser abstract JSON object\"\n      },\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"device.local\",\n      \"level\": \"L5\",\n      \"status\": \"UNKNOWN\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"simulation.ideal\",\n      \"level\": \"L6\",\n      \"status\": \"UNKNOWN\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": null\n    },\n    {\n      \"check_id\": \"qpu\",\n      \"level\": \"L7\",\n      \"status\": \"NOT_APPLICABLE\",\n      \"execution\": \"not_run\",\n      \"evidence\": null,\n      \"limits\": \"disabled\"\n    }\n  ],\n  \"effective_sequence\": null,\n  \"metrics\": null,\n  \"repairable_observable\": false,\n  \"scope\": \"supplied contract and digested artifact; ideal closed dynamics and local Device\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "repository structure",
+      "argv": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "start_utc": "2026-11-30T17:03:36.235609+00:00",
+      "exit_code": 0,
+      "wall_seconds": 0.0971028330095578,
+      "stdout": "OK: 37 claims; 27 completed/blocked handoffs; truth requires scientific review.\n",
+      "stderr": ""
+    },
+    {
+      "label": "tracked diff whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-11-30T17:03:36.332731+00:00",
+      "exit_code": 0,
+      "wall_seconds": 0.11673195799812675,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "environment_overrides": {
+    "PYTHONPATH": "/private/tmp/quantage-rydberg-190.yU8G3g7I/site",
+    "MPLCONFIGDIR": "/private/tmp/quantage-rydberg-190.yU8G3g7I/mpl",
+    "MPLBACKEND": "Agg",
+    "PYTHONNOUSERSITE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "cumulative_child_peak_rss_bytes": 112017408
+}

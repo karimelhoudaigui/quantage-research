@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "manuscript_sha256": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+  "source_files_sha256": {
+    "source-before.md": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+    "article-reviewed.md": "c66c0bddd4e3c0cd13c19d9fa22a83c16c3d2c0730368613d5c5c1d32da8d41e",
+    "supplement-reviewed.md": "46532aa2027d5f96f59a27d282174d55a81633629f92836844ff00e6c65c220e",
+    "paper/article.md": "40d144682ceef29d861da5a47abe7b7826db6e894f30adb47549e8e5fcaabb61",
+    "paper/supplement-c19.md": "40640b417ad58da5ad8c05a1ae9c194ae40465a35d2753b6834c69b9647c924a",
+    "paper/main.tex": "bc43de64adae2b46160af9f020159d5a1d45a17477554dad2927a1942eda3d9e",
+    "paper/main.pdf": "f526598c2f21e86b5ea1daa9b478f9e56aec0708baa3f4922e07629d1aa7ffd1"
+  },
+  "contract_sha256": "a9ea88eba2049d8c944711d7f777a2874343c3a3edf2663e9e36443976fa6def",
+  "executor": "intégrateur",
+  "method": "arbitrage des avis sur les sources, agrégats historiques et PDF",
+  "model_assignment": {
+    "assignment_source": null,
+    "requested_model": null,
+    "requested_reasoning": null,
+    "actual_model": null,
+    "actual_reasoning": null,
+    "fallback_reason": null
+  },
+  "entries": [
+    {
+      "finding_id": "editorial-F001",
+      "disposition": "retained",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F002",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "science-F004",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-F001",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-final-F001",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-final-F002",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-final-F001",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "science-final-F002",
+      "disposition": "merged",
+      "reason": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "contrast",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F003",
+      "disposition": "retained",
+      "reason": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "definitions",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F004",
+      "disposition": "merged",
+      "reason": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "definitions",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-final-F003",
+      "disposition": "merged",
+      "reason": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "definitions",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-final-F004",
+      "disposition": "merged",
+      "reason": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "definitions",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-final-F002",
+      "disposition": "merged",
+      "reason": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "definitions",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "science-final-F001",
+      "disposition": "merged",
+      "reason": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "definitions",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F005",
+      "disposition": "retained",
+      "reason": "La discussion indique une réalisation par cas et condition. Le supplément documente la dérivation et le décalage des graines.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "seeds",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "science-F003",
+      "disposition": "merged",
+      "reason": "La discussion indique une réalisation par cas et condition. Le supplément documente la dérivation et le décalage des graines.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "seeds",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F006",
+      "disposition": "retained",
+      "reason": "Les trois chaînes citées sont absentes du Markdown principal, du TeX et du PDF. Le supplément porte les empreintes exactes, le protocole de test H19 et les liens vers l’exemple et ses sorties.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "repro",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F011",
+      "disposition": "merged",
+      "reason": "Les trois chaînes citées sont absentes du Markdown principal, du TeX et du PDF. Le supplément porte les empreintes exactes, le protocole de test H19 et les liens vers l’exemple et ses sorties.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "repro",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-final-F005",
+      "disposition": "merged",
+      "reason": "Les trois chaînes citées sont absentes du Markdown principal, du TeX et du PDF. Le supplément porte les empreintes exactes, le protocole de test H19 et les liens vers l’exemple et ses sorties.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "repro",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-final-F004",
+      "disposition": "merged",
+      "reason": "Les trois chaînes citées sont absentes du Markdown principal, du TeX et du PDF. Le supplément porte les empreintes exactes, le protocole de test H19 et les liens vers l’exemple et ses sorties.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "repro",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "LECTURE-01",
+      "disposition": "merged",
+      "reason": "Les trois chaînes citées sont absentes du Markdown principal, du TeX et du PDF. Le supplément porte les empreintes exactes, le protocole de test H19 et les liens vers l’exemple et ses sorties.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "repro",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F007",
+      "disposition": "retained",
+      "reason": "Le corps présente la décision témoin, la contrainte retrouvée, puis la régression et l’origine exacte du message sans contre-exemple. L’identifiant et la sortie complète restent au supplément.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "witness",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "science-F002",
+      "disposition": "merged",
+      "reason": "Le corps présente la décision témoin, la contrainte retrouvée, puis la régression et l’origine exacte du message sans contre-exemple. L’identifiant et la sortie complète restent au supplément.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "witness",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F008",
+      "disposition": "retained",
+      "reason": "Le corps donne l’accord sur 80 évaluations, dont 27 infidèles. Le chronométrage et le choix après exécution des deux méthodes figurent dans les annexes.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "solvers",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-F003",
+      "disposition": "merged",
+      "reason": "Le corps donne l’accord sur 80 évaluations, dont 27 infidèles. Le chronométrage et le choix après exécution des deux méthodes figurent dans les annexes.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "solvers",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F009",
+      "disposition": "retained",
+      "reason": "La discussion annonce une perspective distincte. Le supplément reprend chronologie, cas locaux et contrôles natifs. Le contraste prospectif est encore à exécuter.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "rydberg",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "editorial-F010",
+      "disposition": "merged",
+      "reason": "La discussion annonce une perspective distincte. Le supplément reprend chronologie, cas locaux et contrôles natifs. Le contraste prospectif est encore à exécuter.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "rydberg",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "science-F001",
+      "disposition": "merged",
+      "reason": "La discussion annonce une perspective distincte. Le supplément reprend chronologie, cas locaux et contrôles natifs. Le contraste prospectif est encore à exécuter.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "rydberg",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-F004",
+      "disposition": "merged",
+      "reason": "La discussion annonce une perspective distincte. Le supplément reprend chronologie, cas locaux et contrôles natifs. Le contraste prospectif est encore à exécuter.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "rydberg",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-F002",
+      "disposition": "retained",
+      "reason": "Les références explicitent les objets vérifiés. Les actes officiels d’Opt-Verifier et de SOVER sont reliés. Les citations TeX apparaissent en bibliographie avec numérotation résolue.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "bibliography",
+      "revision_applied": true
+    },
+    {
+      "finding_id": "positioning-final-F003",
+      "disposition": "merged",
+      "reason": "Les références explicitent les objets vérifiés. Les actes officiels d’Opt-Verifier et de SOVER sont reliés. Les citations TeX apparaissent en bibliographie avec numérotation résolue.",
+      "checked_locations": [
+        "paper/article.md",
+        "paper/supplement-c19.md"
+      ],
+      "specialist_artifacts": [],
+      "final_concern_id": "bibliography",
+      "revision_applied": true
+    }
+  ],
+  "concerns": [
+    {
+      "id": "contrast",
+      "title": "Contraste principal et limite causale",
+      "lane": "exposition",
+      "severity": "major",
+      "confidence": 0.99,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:7 (snapshot avant révision)",
+      "quote": "Le gain guidé contre auto est de 1 cas; le critère H19 est non satisfait.",
+      "analysis": "Le résumé présente les trois traitements avec un poids égal puis invoque H19 sans seuil. Le contraste guidée–auto est déclaré primaire à la fin de la discussion technique du sélecteur (l. 65, « La comparaison primaire est guidée contre auto, avec le même sélecteur. »). L'appariement par requête et réponse initiale commune (l. 57) permet de lire ce contraste comme l'effet observé d'ajouter le retour dans ce protocole. Le direct change le second appel et le sélecteur. Les fiches gelées donnent douze formulations fidèles dans les deux bras, sept dans aucun, une en guidée seule et zéro en auto seule.",
+      "suggested_fix": "Le résumé mène au contraste apparié. Le tableau des méthodes et le paragraphe suivant décrivent les consignes distinctes, le message, le choix des propositions et le statut secondaire du direct. La conclusion attribue l’écart à la procédure entière.",
+      "finding_ids": [
+        "editorial-F001",
+        "editorial-F002",
+        "science-F004",
+        "positioning-F001",
+        "editorial-final-F001",
+        "editorial-final-F002",
+        "positioning-final-F001",
+        "science-final-F002"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "definitions",
+      "title": "Notations et critères",
+      "lane": "notation",
+      "severity": "moderate",
+      "confidence": 0.98,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:25 (snapshot avant révision)",
+      "quote": "$$x_i+x_j\\leq1\\ ((i,j)\\in E),\\qquad \\sum_i c_i x_i\\leq B,\\qquad L\\leq\\sum_i x_i\\leq U.$$",
+      "analysis": "La formule utilise E, puis M, Z et I (l. 27), sans introduire ces ensembles et le sens des couples avant leur emploi. La l. 29 dit exactement « F désigne ici la famille interdiction; le domaine faisable est noté D. » et la l. 51 utilise des codes de signatures qui reprennent F alors que l’ensemble interdit utilise Z. La lecture intégrale et la recherche globale n’ont trouvé aucune introduction explicite de E, M, Z et I comme ensembles, au-delà des familles suggérées par le paragraphe précédent. D et f sont identifiés, et les chapeaux du candidat apparaissent d’abord dans le critère.",
+      "suggested_fix": "Le corps définit domaine faisable et fidélité. Le supplément définit l’équivalence d’optimisation et l’utilisabilité, explicite les familles et les deux bornes optionnelles, et attribue l’énumération au vérificateur.",
+      "finding_ids": [
+        "editorial-F003",
+        "editorial-F004",
+        "editorial-final-F003",
+        "editorial-final-F004",
+        "positioning-final-F002",
+        "science-final-F001"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "seeds",
+      "title": "Portée stochastique",
+      "lane": "notation",
+      "severity": "moderate",
+      "confidence": 0.95,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:180 (snapshot avant révision)",
+      "quote": "L'évaluation principale C19 porte sur un seul modèle de 4B, une seule graine et un petit corpus, ce qui limite sa maturité;",
+      "analysis": "La l. 67 précise « Graine initiale dérivée du SHA-256 de l’identifiant; seconds appels au décalage +1. » et la l. 178 évoque « d'une graine par condition ». Une seule réalisation d’échantillonnage par cas et condition ne signifie donc pas graine globale unique.",
+      "suggested_fix": "La discussion indique une réalisation par cas et condition. Le supplément documente la dérivation et le décalage des graines.",
+      "finding_ids": [
+        "editorial-F005",
+        "science-F003"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "repro",
+      "title": "Provenance dans le supplément",
+      "lane": "exposition",
+      "severity": "moderate",
+      "confidence": 1.0,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:67 (snapshot avant révision)",
+      "quote": "Messages, tokens, paramètres et hashes avant/après sont conservés.",
+      "analysis": "Ce même paragraphe contient deux révisions brutes, une empreinte de modèle, un périphérique interne, des paramètres d’échantillonnage, deux limites, deux incidents et le nettoyage Git. L. 200 mélange encore points d’entrée de code, fichiers de continuation et limites d’indépendance d’audit. Le lecteur perd les paramètres qui caractérisent la condition expérimentale.",
+      "suggested_fix": "Les trois chaînes citées sont absentes du Markdown principal, du TeX et du PDF. Le supplément porte les empreintes exactes, le protocole de test H19 et les liens vers l’exemple et ses sorties.",
+      "finding_ids": [
+        "editorial-F006",
+        "editorial-F011",
+        "editorial-final-F005",
+        "positioning-final-F004",
+        "LECTURE-01"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "witness",
+      "title": "Exemple et régression",
+      "lane": "exposition",
+      "severity": "moderate",
+      "confidence": 0.99,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:133 (snapshot avant révision)",
+      "quote": "Retour effectivement transmis :",
+      "analysis": "L’exemple déroule 31 lignes de requête, JSON et contraintes dupliquées (l. 104–135). Le témoin (0,0,1,0) et la seule différence mathématique, la cardinalité minimale, sont présentés après deux blocs complets.",
+      "suggested_fix": "Le corps présente la décision témoin, la contrainte retrouvée, puis la régression et l’origine exacte du message sans contre-exemple. L’identifiant et la sortie complète restent au supplément.",
+      "finding_ids": [
+        "editorial-F007",
+        "science-F002"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "solvers",
+      "title": "Interprétation des solveurs",
+      "lane": "exposition",
+      "severity": "moderate",
+      "confidence": 0.97,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:143 (snapshot avant révision)",
+      "quote": "Temps total des profils : 1.221463 s; somme des seuls temps sélectionnés : 0.012508 s.",
+      "analysis": "Bien que la l. 141 décrive l’exécution des deux solveurs, le nombre des solveurs retenus et un temps ex post apparaissent dans le même paragraphe, suivis du périmètre des temporisateurs. Le tableau de coûts appelle « Physique test » une ligne de 80 appels, alors que les trois lignes de 40 partagent leur première génération et totalisent 120 appels attribués. La séparation annoncée l. 147 gagnerait à être intelligible dans le tableau lui-même.",
+      "suggested_fix": "Le corps donne l’accord sur 80 évaluations, dont 27 infidèles. Le chronométrage et le choix après exécution des deux méthodes figurent dans les annexes.",
+      "finding_ids": [
+        "editorial-F008",
+        "positioning-F003"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "rydberg",
+      "title": "Portée Rydberg",
+      "lane": "exposition",
+      "severity": "major",
+      "confidence": 0.98,
+      "evidence_status": "presentation",
+      "location": "paper/article.md:160 (snapshot avant révision)",
+      "quote": "## Restrictions quantiques et étude initiale",
+      "analysis": "La section qui suit les coûts combine les restrictions valables pour le problème étudié, les validations C12/C13, trois états du programme P2-RYD et un incident de rendu. Le lecteur atteint les limites C19 l. 176 puis deux pilotes opérationnels l. 184–196, sans conclusion dédiée ni bibliographie structurée. Les portées sont généralement écrites dans les paragraphes, mais la hiérarchie visuelle les place au même niveau.",
+      "suggested_fix": "La discussion annonce une perspective distincte. Le supplément reprend chronologie, cas locaux et contrôles natifs. Le contraste prospectif est encore à exécuter.",
+      "finding_ids": [
+        "editorial-F009",
+        "editorial-F010",
+        "science-F001",
+        "positioning-F004"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    },
+    {
+      "id": "bibliography",
+      "title": "Antériorités et éditions consultées",
+      "lane": "claims",
+      "severity": "major",
+      "confidence": 0.97,
+      "evidence_status": "presentation",
+      "location": "Question, motivation et antériorités, article.md:15. Définition du certificat, lignes 33–37.",
+      "quote": "L'identité des valeurs et la conservation des optimiseurs sont déjà distinguées dans la littérature.",
+      "analysis": "Le paragraphe cite quatre voisins puis annonce « La contribution candidate est l'évaluation contrôlée des formulations complètes et de leurs réparations. » OptiMUS-0.3 v4 §5.1 évalue l'exécution, la valeur optimale et, selon les références disponibles, le multiensemble des valeurs d'une solution optimale. Opt-Verifier v1 §§4.2–4.4 fait interpréter et évaluer par LLM la structure et une solution du modèle, puis raffine sur le commentaire. Son critère principal §5 est la résolution correcte. VeriSimpl v2 §§2–3 emploie des valuations issues de solveurs pour diagnostic et classement selon la lecture primaire ciblée consignée dans research/c15-method-positioning.md. SOVER v1 §§4.2–4.3 cherche par SMT des désaccords de faisabilité et d'ordre faible sur les paires faisables sous un alignement donné. Sa proposition 1 conclut à l'identité des argmin sous ses hypothèses. C19 exige, lignes 33–35, l'identité numérique point par point sur le cube entier à variables déjà alignées, y compris hors domaine faisable. Le diagnostic secondaire C19 ne demande que l'égalité du domaine et de l'ensemble des optimiseurs. Ces différences portent à la fois sur les entrées, la tâche, la décision du vérificateur et le résultat mesuré. Les résultats des références ne constituent pas une comparaison expérimentale avec C19.",
+      "suggested_fix": "Les références explicitent les objets vérifiés. Les actes officiels d’Opt-Verifier et de SOVER sont reliés. Les citations TeX apparaissent en bibliographie avec numérotation résolue.",
+      "finding_ids": [
+        "positioning-F002",
+        "positioning-final-F003"
+      ],
+      "provenance": "Relecture des sources finales et vérification des agrégats par l’intégrateur."
+    }
+  ]
+}

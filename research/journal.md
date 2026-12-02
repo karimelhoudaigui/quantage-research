@@ -42,3 +42,15 @@ C26 n'avait envoyé aucune génération : ligne de log Flash Attention mal recon
 ## 18 novembre 2026 — C28 clos, gate C23 bloqué
 
 Après autorisation prospective, l'unique pilote C28 a utilisé le cas n=7 non-C23 `765e3caadee5` et la configuration C23, sans accès corpus/gold ni retry. La requête de 740 tokens a expiré à 180 s sans réponse HTTP complète. Les logs indiquent 640 tokens prétraités à 126,05 s, puis l'initialisation du sampler; zéro ligne complète côté client ne permet pas de déduire le nombre réellement généré. Metal 30/37, Flash Attention `auto`, caches K/V `f16`; aucun marqueur OOM explicite, sans preuve de marge mémoire. Serveur reap, code `-9`, `cleanup_error=null`. L'audit final corrige deux faux positifs de diagnostic du premier vérificateur; le gate reste bloqué. Cycle complet, précondition C23 échouée, aucun retry et aucun appel C23. Le claim C28, le rapport de vérification, le résumé, l'article et l'état consignent ce résultat opérationnel sans modifier C19/H19. PDF local régénéré avec Tectonic 0.17.0 épinglé; provenance dans `research/c28-pdf-build.json`. Objectif global et maturité de soumission restent ouverts.
+
+## 30 novembre 2026 — P2-RYD-01, reprise documentaire
+
+Audit du toolkit et des sources primaires, proposition de contrat explicite et de filtres L1–L6, contraste apparié à information égale et revue adverse distincte. Le calcul d'effectif est une sensibilité conditionnelle, sans corpus ni mesures. Décisions attendues sur l'avis indépendant, la métrique et le prototype local. Cycle clos `blocked` avant code ou évaluation. Voir [le dossier](../runs/20261130-p2-ryd-01-decision/summary.md).
+
+## 30 novembre 2026 — P2-RYD-02
+
+Décision humaine de reprise, avis distinct et qualification Pulser 1.9.0. Dix-huit fixtures, verdicts attendus obtenus, deux diagnostics natifs séparés, une réparation d'observable et une borne entière compilée dans Lean. Les tentatives de contrôle de ressources et les régressions de parseur sont tracées. Première construction locale intégrée au manuscrit. Aucun score prospectif de comparaison. [Résultats](../runs/20261130-p2-ryd-02-prototype/summary.md).
+
+## 30 novembre 2026 — Révision scientifique du manuscrit C19
+
+C19 devient le fil principal du manuscrit. Les détails d'exécution, les suites historiques et la qualification Rydberg sont réunis dans le supplément. Les agrégats et le verdict H19 sont inchangés. Relecture distincte et contrôle du PDF achevés. [Dossier de révision](../runs/20261130-paper-revision/summary.md).

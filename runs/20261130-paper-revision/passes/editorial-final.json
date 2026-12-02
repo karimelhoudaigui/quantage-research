@@ -1,0 +1,148 @@
+{
+  "pass_id": "editorial-final",
+  "coverage": [
+    {
+      "pass_id": "editorial-final",
+      "lanes": [
+        "exposition",
+        "notation"
+      ],
+      "scope": "Intégralité de la version révisée Markdown, article (115 lignes) et supplément (119 lignes).",
+      "unit_ids": [],
+      "context": [
+        "/private/tmp/quantage-manuscript-after.tCGM4W/article.md",
+        "/private/tmp/quantage-manuscript-after.tCGM4W/supplement-c19.md",
+        "quantage/repair_llama_linear.py:81–87,208–222",
+        "quantage/repair_study_c19.py:100–110,143–149",
+        "quantage/repair_model.py:88–116",
+        "runs/20261115-c19-instruct-repair/protocol-test.md",
+        "runs/20261115-c19-instruct-repair/test_cases.json"
+      ],
+      "executor": "/root/editorial",
+      "method": "delegated reread of both exact revised sources with targeted source checks",
+      "status": "complete",
+      "model_assignment": {
+        "assignment_source": null,
+        "requested_model": null,
+        "requested_reasoning": null,
+        "actual_model": null,
+        "actual_reasoning": null,
+        "fallback_reason": null
+      },
+      "notes": "Paramètres hérités du service; les réglages effectifs ne sont pas exposés."
+    }
+  ],
+  "checks": {
+    "files_sha256": {
+      "article.md": "c66c0bddd4e3c0cd13c19d9fa22a83c16c3d2c0730368613d5c5c1d32da8d41e",
+      "supplement-c19.md": "46532aa2027d5f96f59a27d282174d55a81633629f92836844ff00e6c65c220e"
+    },
+    "commands_and_derivations": [
+      "Lecture intégrale numérotée de l’article et du supplément puis recherche des séquences hexadécimales et des libellés de provenance.",
+      "Aucune empreinte expérimentale dans le corps. Trois empreintes de provenance dans le tableau du supplément S2. Un identifiant hexadécimal appartient seulement à la cible URL d’une référence bibliographique NeurIPS masquée par son libellé.",
+      "Vérification statique des entrées des bras et des sélecteurs dans les scripts C19, comparés au tableau et au supplément.",
+      "Vérification de l’existence de chaque cible relative des liens des deux fichiers depuis le dossier paper et des citations utilisées dans les constats."
+    ],
+    "relative_links": {
+      "article.md": {
+        "supplement-c19.md": true
+      },
+      "supplement-c19.md": {
+        "article.md": true,
+        "../runs/20261115-c19-instruct-repair/summary.md": true,
+        "../runs/20261115-c19-instruct-repair/test-score-v2/metrics.json": true,
+        "../research/c19-observed-review.md": true,
+        "../research/state.md": true,
+        "../runs/20261117-c27-quantized-kv-v2/verification.json": true,
+        "../runs/20261118-c28-c23-config-probe/summary.md": true,
+        "../runs/20261113-c12-sdk-photon/summary.md": true,
+        "../runs/20261113-c13-sdk-rydberg/summary.md": true,
+        "../runs/20261119-p2-rydberg-gate/summary.md": true,
+        "../runs/20261130-p2-ryd-02-prototype/summary.md": true,
+        "../research/quantum_agents_v2/09_EXPERIMENT_PROTOCOL.md": true,
+        "../runs/20261115-c19-instruct-repair/protocol.md": true,
+        "template-c19.md": true,
+        "../scripts/build_c19_paper.py": true,
+        "archive/c11-c14-corrected-before-repair.md": true
+      }
+    },
+    "partial_or_unreviewed": [
+      "Composition du PDF et liens externes hors de cette passe.",
+      "Nouvelle vérification scientifique des sources externes hors périmètre."
+    ]
+  },
+  "verdict": "La hiérarchie et la lisibilité permettent de comprendre la question, le contraste primaire, le seuil, les deux observations de réparation et de régression et la portée du résultat. Les corrections résiduelles sont locales.",
+  "issues": [
+    {
+      "id": "editorial-final-F001",
+      "lane": "exposition",
+      "title": "Le tableau doit identifier les entrées communes et les consignes distinctes",
+      "severity": "moderate",
+      "type": "over-compressed",
+      "confidence": 0.99,
+      "location": "paper/article.md:47 (snapshot révisé)",
+      "quote": "| Auto-révision | Première proposition et consigne générique de relecture | Seconde proposition si son format est valide, sinon première valide |",
+      "analysis": "La suivante dit « | Révision guidée | Même demande et même première proposition, avec le message du vérificateur | Même règle que pour l'auto-révision | ». Il faut en déduire que les deux bras reçoivent la demande. Le pilote réel conserve aussi une consigne propre à chaque bras, quantage/repair_llama_linear.py:81–87 et 208–222. La l. 50 situe correctement l’effet au niveau des procédures complètes, mais la conclusion dit « l'ajout de contre-exemples exacts à la phase de révision apporte un cas fidèle de plus que l'auto-révision générique », ce qui peut se lire comme une intervention portant sur le seul contenu du retour.",
+      "suggested_fix": "Indiquer dans les deux cellules de révision la demande et la proposition initiale communes. L’auto-révision reçoit une consigne générique, la guidée une consigne d’usage du résultat de vérification et ce résultat. Présenter en conclusion le gain observé de la procédure guidée. Les libellés complets des deux consignes peuvent être référencés dans le supplément.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F002",
+      "lane": "notation",
+      "title": "La moyenne des log-probabilités concerne seulement le direct",
+      "severity": "minor",
+      "type": "convention-drift",
+      "confidence": 0.98,
+      "location": "paper/article.md:50 (snapshot révisé)",
+      "quote": "La sélection utilise la moyenne des log-probabilités des jetons choisis, telle que rapportée par le moteur de génération.",
+      "analysis": "Le sujet de cette phrase n’identifie aucun bras, alors que le paragraphe venait de parler de leur règle de sélection commune et propre aux deux révisions. Le tableau l. 46 et S2 l. 33 indiquent explicitement le départage par score pour la génération directe. Le scorer C19 sépare ce départage et le contrôle de validité de schéma pour la révision, quantage/repair_study_c19.py:100–110.",
+      "suggested_fix": "Écrire « Pour le départage en génération directe, le score est la moyenne des log-probabilités des jetons choisis, telle que la rapporte le moteur. »",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F003",
+      "lane": "notation",
+      "title": "Le pronom attribue au compilateur un accès à la référence",
+      "severity": "moderate",
+      "type": "hypothesis-mismatch",
+      "confidence": 0.99,
+      "location": "paper/supplement-c19.md:19 (snapshot révisé)",
+      "quote": "Il compare le modèle candidat à la référence par énumération entière de l'hypercube, sans compléter les clauses.",
+      "analysis": "La phrase précédente nomme le compilateur. S1 l. 23 précise « La référence complète demeure dans le processus de vérification. » Le scorer soumet séparément le candidat analysé à verify_model, quantage/repair_study_c19.py:143 et quantage/repair_model.py:88–116.",
+      "suggested_fix": "Attribuer au compilateur la traduction des expressions en coefficients entiers sans compléter les clauses. Attribuer explicitement au vérificateur l’énumération du cube et la comparaison à la référence.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F004",
+      "lane": "notation",
+      "title": "Une borne de cardinalité peut être présente sans l’autre",
+      "severity": "minor",
+      "type": "undefined-symbol",
+      "confidence": 0.97,
+      "location": "paper/supplement-c19.md:13 (snapshot révisé)",
+      "quote": "L &\\leq \\sum_i x_i\\leq U && (\\text{bornes de cardinalité}),\\\\",
+      "analysis": "La ligne associe L et U dans une seule inégalité et S2 l. 27 les inclut en familles optionnelles distinctes, avec des signatures qui ne comportent que L ou U. La l. 7 permet de n’appliquer que les contraintes demandées, mais L et U apparaissent comme une paire et B n’est relié à son sens que par la parenthèse et le tableau.",
+      "suggested_fix": "Définir B comme plafond budgétaire, L et U comme bornes indépendamment optionnelles, et afficher deux inégalités pour la cardinalité.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    },
+    {
+      "id": "editorial-final-F005",
+      "lane": "exposition",
+      "title": "L’emplacement des traces brutes et du texte illustratif reste indirect",
+      "severity": "minor",
+      "type": "missing-signpost",
+      "confidence": 0.98,
+      "location": "paper/article.md:101 (snapshot révisé)",
+      "quote": "les liens vers les résultats agrégés et les traces.",
+      "analysis": "Le cas de S3 reproduit les données et le message exact, mais paraphrase la demande (supplément l. 66) et S6 relie aux agrégats, à un audit et au protocole plutôt qu’à la demande ou aux traces de génération. Le texte exact est dans test_cases.json à l’identifiant 66f7838312e1. Le chemin des traces existe dans le dossier du test C19.",
+      "suggested_fix": "En S3, lier test_cases.json et préciser l’identifiant, ou reproduire le texte original. En S6, donner un accès direct aux observations par instance et aux réponses de génération conservées par phase.",
+      "unit_id": null,
+      "reviewer": "editorial-final"
+    }
+  ],
+  "specialist_obligations": []
+}

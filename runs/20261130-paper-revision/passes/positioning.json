@@ -1,0 +1,124 @@
+{
+  "pass_id": "positioning",
+  "issues": [
+    {
+      "id": "positioning-F001",
+      "lane": "claims",
+      "title": "Le résultat négatif apparié ressort peu du titre et de l'interprétation finale",
+      "severity": "moderate",
+      "type": "unsupported-framing",
+      "confidence": 0.96,
+      "location": "Titre, article.md:1. Résumé, lignes 5–7. Résultats, lignes 75–86. Interprétation, lignes 176–182.",
+      "quote": "# Formulation et réparation de programmes binaires par contre-exemples",
+      "analysis": "Le titre s'applique à une méthode générale et peut laisser attendre des réparations systématiques. La question et le résumé sont déjà prudents. Le résultat livré ligne 82 est explicite : « H19 : critère non satisfait. Gain guidé contre auto : 1 cas, pour un seuil de quatre ; 1 régression guidée, maximum une. » Les scores figés livrent 12 cas fidèles dans les deux bras, 7 dans aucun et 1 seulement avec guidage. Par rapport à l'initiale, le guidage répare un cas sur sept et dégrade un cas sur treize. La révision se poursuit même après une initiale exacte (ligne 43). C19 mesure donc l'effet descriptif du paquet de feedback exact sur la sortie d'une révision obligatoire, à référence annotée fournie. L'expérience ne mesure pas un filtre qui refuse une sortie finale, un mécanisme d'arrêt au certificat, une borne générale du gain ni l'utilité d'un retour qui localise les clauses. La ligne 182 ne formule pas cette conclusion avec les résultats dont elle dépend.",
+      "suggested_fix": "Adopter un titre comme « Révision de formulations binaires par retour d’un vérificateur : une étude contrôlée sur 20 instances ». Dans le résumé, l'introduction et une conclusion dédiée, annoncer la tâche de sélection pondérée, le contrat fourni, le contraste guidé–auto, puis l'unique discordance favorable et les deux transitions opposées face à l'initiale. Présenter le direct à 15/20 comme comparateur descriptif de stratégie complète (second échantillon et autre sélecteur). Rattacher l'absence de généralisation au checkpoint, à la sélection des cas, à la graine et à la forme du retour.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "positioning-F002",
+      "lane": "claims",
+      "title": "La liste de travaux proches laisse implicite la différence de question et de mesure",
+      "severity": "major",
+      "type": "missing-positioning",
+      "confidence": 0.97,
+      "location": "Question, motivation et antériorités, article.md:15. Définition du certificat, lignes 33–37.",
+      "quote": "L'identité des valeurs et la conservation des optimiseurs sont déjà distinguées dans la littérature.",
+      "analysis": "Le paragraphe cite quatre voisins puis annonce « La contribution candidate est l'évaluation contrôlée des formulations complètes et de leurs réparations. » OptiMUS-0.3 v4 §5.1 évalue l'exécution, la valeur optimale et, selon les références disponibles, le multiensemble des valeurs d'une solution optimale. Opt-Verifier v1 §§4.2–4.4 fait interpréter et évaluer par LLM la structure et une solution du modèle, puis raffine sur le commentaire. Son critère principal §5 est la résolution correcte. VeriSimpl v2 §§2–3 emploie des valuations issues de solveurs pour diagnostic et classement selon la lecture primaire ciblée consignée dans research/c15-method-positioning.md. SOVER v1 §§4.2–4.3 cherche par SMT des désaccords de faisabilité et d'ordre faible sur les paires faisables sous un alignement donné. Sa proposition 1 conclut à l'identité des argmin sous ses hypothèses. C19 exige, lignes 33–35, l'identité numérique point par point sur le cube entier à variables déjà alignées, y compris hors domaine faisable. Le diagnostic secondaire C19 ne demande que l'égalité du domaine et de l'ensemble des optimiseurs. Ces différences portent à la fois sur les entrées, la tâche, la décision du vérificateur et le résultat mesuré. Les résultats des références ne constituent pas une comparaison expérimentale avec C19.",
+      "suggested_fix": "Remplacer l'énumération par des différences opérationnelles et citer les passages correspondants. Conserver Solar-Lezama pour la mécanique du contre-exemple et l'accumulation des observations, Self-Refine pour le retour généré, OptiMUS et Opt-Verifier pour la formulation et le raffinement en RO, SOVER pour la notion d'équivalence. Garder VeriSimpl si ses valuations diagnostiques sont expliquées. Présenter l'apport comme l'observation appariée de l'usage des témoins, avec son périmètre, sans priorité revendiquée.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "positioning-F003",
+      "lane": "claims",
+      "title": "La comparaison de solveurs peut être lue comme une deuxième contribution",
+      "severity": "moderate",
+      "type": "inflated-contribution",
+      "confidence": 0.94,
+      "location": "Résumé, article.md:7. Solveurs et décision, lignes 137–143.",
+      "quote": "Deux solveurs classiques réellement exécutés, DFS exhaustif et HiGHS, sont comparés sur les modèles candidats.",
+      "analysis": "La ligne 141 reconnaît que « Leur accord peut résoudre précisément un modèle infidèle; utilisable pour le problème initial exige aussi la fidélité. » Les deux solveurs sont exécutés avant choix, des candidats peuvent se répéter et le profilage inclut les premiers imports différés. Les traces figées donnent 80 concordances sur 80 profils, dont 27 profils infidèles au sens du certificat C19. L'expérience apporte une illustration empirique de la dissociation entre consensus des solveurs et fidélité. Les étiquettes de rapidité et les temps conditionnels documentent l'exécution ; le protocole n'évalue pas une stratégie prédictive de sélection de solveur.",
+      "suggested_fix": "Relier directement l'accord des solveurs à la mesure sémantique dans le résumé ou dans les résultats. Si le décompte agrégé est repris, indiquer qu'il s'agit de 80 profils de quatre méthodes dont des candidats répétés, avec 27 infidélités. Conserver les temps complets et la sélection a posteriori comme détails de reproductibilité. Garder SATzilla uniquement si la discussion de la sélection d'algorithmes reste nécessaire.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    },
+    {
+      "id": "positioning-F004",
+      "lane": "claims",
+      "title": "Le développement Rydberg documente une question expérimentale distincte de C19",
+      "severity": "major",
+      "type": "unsupported-framing",
+      "confidence": 0.96,
+      "location": "Restrictions quantiques et étude initiale, article.md:160–174. Question primaire, ligne 11.",
+      "quote": "Le cycle de développement P2-RYD-02 a ensuite qualifié un vérificateur déterministe sur 18 cas à contrat explicite, avec Pulser 1.9.0 et le modèle local AnalogDevice.",
+      "analysis": "Ligne 11, la question primordiale concerne la révision sur des formulations émises par le même modèle. Ligne 172, le texte livre la distinction exacte : « La comparaison prospective sur candidats du toolkit et le taux d'acceptations infidèles en usage restent à mesurer. » Le protocole P2-RYD-02 ligne 22 précise l'absence d'appel au modèle et de candidat du toolkit. Les 18 verdicts attendus sont des contrôles sur des fixtures, avec un chemin déclaratif et 1–4 atomes sous un modèle idéal. Le résultat P2 porte sur l'artefact Pulser et l'observable, avec hypothèses numériques et états d'abstention distincts. Aucune population, intervention ou endpoint commun ne met C19 et P2 en correspondance expérimentale. Le détail des SDK, de Lean et des incidents de rendu, bien que qualifié, occupe ainsi une section de résultats voisine sans répondre à la question annoncée. La phrase de la ligne 168 place la décision avant le prototype alors que la suivante rapporte le prototype autorisé ; le résumé P2-RYD-02 distingue cette autorisation passée de la décision à venir sur le pilote.",
+      "suggested_fix": "Garder C19 comme seul résultat principal. En fin de discussion, une courte perspective peut relier les deux études par la vérification d'un objet candidat par rapport à un contrat fourni. Reporter les traces et les résultats déterministes P2/C12/C13 dans une annexe ou les dossiers cités, avec la distinction qualification–candidats réels–QPU. Actualiser la chronologie de la décision P2. Mettre C27 et C28 dans les compléments à C19, sous leurs questions de développement et de viabilité.",
+      "unit_id": null,
+      "reviewer": "positioning"
+    }
+  ],
+  "checks": {
+    "source": {
+      "path": "/private/tmp/quantage-manuscript-before.ZEjg5k/article.md",
+      "sha256": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+      "scope": "Lecture des lignes 1–202 avec repérage Markdown manuel. Tous les corps de texte ont été lus pour la portée des claims. Aucun identifiant d'unité n'a été préparé par ce passage.",
+      "method": "Sous-agent chargé de la portée des claims, sans rédaction du manuscrit. Paramètres hérités du coordinateur, modèle et niveau effectifs non exposés."
+    },
+    "project_context": [
+      "AGENTS.md, README.md, agents/orchestrator.md, agents/literature.md, agents/writer.md, agents/reviewer.md, config/policy.json, research/state.md, research/backlog.json et research/claims.json",
+      "C19 : protocol-test.md, summary.md, completion.json, error-analysis.json, test-score-v2/metrics.json et test-score-v2/raw.jsonl",
+      "Derniers runs : C27 et C28 summary.md, P2-RYD-01 summary.md/decision.md/literature-audit.md, P2-RYD-02 summary.md/protocol.md, research/quantum_agents_v2/13_PUBLICATION_READINESS.md"
+    ],
+    "primary_source_checks": [
+      {
+        "source": "Solar-Lezama et al. 2006 §5.2 et §5.4, Solar-Lezama 2009 §4, Self-Refine NeurIPS 2023 §2, VeriSimpl arXiv:2607.20474v2 §§2–3",
+        "method": "Réutilisation du relevé de lecture primaire dans research/c15-method-positioning.md. Pas de relecture web de ces quatre références dans ce passage.",
+        "conclusion": "La synthèse CEGIS réutilise les témoins comme contraintes sur les prochaines propositions. Self-Refine organise une étape de feedback distincte de la révision. VeriSimpl utilise des valuations et une interprétation LLM pour diagnostiquer et classer des formulations."
+      },
+      {
+        "source": "OptiMUS-0.3, arXiv:2407.19633v4, §§3, 4.1 et 5.1",
+        "url": "https://arxiv.org/html/2407.19633v4",
+        "method": "Texte primaire versionné consulté. §5.1, passage Evaluation Metrics and Datasets.",
+        "conclusion": "L'évaluation de NLP4LP applique exécution, valeur et solution optimale comme multiensemble. NL4OPT et IndustryOR emploient exécution et valeur. Le corpus possède aussi des représentations intermédiaires de référence. Ces annotations sont à distinguer du score effectivement employé."
+      },
+      {
+        "source": "Opt-Verifier, arXiv:2605.29556v1, §§4.2–4.4, §5 Metrics et §5.5",
+        "url": "https://arxiv.org/html/2605.29556v1",
+        "method": "Texte primaire versionné consulté, équations 3–6, description de la révision, définition du score et étude des vérificateurs.",
+        "conclusion": "Les comparaisons principales rapportent la résolution correcte après vérification par interprétation et évaluation LLM. L'étude distincte §5.5 emploie une annotation manuelle de 30 problèmes et des variantes négatives. Éviter de décrire cette source comme dépourvue d'annotations de référence."
+      },
+      {
+        "source": "SOVER, arXiv:2609.00728v1, §§4.2–4.3, algorithme 1 et proposition 1",
+        "url": "https://arxiv.org/html/2609.00728v1",
+        "method": "Lecture du texte primaire versionné pour confirmer le domaine de comparaison et la conclusion. Aucun audit du code ou de la preuve annexe.",
+        "conclusion": "Le cas linéaire vérifie la faisabilité croisée et l'ordre faible de paires faisables sous alignement. Cela suffit à préserver les minimiseurs sous les hypothèses de la proposition, avec acceptation des échelles positives. Le critère de C19 est différent, sur domaine fini avec variables indexées identiquement."
+      },
+      {
+        "source": "Dalyac et al. arXiv:2607.25834v1, §§II.2–III.3, et Singh et al., RefinementGuard, arXiv:2611.23611v1, §§3–6",
+        "method": "Relevé primaire existant dans runs/20261130-p2-ryd-01-decision/literature-audit.md. Aucune nouvelle vérification indépendante des travaux analogiques.",
+        "conclusion": "À conserver dans le dossier Rydberg si la piste est présentée, pour les erreurs documentées sur l'observable et l'ordre des bits d'une part, et la vérification d'artefacts produits par agent d'autre part. Aucune de ces références ne comble l'absence de données prospectives de P2."
+      }
+    ],
+    "bounded_computation": {
+      "environment": "Python 3.14.6, bibliothèque standard, lecture seule.",
+      "input": "runs/20261115-c19-instruct-repair/test-score-v2/raw.jsonl",
+      "derivation": "Lire les 20 objets JSONL. Construire Counter((r['results'][a]['verification']['faithful'], r['results'][b]['verification']['faithful']) for r in rows) pour guided/self, guided/initial et direct/guided. Construire Counter((v['portfolio']['concordance'], v['verification']['faithful']) for r in rows for v in r['results'].values()).",
+      "results": "Dans l'ordre (non/non, non/oui, oui/non, oui/oui), guided/self = (7,0,1,12), guided/initial = (6,1,1,12), direct/guided = (4,1,3,12). Concordance = vraie pour 80 profils, dont 53 fidèles et 27 infidèles. Ce recomptage contrôle l'interprétation des scores sauvegardés ; ce n'est pas une nouvelle notation des modèles."
+    },
+    "readiness": "Document de travail solide pour rapporter une observation négative reproductible. Pour soutenir un article généraliste ambitieux sur cette question, la prochaine preuve manquante est la persistance du mécanisme, ou l'identification prospective de ses conditions, dans un nouveau test sur plusieurs checkpoints et graines, annoté indépendamment et échantillonné selon une population déclarée. Un contraste ciblé entre témoin ponctuel, diagnostic localisé et politique d'arrêt préserverait la différence entre réparation et filtrage et devrait contrôler coût, longueur et sélection. Un constructeur déterministe, si les entrées structurées suffisent à la tâche, ou un comparateur simple de révision sans témoin, selon la question annoncée, permettrait de vérifier que la comparaison porte sur une difficulté pertinente. Rapporter l'incertitude sur les contrastes appariés au niveau des cas et des familles, avec les taux de régression et de réparation séparés. Pour un article principalement Rydberg, le préalable distinct est une cohorte prospective de candidats réellement exportés, un vérificateur natif crédible fixé, un contrat indépendant, et une mesure appariée des acceptations infidèles, de la couverture et du coût. Aucun de ces élargissements ne suit d'une révision éditoriale seule.",
+    "unreviewed": "Pas de revue de nouveauté exhaustive, de nouvelle génération, de candidat P2, de test réservé C23, de revalidation numérique des solveurs ni d'audit complet de leurs sources. Les résultats C19 utilisés sont les traces de l'évaluation historique achevée."
+  },
+  "specialist_obligations": [
+    {
+      "related_to": "positioning-F002",
+      "status": "bounded_source_comparison_checked",
+      "obligation": "Si une priorité plus large devait être formulée, vérifier le voisinage des évaluations appariées avec oracle exact et aides de réparation de formulations sur d'autres corpus. Les passages consultés établissent les différences décrites avec chaque source pour sa version, sans établir de priorité."
+    },
+    {
+      "related_to": "positioning-F004",
+      "status": "future_empirical_obligation",
+      "obligation": "Avant de soutenir un fil empirique commun, définir le contraste commun estimable à travers les deux domaines et vérifier par des données P2 admissibles que cet estimand est effectivement mesuré. Si le manuscrit reste centré sur C19, la prospective P2 suffit comme lien motivationnel."
+    }
+  ]
+}

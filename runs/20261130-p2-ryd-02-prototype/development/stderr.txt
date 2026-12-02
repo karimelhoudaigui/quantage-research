@@ -1,0 +1,10 @@
+/private/tmp/quantage-rydberg-190.yU8G3g7I/site/pulser/sequence/sequence.py:1383: UserWarning: A duration of 101 ns is not a multiple of the channel's clock period (4 ns). It was rounded up to 104 ns.
+  self._add(pulse, channel, protocol)
+(CVXPY) Nov 30 05:58:46 PM: Encountered unexpected exception importing solver GLOP:
+RuntimeError('Unrecognized new version of ortools (9.15.6755). Expected < 9.15.0. Please open a feature request on cvxpy to enable support for this version.')
+(CVXPY) Nov 30 05:58:46 PM: Encountered unexpected exception importing solver PDLP:
+RuntimeError('Unrecognized new version of ortools (9.15.6755). Expected < 9.15.0. Please open a feature request on cvxpy to enable support for this version.')
+/Users/karimelhoudaigui/quantage/quantage-research/scripts/run_p2_ryd_development.py:166: DeprecationWarning: QutipEmulator is deprecated as of pulser 1.9. Please use QutipBackendV2 instead.
+  state = emulator.run(atol=1e-10, rtol=1e-10, max_step=0.001).get_final_state(
+/Users/karimelhoudaigui/quantage/quantage-research/scripts/run_p2_ryd_development.py:166: DeprecationWarning: QutipEmulator is deprecated as of pulser 1.9. Please use QutipBackendV2 instead.
+  state = emulator.run(atol=1e-10, rtol=1e-10, max_step=0.001).get_final_state(

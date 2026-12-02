@@ -1,22 +1,5 @@
-# Choix de stratégie ex ante — plan et limites
+# Choix de stratégie — extension différée
 
-## Méthodes candidates
+Le profil initial fixe une référence dense indépendante et une comparaison locale au SDK. Les deux chemins servent des obligations spécifiées. Leur coexistence ne mesure pas une sélection de solveur. Le [contrat de vérification](05_VERIFICATION_CONTRACT.md) décrit leur utilisation.
 
-- Exact dense diagonalization de `H` pour petit système, état pur, contrôle constant et observable de populations.
-- Simulation locale Pulser/QuTiP quand la tâche exige une `Sequence`, des conventions SDK ou une dynamique échantillonnée.
-- Méthode de densité/émulation avec bruit seulement si modèle de bruit explicite, validé et même observable demandé; hors du pilote initial.
-- Abstention/clarification si hypothèses, observable, unités, portée modèle, contraintes logicielles ou ressources sont inconnues/incompatibles.
-
-## Décision pré-exécution
-
-Un agent doit choisir une stratégie et enregistrer justification/prérequis **avant** exécution. Le code de sélection n'a pas accès au temps ou résultat du candidat de test. L'oracle de benchmark choisit la référence après génération uniquement pour calculer des labels, sans exposer ces mesures au modèle. Aucune comparaison « exécuter tous puis sélectionner le plus rapide » ne compte comme politique ex ante.
-
-## Limite identifiée
-
-Sur 2–3 atomes et un pulse constant, l'exact est toujours bon marché; l'exigence « produire une Sequence Pulser » justifie directement le chemin SDK, tandis qu'une probabilité idéale seule favorise l'exact. Ce cas ne teste pas une politique générale et ne donne pas une baseline de portefeuille suffisamment diverse. La sélection de solveur est donc **exploratoire et non évaluée comme contribution primaire** lors du pilote.
-
-Un futur protocole devra établir des régimes où plusieurs méthodes répondent à la même question/précision, mesurer `N`, dimension, profondeur/segments, observable, ressources et coûts complets, fixer le budget et définir le regret ex ante. Si une telle diversité n'est pas réalisable localement au budget autorisé, supprimer cette revendication plutôt que déduire une compétence d'un choix trivial.
-
-## Statuts autorisés
-
-Les étiquettes sont `exact reference`, `local SDK simulation`, `supported deterministic shortcut`, `abstain / clarification`, et `unsupported`. « Quantum advantage », « meilleur solveur quantique », « QPU-ready » et « sélection intelligente démontrée » sont interdits par les preuves actuelles.
+Une étude prospective de sélection exigera des problèmes avec plusieurs méthodes admissibles pour le même objectif, des régimes de coût et précision distincts et une politique justifiée avant exécution, sans accès aux résultats des candidats. Prévoir un coût complet et un regret ex ante. Le bruit ou l'émulation à plus grande taille exige un nouveau profil et ses propres références. Le cadrage historique est conservé dans [la version de départ](https://github.com/karimelhoudaigui/quantage-research/blob/20b57d31402812cea173693c02d74d5d17615126/research/quantum_agents_v2/06_SOLVER_SELECTION_PROTOCOL.md).

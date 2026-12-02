@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "claim_id": "P2-RYD-LOCAL-DEVELOPMENT",
+  "repository": {
+    "commit": "20b57d31402812cea173693c02d74d5d17615126",
+    "dirty": true
+  },
+  "command": [
+    "/opt/homebrew/bin/python3.11",
+    "runs/20261130-p2-ryd-02-prototype/watchdog.py",
+    "runs/20261130-p2-ryd-02-prototype/development-rss"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.14.6"
+      },
+      {
+        "name": "CPython arm64",
+        "version": "3.11.15"
+      },
+      {
+        "name": "Pulser core",
+        "version": "1.9.0"
+      },
+      {
+        "name": "Pulser simulation",
+        "version": "1.9.0"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.4.4"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.17.1"
+      },
+      {
+        "name": "QuTiP",
+        "version": "5.2.3"
+      }
+    ],
+    "hardware": "Darwin-25.2.0-arm64-arm-64bit-Mach-O"
+  },
+  "mathematics": {
+    "assertion_tested": "The deterministic RYD-IDEAL-1 fixtures match their preregistered acceptance, rejection and abstention expectations; named observables and analytic unitary witnesses agree within the frozen local tolerances.",
+    "coefficient_domain": "Binary64 dense complex arithmetic for coherent dynamics, exact natural numbers in the separate Lean claim.",
+    "conventions": "Contract excitation bits in named register order, Pulser vectors in (r,g), ideal unmodulated controls with zero-order hold; native QuTiP interpolation is a diagnostic.",
+    "inputs": [
+      "Deterministic development fixtures constructed by the frozen harness, including explicit correct, perturbed, unsupported and incident witnesses."
+    ],
+    "bounds": {
+      "sites_max": 4,
+      "segments_max": 16,
+      "duration_ns_max": 6000,
+      "fixtures_max": 20
+    },
+    "non_claims": [
+      "No estimate of native-toolkit errors or comparative effectiveness, independent gold evaluation, hardware calibration, or QPU execution."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T16:57:50.123195+00:00",
+    "runtime_seconds": 3.153359,
+    "exit_status": 1,
+    "status": "failed",
+    "timeout_seconds": 90.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [
+      "runs/20261130-p2-ryd-02-prototype/development-rss/resource-observation.json"
+    ],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "quantage/rydberg_contract.py",
+    "quantage/rydberg_dynamics.py",
+    "quantage/rydberg_sdk.py",
+    "quantage/rydberg_verify.py",
+    "scripts/run_p2_ryd_development.py",
+    "runs/20261130-p2-ryd-02-prototype/protocol.md",
+    "runs/20261130-p2-ryd-02-prototype/watchdog.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "quantage/rydberg_contract.py",
+      "sha256": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e",
+      "sha256_after": "6b8eb3c1f6dcf5056f26e1d4dbd35f2459f0399a5bdf8083ee97ec3e53589a2e"
+    },
+    {
+      "path": "quantage/rydberg_dynamics.py",
+      "sha256": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047",
+      "sha256_after": "063437e3bff593e08dd83055f663a358807e5a3f564c33dca7de3c44685a4047"
+    },
+    {
+      "path": "quantage/rydberg_sdk.py",
+      "sha256": "190cf74ff64f37e0171d20c6e1c89ab1ce7fc2f91212dcb8cbba7a3217807f10",
+      "sha256_after": "190cf74ff64f37e0171d20c6e1c89ab1ce7fc2f91212dcb8cbba7a3217807f10"
+    },
+    {
+      "path": "quantage/rydberg_verify.py",
+      "sha256": "df0392e516a6c3e6f5c731eddb1e4be0aae639c289fa1031b06d7abd52b4a511",
+      "sha256_after": "df0392e516a6c3e6f5c731eddb1e4be0aae639c289fa1031b06d7abd52b4a511"
+    },
+    {
+      "path": "scripts/run_p2_ryd_development.py",
+      "sha256": "a4cad8f5522c4ce79434fd9dab28ba04944b251e3b2976a6c32533abfe2078bf",
+      "sha256_after": "a4cad8f5522c4ce79434fd9dab28ba04944b251e3b2976a6c32533abfe2078bf"
+    },
+    {
+      "path": "runs/20261130-p2-ryd-02-prototype/protocol.md",
+      "sha256": "ba05967dbe1ae1d502ec193bdbeb44b2b34536e1f980e93fb73b7513a9102934",
+      "sha256_after": "ba05967dbe1ae1d502ec193bdbeb44b2b34536e1f980e93fb73b7513a9102934"
+    },
+    {
+      "path": "runs/20261130-p2-ryd-02-prototype/watchdog.py",
+      "sha256": "d0985bf9baa49d9b4183c1aff596073f85ee4013b42ca08c5e0809bef8cabc0b",
+      "sha256_after": "d0985bf9baa49d9b4183c1aff596073f85ee4013b42ca08c5e0809bef8cabc0b"
+    }
+  ],
+  "output_directory": "runs/20261130-p2-ryd-02-prototype/development-rss",
+  "declared_results": [
+    "runs/20261130-p2-ryd-02-prototype/development-rss/reports.json",
+    "runs/20261130-p2-ryd-02-prototype/development-rss/resource-observation.json"
+  ],
+  "outputs": [
+    {
+      "path": "runs/20261130-p2-ryd-02-prototype/development-rss/stdout.txt",
+      "sha256": "141c27fa2896c12884b866a9c22fb28d07c333d5a65a0312e071f543dfa3f066",
+      "kind": "log"
+    },
+    {
+      "path": "runs/20261130-p2-ryd-02-prototype/development-rss/stderr.txt",
+      "sha256": "e5ec9ed54e47209a9f6d94ca15142246443516ba8dc3167f7a2bdb8663818642",
+      "kind": "log"
+    },
+    {
+      "path": "runs/20261130-p2-ryd-02-prototype/development-rss/reports.json",
+      "sha256": "b5b7bc76a7f8d151f363af70cc810e80fadcb20d5dfe692c6071437fa7229089",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": false
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": false
+    }
+  ],
+  "result": "Run failed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "Declared results were not produced: runs/20261130-p2-ryd-02-prototype/development-rss/resource-observation.json"
+  ]
+}

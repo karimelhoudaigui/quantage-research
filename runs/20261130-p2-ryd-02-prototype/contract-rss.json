@@ -1,0 +1,60 @@
+{
+  "claim_id": "P2-RYD-LOCAL-DEVELOPMENT",
+  "mathematics": {
+    "assertion_tested": "The deterministic RYD-IDEAL-1 fixtures match their preregistered acceptance, rejection and abstention expectations; named observables and analytic unitary witnesses agree within the frozen local tolerances.",
+    "coefficient_domain": "Binary64 dense complex arithmetic for coherent dynamics, exact natural numbers in the separate Lean claim.",
+    "conventions": "Contract excitation bits in named register order, Pulser vectors in (r,g), ideal unmodulated controls with zero-order hold; native QuTiP interpolation is a diagnostic.",
+    "inputs": [
+      "Deterministic development fixtures constructed by the frozen harness, including explicit correct, perturbed, unsupported and incident witnesses."
+    ],
+    "bounds": {
+      "sites_max": 4,
+      "segments_max": 16,
+      "duration_ns_max": 6000,
+      "fixtures_max": 20
+    },
+    "non_claims": [
+      "No estimate of native-toolkit errors or comparative effectiveness, independent gold evaluation, hardware calibration, or QPU execution."
+    ]
+  },
+  "execution_artifacts": [
+    "quantage/rydberg_contract.py",
+    "quantage/rydberg_dynamics.py",
+    "quantage/rydberg_sdk.py",
+    "quantage/rydberg_verify.py",
+    "scripts/run_p2_ryd_development.py",
+    "runs/20261130-p2-ryd-02-prototype/protocol.md",
+    "runs/20261130-p2-ryd-02-prototype/watchdog.py"
+  ],
+  "software": [
+    {
+      "name": "CPython arm64",
+      "version": "3.11.15"
+    },
+    {
+      "name": "Pulser core",
+      "version": "1.9.0"
+    },
+    {
+      "name": "Pulser simulation",
+      "version": "1.9.0"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.4.4"
+    },
+    {
+      "name": "SciPy",
+      "version": "1.17.1"
+    },
+    {
+      "name": "QuTiP",
+      "version": "5.2.3"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "total-instead-of-density",
+  "requested_profile": "RYD-IDEAL-1",
+  "requested_specification": {
+    "controls": [
+      {
+        "detuning": {
+          "unit": "rad/us",
+          "value": 3.0
+        },
+        "duration": {
+          "unit": "ns",
+          "value": 128
+        },
+        "omega": {
+          "unit": "rad/us",
+          "value": 0.0
+        },
+        "phase": {
+          "unit": "rad",
+          "value": 0.8
+        }
+      }
+    ],
+    "device": {
+      "c6": {
+        "unit": "rad um^6/us",
+        "value": 865723.02
+      },
+      "channel": "rydberg_global",
+      "name": "AnalogDevice",
+      "rydberg_level": 60
+    },
+    "initial_state": "all_ground",
+    "measurement": "ground-rydberg",
+    "observable": {
+      "kind": "mean_density",
+      "sites": []
+    },
+    "sites": [
+      {
+        "id": "zeta",
+        "unit": "um",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "alpha",
+        "unit": "um",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "id": "mid",
+        "unit": "um",
+        "x": 2,
+        "y": 6
+      },
+      {
+        "id": "extra",
+        "unit": "um",
+        "x": -5,
+        "y": 2
+      }
+    ]
+  }
+}

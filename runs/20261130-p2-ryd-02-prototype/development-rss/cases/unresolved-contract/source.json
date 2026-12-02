@@ -1,0 +1,51 @@
+{
+  "case_id": "unresolved-contract",
+  "requested_profile": "RYD-IDEAL-1",
+  "requested_specification": {
+    "controls": [
+      {
+        "detuning": {
+          "unit": "rad/us",
+          "value": 0.0
+        },
+        "duration": {
+          "unit": "ns",
+          "value": 320
+        },
+        "omega": {
+          "unit": "rad/us",
+          "value": 9.817477042468104
+        },
+        "phase": {
+          "unit": "rad",
+          "value": 0.318
+        }
+      }
+    ],
+    "device": {
+      "c6": {
+        "unit": "rad um^6/us",
+        "value": 865723.02
+      },
+      "channel": "rydberg_global",
+      "name": "AnalogDevice",
+      "rydberg_level": 60
+    },
+    "initial_state": "all_ground",
+    "measurement": "ground-rydberg",
+    "observable": {
+      "kind": "site_population",
+      "sites": [
+        "zeta"
+      ]
+    },
+    "sites": [
+      {
+        "id": "zeta",
+        "unit": "um",
+        "x": 0,
+        "y": 0
+      }
+    ]
+  }
+}

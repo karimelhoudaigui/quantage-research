@@ -1,0 +1,34 @@
+{
+  "status": "blocked",
+  "source_path": "/Users/karimelhoudaigui/quantage/quantage-research/paper/main.tex",
+  "source_sha256": "a697bb390a58de3aa281e9517de65d0e3aab2f0a559fbbde33101990fef2a323",
+  "staged_tex_sha256": "1d665a25f2f1bc322cc5a9d6a2bf907dfc0056b49cbb23a61318e6fbd32ccf54",
+  "pdf_sha256": null,
+  "argv": [
+    "/opt/homebrew/bin/tectonic",
+    "--untrusted",
+    "--only-cached",
+    "--keep-logs",
+    "--bundle",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/bundle",
+    "--outdir",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7",
+    "/private/tmp/quantage-article-pdf-h4nlaoq7/main.tex"
+  ],
+  "cwd": "/private/tmp/quantage-article-pdf-h4nlaoq7",
+  "rendering_diff": "Use cached T1/Latin Modern with TeX escapes for non-ASCII typography and a math-mode list bullet in a temporary copy. Manuscript source was read only.",
+  "resources": {
+    "cache_override": "/private/tmp/quantage-article-pdf-h4nlaoq7/cache",
+    "cache_bundle": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c",
+    "longtable_source_url": "https://github.com/latex3/latex2e/blob/release-2023-11-01/required/tools/longtable.dtx",
+    "longtable_source_sha256": "f7508c62b0bab44d5334342ebc8b0c1f82bfea5fd1cad9a9c6e5a78a25c19a96",
+    "longtable_generated_sha256": "06316e823b662ca6cb54be14034974ae82a7b963e5bbd2de25d5f839e8267797",
+    "longtable_note": "Package guards and unguarded uncommented lines from public upstream dtx extracted for temporary build."
+  },
+  "stdout": "note: using only cached resource files\nnote: Running TeX ...\nnote: Writing `/private/tmp/quantage-article-pdf-h4nlaoq7/main.log` (15.291015625 KiB)\n",
+  "stderr": "error: main.tex:50: Font T1/lmr/m/n/6=ec-lmr6 at 6.0pt not loadable: Metric (TFM) file or installed font not found\nerror: halted on potentially-recoverable error as specified\n",
+  "exit_code": 1,
+  "wall_seconds": 0.5783130839990918,
+  "peak_rss_bytes": 163954688,
+  "utc": "2026-11-30T19:37:16.878573+00:00"
+}

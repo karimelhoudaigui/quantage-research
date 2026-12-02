@@ -1,0 +1,102 @@
+{
+  "pass_id": "science",
+  "issues": [
+    {
+      "id": "science-F001",
+      "lane": "correctness",
+      "title": "Le statut du critère Rydberg précède la décision enregistrée",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "article.md:168, Restrictions quantiques et étude initiale",
+      "quote": "La question et le critère primaire restent soumis à décision humaine avant le prototype.",
+      "analysis": "La phrase décrit le dossier P2-RYD-01 au présent, tandis que le paragraphe suivant rapporte un prototype P2-RYD-02 déjà qualifié. L'autorisation tracée dans le second cycle retient la question à contrat fourni et ΔE apparié, puis ouvre la qualification locale. La portée restante concerne la définition de la population, les seuils confirmatoires, les annotateurs et la comparaison prospective.",
+      "suggested_fix": "Présenter la décision comme une étape franchie après P2-RYD-01. Donner le sens de ΔE par demande sur les mêmes candidats du toolkit et indiquer que le prototype a été qualifié sur des cas déterministes. La comparaison prospective, sa couverture correcte et ses coûts restent à mesurer.",
+      "unit_id": null,
+      "reviewer": "science"
+    },
+    {
+      "id": "science-F002",
+      "lane": "correctness",
+      "title": "Le message sans contre-exemple accompagne uniquement la révision guidée",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.96,
+      "location": "article.md:86, Résultats de formulation et réparation",
+      "quote": "Auto et guidée changent en outre un poids de 46 à 48 dans un modèle initialement correct (64 désaccords sur le cube), malgré le retour sans contre-exemple.",
+      "analysis": "La proposition finale rattache le message aux deux sujets. Le tableau du protocole à la ligne 63 réserve ce message au bras guidé et la revue C19 documente le même changement de poids pour les deux bras. Les 64 désaccords suivent de 2^6 sur le cube à sept variables lorsque le bit portant le poids modifié vaut 1.",
+      "suggested_fix": "Rapporter le changement de poids commun dans une phrase. Préciser ensuite que la révision guidée avait reçu le message no_counterexample.",
+      "unit_id": null,
+      "reviewer": "science"
+    },
+    {
+      "id": "science-F003",
+      "lane": "correctness",
+      "title": "Le nombre de répétitions et le choix des graines sont distincts",
+      "severity": "minor",
+      "type": "other",
+      "confidence": 0.98,
+      "location": "article.md:180, Limites et interprétation",
+      "quote": "L'évaluation principale C19 porte sur un seul modèle de 4B, une seule graine et un petit corpus",
+      "analysis": "La ligne 67 et le protocole indiquent une graine initiale dérivée de l'identifiant de chaque cas, puis le même décalage +1 pour les seconds appels par cas. La description « d'une graine par condition » à la ligne 178 peut aussi donner l'impression d'une graine commune à l'ensemble des cas. Le facteur limitant est une réalisation par cas et condition.",
+      "suggested_fix": "Employer « une exécution par cas et condition, avec une graine fixée pour chaque appel » et marquer l'absence de répétitions avec d'autres graines.",
+      "unit_id": null,
+      "reviewer": "science"
+    },
+    {
+      "id": "science-F004",
+      "lane": "adversarial",
+      "title": "Le rôle causal des plafonds et du contenu des témoins reste indéterminé",
+      "severity": "moderate",
+      "type": "implicit-assumption",
+      "confidence": 0.91,
+      "location": "article.md:178, Limites et interprétation",
+      "quote": "Les coûts et plafonds de sortie affectent les résultats",
+      "analysis": "Les bras partagent les plafonds, et les 80 générations observées terminent sur EOS. Les agrégats mesurent des coûts réalisés différents. À plafond égal, le guidé a utilisé 1 113 tokens d'entrée et 11 tokens de sortie supplémentaires en cumul par rapport à l'auto. Le contraste apparié porte sur les procédures telles qu'exécutées, y compris les contextes différents. Il ne varie pas le plafond et n'isole pas le contenu sémantique du témoin au moyen d'un retour neutre de longueur comparable. La réparation locale est réelle, et l'amélioration globale reste sous le seuil retenu.",
+      "suggested_fix": "Décrire les plafonds communs et les coûts observés. Rapporter le contraste fini entre les deux procédures, puis préciser que les observations ne séparent pas le contenu des témoins de leur effet sur le contexte.",
+      "unit_id": null,
+      "reviewer": "science"
+    }
+  ],
+  "checks": {
+    "snapshot": {
+      "path": "/private/tmp/quantage-manuscript-before.ZEjg5k/article.md",
+      "sha256": "eaf0e8364a60f0bd11e932fe8946d7cdbff5f1a602bf850f234d9f1b752ad696",
+      "command": "shasum -a 256 /private/tmp/quantage-manuscript-before.ZEjg5k/article.md",
+      "unit_locator": "Snapshot Markdown intégral numéroté avec nl -ba et citations rattachées à ces lignes."
+    },
+    "design_and_results": {
+      "inputs": [
+        "runs/20261115-c19-instruct-repair/protocol-test.md",
+        "runs/20261115-c19-instruct-repair/summary.md",
+        "runs/20261115-c19-instruct-repair/verification.md",
+        "runs/20261115-c19-instruct-repair/test-score-v2/metrics.json",
+        "research/c19-observed-review.md"
+      ],
+      "procedure": "Lecture du protocole et de la revue agrégée, puis lecture JSON en Python 3 des totaux par méthode et strate et somme des mesures de phases. Calcul algébrique du cas de cardinalité montré dans l'article.",
+      "coverage": "Résumé, définition du certificat, règles de choix, tables des résultats, exemple, solveurs, coûts, limites et périmètre de la revue.",
+      "result": "Pour initiale/direct/auto/guidée, fidélité stricte 13/15/12/13 sur 20, équivalence d'optimisation 13/15/13/14 sur 20, fidélité 10/12/9/10 sur 17 références faisables et 3/3 partout pour les références infaisables. Par méthode, 5(16+32+64+128)=1 200 affectations. Les désaccords de faisabilité sont 17/9/17/16 et ceux d'objectif 0/0/64/64. H19 échoue car 13−12=1<4. Une initiale fidèle sur 13 régresse en guidé, ce qui satisfait le plafond d'une régression. L'unique différence de fidélité entre révisions en faveur du guidé donne 12 succès communs, 1 succès guidé seul, 0 succès auto seul et 7 échecs communs d'après les transitions de la revue agrégée. Dans l'exemple, les contraintes initiales forcent x2=1, x3=0 et x0≤x1, ce qui laisse 0010, 0110 et 1110. La cardinalité minimale omise supprime seulement 0010, comme indiqué par le témoin. Quatre blocs physiques de vingt réponses donnent 80 appels, trois bras isolés de 20×2 en attribuent 120. Quatre ensembles de 20 modèles évalués par deux solveurs donnent 160 sorties. Le cumul rapporté de phases, chargements et CPU de génération s'arrondit à 907,255 s, 102,438 s et 241,568 s. Les profils de solveurs concernent les modèles candidats, incluant la réponse d'infaisabilité lorsqu'elle est certifiée."
+    },
+    "development_reports": {
+      "inputs": [
+        "runs/20261113-c12-sdk-photon/summary.md",
+        "runs/20261113-c12-sdk-photon/verification.md",
+        "runs/20261113-c13-sdk-rydberg/summary.md",
+        "runs/20261115-c16-quantized-repair/summary.md",
+        "runs/20261117-c27-quantized-kv-v2/summary.md",
+        "runs/20261118-c28-c23-config-probe/summary.md",
+        "runs/20261130-p2-ryd-01-decision/decision.md",
+        "runs/20261130-p2-ryd-02-prototype/protocol.md",
+        "runs/20261130-p2-ryd-02-prototype/authorization.json",
+        "runs/20261130-p2-ryd-02-prototype/completion.json",
+        "runs/20261130-p2-ryd-02-prototype/summary.md",
+        "runs/20261130-p2-ryd-02-prototype/development/reports.json",
+        "runs/20261130-p2-ryd-02-prototype/independent-implementation-review.md",
+        "runs/20261130-p2-ryd-02-prototype/lean.json"
+      ],
+      "procedure": "Comparaison des résumés historiques avec le texte. Lecture Python 3 du rapport des fixtures P2-RYD-02, Counter sur les verdicts, comparaison de chaque verdict attendu et observé et examen des six résidus de probabilité des acceptations et des deux écarts de population du diagnostic natif.",
+      "result": "P2-RYD-02 obtient 18/18 verdicts attendus, dont 6 acceptations, 8 rejets et 4 abstentions. Le maximum de probabilité sur les six cas acceptés vaut 1.3322676295501878e−15 pour les deux calculs idéaux. Les écarts natifs sans modulation sont 2.783620762336625e−6 et 4.348378772389694e−6 sur deux témoins analytiques. La paire modifiée est le seul cas étiqueté pour réparation dans le rapport. La trace Lean porte sur un énoncé de comptage borné et sa compilation enregistrée. Les rapports C27 et C28 corroborent respectivement un résultat posthoc de développement et un pilote opérationnel sans réponse complète."
+    },
+    "scope": "Revue dans un rôle distinct à partir du manuscrit figé et des rapports agrégés existants. Aucun corpus réservé, annotation, gold ou trace HTTP brute n'a été lu. Aucune inférence, expérience, simulation, compilation Lean, validation matérielle ou revue des sources externes n'a été exécutée."
+  }
+}
