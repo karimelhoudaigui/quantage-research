@@ -1,0 +1,53 @@
+name: Codex agent configuration
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/codex-agents.yml"
+      - ".codex/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/codex-agents.yml"
+      - ".codex/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+      - name: Validate TOML and specialist identities
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import tomllib
+
+          config = tomllib.loads(Path(".codex/config.toml").read_text(encoding="utf-8"))
+          agents = config["agents"]
+          assert agents["enabled"] is True
+          assert 1 <= agents["max_concurrent_threads_per_session"] <= 4
+
+          expected = {"prior_art", "physics", "formal", "evaluation"}
+          paths = sorted(Path(".codex/agents").glob("*.toml"))
+          assert len(paths) == len(expected), f"unexpected number of agents: {len(paths)}"
+          found = set()
+          for path in paths:
+              data = tomllib.loads(path.read_text(encoding="utf-8"))
+              name = data["name"]
+              assert name not in found, f"duplicate agent: {name}"
+              assert name in expected, f"unexpected agent: {name}"
+              assert data["description"].strip(), f"missing description: {path}"
+              assert data["developer_instructions"].strip(), f"missing instructions: {path}"
+              found.add(name)
+          assert found == expected
+          print("OK: four distinct, documented specialist agents and a bounded concurrency setting")
+          PY
