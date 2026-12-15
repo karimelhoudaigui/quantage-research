@@ -1,0 +1,47 @@
+name: Research-gate launcher checks
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/research-gate.yml"
+      - ".research-harness/output/.gitignore"
+      - "README-RESEARCH-GATE.md"
+      - "campaigns/00-read-only-gate.md"
+      - "scripts/run_read_only_gate.sh"
+      - "scripts/limit_agent_runtime.py"
+      - "tests/test_research_gate_launcher.py"
+      - "config/policy.json"
+      - "AGENTS.md"
+      - ".codex/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/research-gate.yml"
+      - ".research-harness/output/.gitignore"
+      - "README-RESEARCH-GATE.md"
+      - "campaigns/00-read-only-gate.md"
+      - "scripts/run_read_only_gate.sh"
+      - "scripts/limit_agent_runtime.py"
+      - "tests/test_research_gate_launcher.py"
+      - "config/policy.json"
+      - "AGENTS.md"
+      - ".codex/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Shell and offline launcher regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+      - name: Validate Bash syntax
+        run: bash -n scripts/run_read_only_gate.sh
+      - name: Test launcher without API access
+        run: python -m unittest discover -s tests -p test_research_gate_launcher.py -v
