@@ -1,0 +1,67 @@
+name: Pinned trusted Rydberg native capture
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/rydberg-native-capture.yml"
+      - "quantage/rydberg_*.py"
+      - "tests/test_rydberg_native_capture.py"
+      - "tests/test_rydberg_handoff.py"
+      - "tests/test_rydberg_prototype.py"
+      - "runs/20261130-p2-ryd-02-prototype/development/**"
+      - "scripts/run_rydberg_native_capture.py"
+      - "requirements-rydberg-local.txt"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rydberg-native-capture.yml"
+      - "quantage/rydberg_*.py"
+      - "tests/test_rydberg_native_capture.py"
+      - "tests/test_rydberg_handoff.py"
+      - "tests/test_rydberg_prototype.py"
+      - "runs/20261130-p2-ryd-02-prototype/development/**"
+      - "scripts/run_rydberg_native_capture.py"
+      - "requirements-rydberg-local.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Trusted SDK and callback capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-rydberg-local.txt
+      - name: Install pinned local Pulser dependencies
+        run: python -m pip install -r requirements-rydberg-local.txt
+      - name: Run trusted native capture tests
+        run: python -m unittest discover -s tests -p test_rydberg_native_capture.py -v
+      - name: Cross-check original handoff and boundary regressions
+        run: |
+          python -m unittest discover -s tests -p test_rydberg_handoff.py -v
+          python -m unittest discover -s tests -p test_rydberg_prototype.py -v
+      - name: Generate the bounded native trace as an integration smoke test
+        run: |
+          mkdir -p "$RUNNER_TEMP/native"
+          python -m scripts.run_rydberg_native_capture --case positive --out "$RUNNER_TEMP/native/positive"
+          python -m scripts.run_rydberg_native_capture --case permuted --out "$RUNNER_TEMP/native/permuted"
+          python -m scripts.run_rydberg_native_capture --case wrong_pair --out "$RUNNER_TEMP/native/wrong_pair"
+          python -m scripts.run_rydberg_native_capture --case timing_drift --out "$RUNNER_TEMP/native/timing_drift"
+      - name: Record direct and transitive versions
+        run: python -m pip freeze --all > "$RUNNER_TEMP/native/pip-freeze.txt"
+      - name: Retain public development capture evidence
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trusted-rydberg-native-capture
+          path: ${{ runner.temp }}/native/
+          retention-days: 7
