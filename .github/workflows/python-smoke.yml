@@ -1,0 +1,44 @@
+name: Python smoke tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/python-smoke.yml"
+      - "quantage/**"
+      - "scripts/**"
+      - "tests/**"
+      - "research/claims.json"
+      - "runs/**/completion.json"
+      - "runs/**/summary.md"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/python-smoke.yml"
+      - "quantage/**"
+      - "scripts/**"
+      - "tests/**"
+      - "research/claims.json"
+      - "runs/**/completion.json"
+      - "runs/**/summary.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Dependency-free regression suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+      - name: Run selected standard-library tests
+        run: |
+          for suite in core contracts runner repair_model repair_language routing; do
+            python -m unittest discover -s tests -p "test_${suite}.py" -v
+          done
+      - name: Check recorded evidence structure
+        run: python -m scripts.check
